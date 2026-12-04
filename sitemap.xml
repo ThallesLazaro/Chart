@@ -4,9 +4,6 @@
     <loc>https://chartvid.com/</loc>
   </url>
   <url>
-    <loc>https://chartvid.com/documentacao/</loc>
-  </url>
-  <url>
     <loc>https://chartvid.com/editor.html</loc>
   </url>
   <url>
@@ -272,6 +269,9 @@
   </url>
   <url>
     <loc>https://chartvid.com/es/guia.html</loc>
+  </url>
+  <url>
+    <loc>https://chartvid.com/pt/documentacao/</loc>
   </url>
   <url>
     <loc>https://chartvid.com/pt/galeria.html</loc>

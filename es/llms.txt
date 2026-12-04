@@ -9,7 +9,7 @@ El editor no investiga ni verifica datos por sí mismo; genera prompts para uso 
 Gráficos: 38 estilos, incluidos rankings, series temporales, comparaciones, mapas, quiz y flujos. Importa CSV, TSV o JSON; edita y actualiza datos, imágenes y composición; organiza proyectos y escenas en el almacenamiento local. Exporta vídeos, imágenes y JSON según la compatibilidad del navegador. Hasta 300 participantes y 250 períodos por proyecto; hasta 20 escenas y 300 segundos por secuencia. Usa null para datos desconocidos, cero solo cuando esté confirmado. JSON v2 tiene 126 opciones de configuración; los nombres de las claves no cambian entre idiomas.
 
 ## Documentación completa
-- [pt-BR](https://chartvid.com/documentacao/) · [ChartVid](https://chartvid.com/) · [llms.txt](https://chartvid.com/llms.txt)
+- [pt-BR](https://chartvid.com/pt/documentacao/) · [ChartVid](https://chartvid.com/) · [llms.txt](https://chartvid.com/llms.txt)
 - [en-US](https://chartvid.com/en/documentation/) · [ChartVid](https://chartvid.com/en/) · [llms.txt](https://chartvid.com/en/llms.txt)
 - [es-ES](https://chartvid.com/es/documentacion/) · [ChartVid](https://chartvid.com/es/) · [llms.txt](https://chartvid.com/es/llms.txt)
 - [Documentación completa — texto / text](https://chartvid.com/es/llms-full.txt)
@@ -17,8 +17,8 @@ Gráficos: 38 estilos, incluidos rankings, series temporales, comparaciones, map
 
 ## JSON Schema y ejemplos
 - [JSON Schema](https://chartvid.com/schema-projeto.json)
-- [JSON](https://chartvid.com/es/documentacion/exemplo-projeto.json)
-- [Ejemplo de secuencia](https://chartvid.com/es/documentacion/exemplo-sequencia.json)
+- [JSON](https://chartvid.com/es/documentacion/ejemplo-proyecto.json)
+- [Ejemplo de secuencia](https://chartvid.com/es/documentacion/ejemplo-secuencia.json)
 - [API del widget](https://chartvid.com/es/guia-widget.html)
 - [Widget JavaScript](https://chartvid.com/chartvid-widget.js)
 

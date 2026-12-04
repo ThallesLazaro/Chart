@@ -2,7 +2,7 @@
 
 Editor gratuito de gráficos animados e vídeos, executado no navegador.
 O editor não pesquisa nem verifica dados por conta própria; gera prompts para uso manual em IAs externas. Após a preparação do cache em HTTPS ou localhost, o editor e os recursos próprios funcionam offline; fontes e mídias externas podem exigir rede. Atualizações são preparadas em cache separado; salve e feche todas as abas do ChartVid antes de reabrir para aplicá-las.
-https://chartvid.com/documentacao/
+https://chartvid.com/pt/documentacao/
 
 ## Comece no modo Básico
 
@@ -714,7 +714,7 @@ Uma sequência contém versao: 2, tipo: "sequencia", configuracoes globais e cen
 
 proporcao, largura, altura, fps, formatoVideo, taxaBits, audio, nomeAudio, volume, repetirAudio, suavizarAudio, titulo
 
-[Baixar sequência demonstrativa](https://chartvid.com/documentacao/exemplo-sequencia.json)
+[Baixar sequência demonstrativa](https://chartvid.com/pt/documentacao/exemplo-sequencia.json)
 
 ```json
 {
@@ -1048,6 +1048,8 @@ As abas permanecem acessíveis durante a rolagem. A prévia flutuante reutiliza 
 
 Os diálogos do editor e da galeria mantêm a página na posição original enquanto estão abertos. Role o conteúdo do diálogo e feche-o para voltar ao mesmo ponto. Em painéis estreitos, a barra de reprodução usa duas linhas e encurta períodos longos visualmente, sem modificar os dados.
 
+Quando a prévia flutuante aparece, arraste as bordas ou os cantos com o mouse para ajustar seu tamanho, ou use dois dedos em telas sensíveis ao toque. Clique duas vezes para restaurar a escala. A posição e a escala são lembradas no navegador. A resolução do projeto não muda. Imagens e vídeos exportados usam o prefixo ChartVid.com no nome do arquivo; o conteúdo não recebe marca-d’água obrigatória.
+
 ## Biblioteca visual e edição de imagens
 
 Em Modelos de vídeo, use Assistir para conferir o movimento antes de carregar um modelo. Em Como usar o ChartVid, cada etapa abre sua área do editor. Ao selecionar novamente uma aba, a área recebe destaque temporário. No editor de imagens, Contorno e cores permite realçar a silhueta (inclusive buracos internos), inverter ou recolorir. A cor de fundo da prévia permite testar o contraste; não é gravada na imagem.
@@ -1088,7 +1090,7 @@ Use chartvid-widget.js e um projeto JSON para incorporar o gráfico em outra pá
 
 ## Privacidade, funcionamento local e compatibilidade
 
-Os projetos são processados no navegador. O armazenamento local depende do navegador e pode ser removido; exporte um backup. Imagens HTTPS e fontes remotas podem exigir conexão e permissões CORS. A exportação de vídeo depende dos codecs, memória e recursos do dispositivo. Após o primeiro acesso em HTTPS ou localhost, o ChartVid baixa e verifica os recursos locais. Aguarde a indicação Disponível offline antes de desconectar. Editor, modelos, galerias, idiomas, documentação, projetos locais e exportação compatível com o navegador podem funcionar sem rede. Busca de imagens, novas mídias externas, Google Fonts e serviços de terceiros precisam de conexão. A instalação depende do navegador (menu Instalar ou Adicionar à Tela de Início); em file:// não há Service Worker. O navegador pode remover o cache por falta de espaço ou limpeza de dados. Ao servir arquivos locais, o Service Worker verifica os bytes; se houver corrupção, tenta recuperar somente a mesma geração. O reparo manual verifica também arquivos já presentes. O indicador consulta a presença dos recursos, não é uma verificação contínua de todos os bytes. Não há recarga automática. Ao entrar, voltar à página ou recuperar a conexão, o ChartVid verifica atualizações; reutiliza arquivos verificados e prepara a nova versão sem substituir a atual. Quando o aviso Atualização preparada aparecer, salve os projetos e feche todas as abas e janelas do ChartVid; a próxima abertura aplica a nova versão. Recarregar uma aba pode não ativar a atualização. Se o download falhar, a versão atual permanece. Não há garantia de disponibilidade de recursos externos sem rede. O editor não precisa de scripts de terceiros para criar gráficos. Ao abrir um projeto com imagens HTTPS ou fontes Google, o navegador pode contactar esses provedores, mesmo sem nova ação de pesquisa. O provedor pode receber o IP. A busca de imagens abre o Google com o termo escolhido. No widget, o carregamento de JSON remoto solicita a URL configurada pelo integrador, sem credenciais; o UTM identifica o domínio quando o visitante clica no crédito. O pacote atual não inclui scripts de Analytics ou AdSense. O mapa usa dados Natural Earth de domínio público.
+Os projetos são processados no navegador. O armazenamento local depende do navegador e pode ser removido; exporte um backup. Imagens HTTPS e fontes remotas podem exigir conexão e permissões CORS. A exportação de vídeo depende dos codecs, memória e recursos do dispositivo. Após o primeiro acesso em HTTPS ou localhost, o ChartVid baixa e verifica os recursos locais. Na primeira instalação, aguarde a confirmação Disponível offline antes de desconectar; ela desaparece automaticamente após alguns segundos. Editor, modelos, galerias, idiomas, documentação, projetos locais e exportação compatível com o navegador podem funcionar sem rede. Busca de imagens, novas mídias externas, Google Fonts e serviços de terceiros precisam de conexão. A instalação depende do navegador (menu Instalar ou Adicionar à Tela de Início); em file:// não há Service Worker. O navegador pode remover o cache por falta de espaço ou limpeza de dados. Ao servir arquivos locais, o Service Worker verifica os bytes; se houver corrupção, tenta recuperar somente a mesma geração. O reparo manual verifica também arquivos já presentes. O indicador consulta a presença dos recursos, não é uma verificação contínua de todos os bytes. Não há recarga automática. Ao entrar, voltar à página ou recuperar a conexão, o ChartVid verifica atualizações; reutiliza arquivos verificados e prepara a nova versão sem substituir a atual. Quando o aviso Atualização preparada aparecer, salve os projetos e feche todas as abas e janelas do ChartVid; a próxima abertura aplica a nova versão. Recarregar uma aba pode não ativar a atualização. Se o download falhar, a versão atual permanece. Não há garantia de disponibilidade de recursos externos sem rede. O editor não precisa de scripts de terceiros para criar gráficos. Ao abrir um projeto com imagens HTTPS ou fontes Google, o navegador pode contactar esses provedores, mesmo sem nova ação de pesquisa. O provedor pode receber o IP. A busca de imagens abre o Google com o termo escolhido. No widget, o carregamento de JSON remoto solicita a URL configurada pelo integrador, sem credenciais; o UTM identifica o domínio quando o visitante clica no crédito. O pacote atual não inclui scripts de Analytics ou AdSense. O mapa usa dados Natural Earth de domínio público.
 
 [Política de privacidade](https://chartvid.com/pt/privacidade.html) · [Condições de uso](https://chartvid.com/pt/termos.html)
 

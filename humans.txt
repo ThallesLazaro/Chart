@@ -5,7 +5,7 @@ Idiomas: português (Brasil), English, español.
 Finalidade: criar, editar, animar e exportar gráficos e rankings no navegador.
 
 /* DOCUMENTAÇÃO / DOCUMENTATION / DOCUMENTACIÓN */
-Português: https://chartvid.com/documentacao/
+Português: https://chartvid.com/pt/documentacao/
 English: https://chartvid.com/en/documentation/
 Español: https://chartvid.com/es/documentacion/
 JSON Schema: https://chartvid.com/schema-projeto.json
