@@ -2,7 +2,7 @@
 
 > Free browser-based animated chart and video editor.
 
-The editor does not research or verify data itself; it prepares prompts for manual use with external AI. After cache preparation on HTTPS or localhost, the editor and local resources work offline; external fonts and media may require a connection. Updates are staged in a separate cache; save and close all ChartVid tabs before reopening to apply them.
+The editor does not research or verify data itself; it prepares prompts for manual use with external AI. After cache preparation on HTTPS or localhost, the editor and local resources work offline; external fonts and media may require a connection. Updates are staged in a separate cache and can apply automatically when all public tabs consent. With an editor or older tabs open, save and close all tabs before reopening.
 
 ## Creation and editing
 

@@ -1,17 +1,17 @@
 if(!(location.hostname.toLowerCase()==="chartvid.com"||location.hostname.toLowerCase().endsWith(".chartvid.com")))throw new Error("ChartVid: https://chartvid.com/");
-window.ChartVidDemonstracao = function(_58b9){
-const _9949 ={
+window.ChartVidDemonstracao = function(_9da3){
+const _3ec7 ={
 'pt-BR':['A disputa pela liderança','Evolução de desempenho · dados fictícios','Dados fictícios para demonstração'],
 'en-US':['The race for the lead','Performance over time · fictional data','Fictional demonstration data'],
 'es-ES':['La lucha por el liderazgo','Evolución del rendimiento · datos ficticios','Datos ficticios de demostración']
 };
-const t=_9949[_58b9]|| _9949['pt-BR'];
-const _ded7=[
+const t=_3ec7[_9da3]|| _3ec7['pt-BR'];
+const _df52=[
 ['Atlas','#2585D8','#56BFF2',[84,91,96,88,77,82,92]],
 ['Nova','#6956D4','#A18BF5',[42,57,74,93,98,91,77]],
 ['Orion','#138B7D','#42D3B7',[29,41,55,65,78,85,89]],
 ['Vega','#BC7F25','#F2BC65',[63,70,66,55,53,49,45]],
 ['Luna','#B34D83','#EC91B6',[16,24,31,38,41,37,29]]
 ];
-return{version:1,settings:{...ChartVid.motor.defaults,title:t[0],subtitle:t[1],source:t[2],idiomaNumeros:_58b9,layout:"hor\x69\x7ao\x6etal",theme:'gradient',bg:'#10243B',bg2:'#0B1220',fg:'#F1F5F9',muted:'#A7BAD1',gridColor:'#435A75',accent:'#38BDF8',top:5,modoDensidade:'fixo',decimals:0,duration:18,barHeight:72,roundness:35,larguraNomes:28,yearSize:12,showRank:true,zerosPosicao:false,showLogos:true,logoShape:'circle',logoSize:84,showSource:true,showGrid:true,mostrarMedidor:false,showProgress:true,showLeader:true,watermark:''},periods:['2020','2021','2022','2023','2024','2025','2026'],items:_ded7.map(([name,color,corSecundaria,values],i)=>({id:'demo-'+i,name,color,corSecundaria,values,image:'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="${color}"/><text x="50" y="68" font-family="Arial" font-size="53" font-weight="bold" text-anchor="middle" fill="#ffffff">${name[0]}</text></svg>`)}))};
+return{version:1,settings:{...ChartVid.motor.defaults,title:t[0],subtitle:t[1],source:t[2],idiomaNumeros:_9da3,layout:"hor\x69\x7aonta\x6c",theme:'gradient',bg:'#10243B',bg2:'#0B1220',fg:'#F1F5F9',muted:'#A7BAD1',gridColor:'#435A75',accent:'#38BDF8',top:5,modoDensidade:'fixo',decimals:0,duration:18,barHeight:72,roundness:35,larguraNomes:28,yearSize:12,showRank:true,zerosPosicao:false,showLogos:true,logoShape:'original',logoSize:84,showSource:true,showGrid:true,mostrarMedidor:false,showProgress:true,showLeader:true,watermark:''},periods:['2020','2021','2022','2023','2024','2025','2026'],items:_df52.map(([name,color,corSecundaria,values],i)=>({id:'demo-'+i,name,color,corSecundaria,values,image:'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="${color}"/><text x="50" y="68" font-family="Arial" font-size="53" font-weight="bold" text-anchor="middle" fill="#ffffff">${name[0]}</text></svg>`)}))};
 };

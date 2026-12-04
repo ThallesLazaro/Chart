@@ -2,7 +2,7 @@
 
 > Editor gratuito de gráficos animados y vídeos en el navegador.
 
-El editor no investiga ni verifica datos por sí mismo; genera prompts para uso manual en IA externas. Tras preparar la caché en HTTPS o localhost, el editor y los recursos propios funcionan sin conexión; las fuentes y medios externos pueden requerir red. Las actualizaciones se preparan en una caché separada; guarda y cierra todas las pestañas de ChartVid antes de volver a abrir para aplicarlas.
+El editor no investiga ni verifica datos por sí mismo; genera prompts para uso manual en IA externas. Tras preparar la caché en HTTPS o localhost, el editor y los recursos propios funcionan sin conexión; las fuentes y medios externos pueden requerir red. Las actualizaciones se preparan en una caché separada y pueden aplicarse automáticamente con autorización de todas las pestañas públicas. Si hay un editor o pestañas antiguas abiertas, guarda y cierra todas las pestañas antes de volver a abrir.
 
 ## Creación y edición
 
