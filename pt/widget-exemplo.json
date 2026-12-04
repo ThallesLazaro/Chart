@@ -1,0 +1,59 @@
+{
+    "versao": 2,
+    "configuracoes": {
+        "titulo": "Evolução das vendas",
+        "subtitulo": "Dados fictícios · exemplo",
+        "fonteDados": "Demonstração",
+        "estilo": "horizontal",
+        "proporcao": "16:9",
+        "largura": 1920,
+        "altura": 1080,
+        "duracao": 12,
+        "decimais": 0,
+        "mostrarLider": false,
+        "mostrarLogos": false,
+        "fonte": "Arial",
+        "idiomaNumeros": "pt-BR"
+    },
+    "periodos": [
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+    ],
+    "participantes": [
+        {
+            "nome": "Empresa A",
+            "cor": "#38bdf8",
+            "valores": [
+                100,
+                180,
+                250,
+                320
+            ],
+            "id": "empresa-1"
+        },
+        {
+            "nome": "Empresa B",
+            "cor": "#34d399",
+            "valores": [
+                80,
+                210,
+                230,
+                350
+            ],
+            "id": "empresa-2"
+        },
+        {
+            "nome": "Empresa C",
+            "cor": "#a78bfa",
+            "valores": [
+                60,
+                120,
+                190,
+                280
+            ],
+            "id": "empresa-3"
+        }
+    ]
+}

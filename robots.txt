@@ -1,0 +1,7 @@
+# Modelo de publicação. Não usar na versão de testes.
+User-agent: *
+Disallow: /publicacao/
+Disallow: /ferramentas/
+Disallow: /testes/
+Disallow: /ia.txt
+Sitemap: https://chartvid.com/sitemap.xml

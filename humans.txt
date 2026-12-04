@@ -1,0 +1,30 @@
+/* CHARTVID */
+Site: https://chartvid.com/
+Projeto: ChartVid — Transforme dados em vídeos.
+Idiomas: português (Brasil), English, español.
+Finalidade: criar, editar, animar e exportar gráficos e rankings no navegador.
+
+/* DOCUMENTAÇÃO / DOCUMENTATION / DOCUMENTACIÓN */
+Português: https://chartvid.com/documentacao/
+English: https://chartvid.com/en/documentation/
+Español: https://chartvid.com/es/documentacion/
+JSON Schema: https://chartvid.com/schema-projeto.json
+Widget: https://chartvid.com/chartvid-widget.js
+Informações para IA / AI reference: https://chartvid.com/llms.txt
+
+/* TECNOLOGIA / TECHNOLOGY */
+HTML, CSS, JavaScript, Canvas, IndexedDB, localStorage, Service Worker, Cache Storage, Web App Manifest.
+Os recursos próprios são preparados para acesso offline em HTTPS ou localhost após a conclusão do cache; a instalação e a persistência dependem do navegador.
+As atualizações reutilizam recursos verificados e aguardam o fechamento das abas em uso; não há recarga automática.
+A criação e a edição de projetos ocorrem no dispositivo; a exportação de vídeo depende dos codecs e recursos do navegador.
+Imagens e fontes externas podem requerer rede e permissões do servidor de origem.
+Sem cadastro ou assinatura obrigatória.
+
+/* PRIVACIDADE / PRIVACY / PRIVACIDAD */
+https://chartvid.com/pt/privacidade.html
+https://chartvid.com/en/privacy.html
+https://chartvid.com/es/privacidad.html
+
+/* DADOS DE TERCEIROS / THIRD-PARTY DATA / DATOS DE TERCEROS */
+Mapa: Natural Earth 1:110m, domínio público / public domain / dominio público.
+https://www.naturalearthdata.com/about/terms-of-use/

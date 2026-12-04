@@ -1,0 +1,1139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chartvid.com/schema-projeto.json",
+  "title": "ChartVid — JSON v2",
+  "description": "Recommended strict profile for new projects and sequences. Runtime and semantic checks are still required; this is not a schema for legacy imports, data-only responses or library backups.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/projeto"
+    },
+    {
+      "$ref": "#/$defs/sequencia"
+    }
+  ],
+  "$defs": {
+    "configuracoes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "perfilAnimacao": {
+          "type": "string",
+          "default": "automatico",
+          "enum": [
+            "automatico",
+            "suave",
+            "dinamico",
+            "cinematografico",
+            "minimalista",
+            "instantaneo"
+          ]
+        },
+        "organizacaoComparacao": {
+          "type": "string",
+          "default": "automatico",
+          "enum": [
+            "automatico",
+            "horizontal",
+            "grade",
+            "sobreposicao",
+            "grupos"
+          ]
+        },
+        "ampliarPequenos": {
+          "type": "boolean",
+          "default": true
+        },
+        "linhaBaseComparacao": {
+          "type": "boolean",
+          "default": true
+        },
+        "destacarNovo": {
+          "type": "boolean",
+          "default": true
+        },
+        "legendasSRT": {
+          "type": "string",
+          "default": "",
+          "maxLength": 120000
+        },
+        "proporcao": {
+          "type": "string",
+          "default": "16:9",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:5",
+            "4:3",
+            "21:9",
+            "4k",
+            "4k-vertical",
+            "8k",
+            "8k-vertical",
+            "personalizado"
+          ]
+        },
+        "largura": {
+          "type": "integer",
+          "default": 1920,
+          "minimum": 240,
+          "maximum": 7680,
+          "multipleOf": 2
+        },
+        "altura": {
+          "type": "integer",
+          "default": 1080,
+          "minimum": 240,
+          "maximum": 7680,
+          "multipleOf": 2
+        },
+        "estilo": {
+          "type": "string",
+          "default": "horizontal",
+          "enum": [
+            "horizontal",
+            "vertical",
+            "lista",
+            "linhas",
+            "rosca",
+            "contador",
+            "area",
+            "empilhadas",
+            "podio",
+            "bolhas",
+            "comparativo",
+            "indicadores",
+            "cronologia",
+            "escala-objetos",
+            "duelo-sequencial",
+            "ranking-camera",
+            "revelacao",
+            "corrida",
+            "escala-acumulativa",
+            "raridades",
+            "evolucao-visual",
+            "duelo-atributos",
+            "radar",
+            "distancias",
+            "altitude",
+            "profundidade",
+            "mosaico",
+            "piramide",
+            "pilha-objetos",
+            "antes-depois",
+            "dispersao",
+            "mapa",
+            "calendario",
+            "quiz",
+            "campeonato",
+            "sankey",
+            "contadores-simultaneos",
+            "crescimento"
+          ]
+        },
+        "mostrarNomes": {
+          "type": "boolean",
+          "default": true
+        },
+        "ajustarRotulos": {
+          "type": "string",
+          "default": "reduzir",
+          "enum": [
+            "reduzir",
+            "quebrar",
+            "reticencias"
+          ]
+        },
+        "fonteMinima": {
+          "type": "number",
+          "default": 75,
+          "minimum": 60,
+          "maximum": 100
+        },
+        "mostrarTotal": {
+          "type": "boolean",
+          "default": false
+        },
+        "rotuloTotal": {
+          "type": "string",
+          "default": "Total"
+        },
+        "escopoTotal": {
+          "type": "string",
+          "default": "todos",
+          "enum": [
+            "todos",
+            "visiveis"
+          ]
+        },
+        "gancho": {
+          "type": "string",
+          "default": ""
+        },
+        "duracaoGancho": {
+          "type": "number",
+          "default": 2,
+          "minimum": 0.5,
+          "maximum": 10
+        },
+        "larguraNomes": {
+          "type": "number",
+          "default": 30,
+          "minimum": 12,
+          "maximum": 70
+        },
+        "tamanhoPosicao": {
+          "type": "number",
+          "default": 85,
+          "minimum": 40,
+          "maximum": 140
+        },
+        "prefixoPosicao": {
+          "type": "string",
+          "default": ""
+        },
+        "zerosPosicao": {
+          "type": "boolean",
+          "default": true
+        },
+        "mostrarMedidor": {
+          "type": "boolean",
+          "default": true
+        },
+        "mostrarEixo": {
+          "type": "boolean",
+          "default": false
+        },
+        "decimaisFixos": {
+          "type": "boolean",
+          "default": true
+        },
+        "idiomaNumeros": {
+          "type": "string",
+          "default": "pt-BR",
+          "enum": [
+            "pt-BR",
+            "en-US",
+            "es-ES"
+          ]
+        },
+        "espessuraLinha": {
+          "type": "number",
+          "default": 4,
+          "minimum": 1,
+          "maximum": 15
+        },
+        "aberturaRosca": {
+          "type": "number",
+          "default": 55,
+          "minimum": 0,
+          "maximum": 85
+        },
+        "opacidadeArea": {
+          "type": "number",
+          "default": 24,
+          "minimum": 0,
+          "maximum": 85
+        },
+        "periodosVisiveis": {
+          "type": "integer",
+          "default": 6,
+          "minimum": 2,
+          "maximum": 12
+        },
+        "tamanhoBolhas": {
+          "type": "number",
+          "default": 85,
+          "minimum": 30,
+          "maximum": 100
+        },
+        "mostrarVariacao": {
+          "type": "boolean",
+          "default": true
+        },
+        "posicoes": {
+          "type": "integer",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 300
+        },
+        "tema": {
+          "type": "string",
+          "default": "gradiente",
+          "enum": [
+            "gradiente",
+            "solido"
+          ]
+        },
+        "fundo": {
+          "type": "string",
+          "default": "#101a32",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "fundoSecundario": {
+          "type": "string",
+          "default": "#263d60",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "corTexto": {
+          "type": "string",
+          "default": "#f4f7ff",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "corTextoSecundario": {
+          "type": "string",
+          "default": "#a9b9d3",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "corGrade": {
+          "type": "string",
+          "default": "#71829f",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "corDestaque": {
+          "type": "string",
+          "default": "#fbbf24",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "imagemFundo": {
+          "type": "string",
+          "default": "",
+          "maxLength": 26214400,
+          "pattern": "^(?:$|https://|<svg(?:\\s|>)|data:image/(?:svg\\+xml|png|jpeg|webp|gif|bmp|avif)[;,])"
+        },
+        "nomeImagemFundo": {
+          "type": "string",
+          "default": ""
+        },
+        "opacidadeFundo": {
+          "type": "number",
+          "default": 35,
+          "minimum": 0,
+          "maximum": 100
+        },
+        "encaixeFundo": {
+          "type": "string",
+          "default": "preencher",
+          "enum": [
+            "preencher",
+            "conter",
+            "esticar"
+          ]
+        },
+        "imagemLider": {
+          "type": "boolean",
+          "default": false
+        },
+        "opacidadeImagemLider": {
+          "type": "number",
+          "default": 20,
+          "minimum": 0,
+          "maximum": 100
+        },
+        "tamanhoImagemLider": {
+          "type": "number",
+          "default": 75,
+          "minimum": 20,
+          "maximum": 120
+        },
+        "posicaoImagemLider": {
+          "type": "string",
+          "default": "automatico",
+          "enum": [
+            "automatico",
+            "esquerda",
+            "centro",
+            "direita"
+          ]
+        },
+        "imagemLiderFinal": {
+          "type": "boolean",
+          "default": false
+        },
+        "transicaoImagemLider": {
+          "type": "string",
+          "default": "automatico",
+          "enum": [
+            "automatico",
+            "corte",
+            "personalizada"
+          ]
+        },
+        "duracaoTransicaoImagemLider": {
+          "type": "number",
+          "default": 0.65,
+          "minimum": 0.1,
+          "maximum": 2
+        },
+        "encaixeImagemLider": {
+          "type": "string",
+          "default": "conter",
+          "enum": [
+            "conter",
+            "preencher"
+          ]
+        },
+        "alinhamentoVerticalImagemLider": {
+          "type": "string",
+          "default": "centro",
+          "enum": [
+            "superior",
+            "centro",
+            "inferior"
+          ]
+        },
+        "zoomImagemLider": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 30
+        },
+        "deslocamentoImagemLider": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 15
+        },
+        "desfoqueImagemLider": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 30
+        },
+        "protecaoImagemLider": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 100
+        },
+        "encerramentoVencedor": {
+          "type": "boolean",
+          "default": false
+        },
+        "duracaoEncerramento": {
+          "type": "number",
+          "default": 3,
+          "minimum": 0.5,
+          "maximum": 12
+        },
+        "escurecerEncerramento": {
+          "type": "boolean",
+          "default": true
+        },
+        "imagemEncerramento": {
+          "type": "boolean",
+          "default": true
+        },
+        "fonte": {
+          "type": "string",
+          "default": "Arial",
+          "enum": [
+            "Arial",
+            "Verdana",
+            "Georgia",
+            "Trebuchet MS",
+            "Impact",
+            "Courier New",
+            "system-ui",
+            "Tahoma",
+            "Times New Roman",
+            "monospace",
+            "Inter",
+            "Roboto",
+            "Roboto Condensed",
+            "Roboto Slab",
+            "Montserrat",
+            "Poppins",
+            "Open Sans",
+            "Lato",
+            "Nunito",
+            "Nunito Sans",
+            "Oswald",
+            "Raleway",
+            "Ubuntu",
+            "Work Sans",
+            "DM Sans",
+            "Manrope",
+            "Outfit",
+            "Sora",
+            "Space Grotesk",
+            "Plus Jakarta Sans",
+            "Source Sans 3",
+            "IBM Plex Sans",
+            "IBM Plex Mono",
+            "JetBrains Mono",
+            "Barlow",
+            "Barlow Condensed",
+            "Archivo",
+            "Archivo Narrow",
+            "Fira Sans",
+            "Fira Code",
+            "Rubik",
+            "Noto Sans",
+            "Merriweather",
+            "Playfair Display",
+            "Bebas Neue",
+            "Anton",
+            "League Spartan",
+            "Mulish",
+            "Quicksand",
+            "Exo 2",
+            "Rajdhani",
+            "Urbanist",
+            "google-personalizada"
+          ]
+        },
+        "fonteGooglePersonalizada": {
+          "type": "string",
+          "default": "",
+          "pattern": "^(?:$|[A-Za-z0-9][A-Za-z0-9 -]{0,79})$"
+        },
+        "fonteValores": {
+          "type": "string",
+          "default": "herdar",
+          "enum": [
+            "herdar",
+            "Arial",
+            "Verdana",
+            "Georgia",
+            "Trebuchet MS",
+            "Impact",
+            "Courier New",
+            "system-ui",
+            "Tahoma",
+            "Times New Roman",
+            "monospace",
+            "Inter",
+            "Roboto",
+            "Roboto Condensed",
+            "Roboto Slab",
+            "Montserrat",
+            "Poppins",
+            "Open Sans",
+            "Lato",
+            "Nunito",
+            "Nunito Sans",
+            "Oswald",
+            "Raleway",
+            "Ubuntu",
+            "Work Sans",
+            "DM Sans",
+            "Manrope",
+            "Outfit",
+            "Sora",
+            "Space Grotesk",
+            "Plus Jakarta Sans",
+            "Source Sans 3",
+            "IBM Plex Sans",
+            "IBM Plex Mono",
+            "JetBrains Mono",
+            "Barlow",
+            "Barlow Condensed",
+            "Archivo",
+            "Archivo Narrow",
+            "Fira Sans",
+            "Fira Code",
+            "Rubik",
+            "Noto Sans",
+            "Merriweather",
+            "Playfair Display",
+            "Bebas Neue",
+            "Anton",
+            "League Spartan",
+            "Mulish",
+            "Quicksand",
+            "Exo 2",
+            "Rajdhani",
+            "Urbanist",
+            "google-personalizada"
+          ]
+        },
+        "transicaoZeros": {
+          "type": "boolean",
+          "default": true
+        },
+        "tamanhoTitulo": {
+          "type": "number",
+          "default": 6,
+          "minimum": 2,
+          "maximum": 12
+        },
+        "tamanhoNome": {
+          "type": "number",
+          "default": 4,
+          "minimum": 1,
+          "maximum": 7
+        },
+        "tamanhoValor": {
+          "type": "number",
+          "default": 4.2,
+          "minimum": 1,
+          "maximum": 7
+        },
+        "tamanhoPeriodo": {
+          "type": "number",
+          "default": 13,
+          "minimum": 4,
+          "maximum": 25
+        },
+        "margem": {
+          "type": "number",
+          "default": 5,
+          "minimum": 2,
+          "maximum": 14
+        },
+        "zonaSegura": {
+          "type": "string",
+          "default": "nenhuma",
+          "enum": [
+            "nenhuma",
+            "automatica",
+            "vertical",
+            "horizontal",
+            "manual"
+          ]
+        },
+        "margemSeguraEsquerda": {
+          "type": "number",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 25
+        },
+        "margemSeguraDireita": {
+          "type": "number",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 25
+        },
+        "margemSeguraSuperior": {
+          "type": "number",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 25
+        },
+        "margemSeguraInferior": {
+          "type": "number",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 25
+        },
+        "exibirGuiasSeguranca": {
+          "type": "boolean",
+          "default": true
+        },
+        "adaptarDensidade": {
+          "type": "boolean",
+          "default": false
+        },
+        "modoDensidade": {
+          "type": "string",
+          "enum": [
+            "automatico",
+            "flexivel",
+            "fixo",
+            "legado"
+          ]
+        },
+        "tituloDuasLinhas": {
+          "type": "boolean",
+          "default": true
+        },
+        "alturaBarra": {
+          "type": "number",
+          "default": 73,
+          "minimum": 25,
+          "maximum": 100
+        },
+        "arredondamento": {
+          "type": "number",
+          "default": 35,
+          "minimum": 0,
+          "maximum": 100
+        },
+        "opacidadeBarra": {
+          "type": "number",
+          "default": 100,
+          "minimum": 10,
+          "maximum": 100
+        },
+        "tamanhoLogo": {
+          "type": "number",
+          "default": 85,
+          "minimum": 30,
+          "maximum": 150
+        },
+        "formaLogo": {
+          "type": "string",
+          "default": "circulo",
+          "enum": [
+            "circulo",
+            "arredondado",
+            "quadrado",
+            "original"
+          ]
+        },
+        "posicaoNome": {
+          "type": "string",
+          "default": "fora",
+          "enum": [
+            "fora",
+            "dentro",
+            "automatico"
+          ]
+        },
+        "posicaoValor": {
+          "type": "string",
+          "default": "automatico",
+          "enum": [
+            "fora",
+            "dentro",
+            "fixo",
+            "automatico"
+          ]
+        },
+        "alinhamentoTitulo": {
+          "type": "string",
+          "default": "esquerda",
+          "enum": [
+            "esquerda",
+            "centro",
+            "direita"
+          ]
+        },
+        "mostrarPosicao": {
+          "type": "boolean",
+          "default": true
+        },
+        "mostrarLogos": {
+          "type": "boolean",
+          "default": true
+        },
+        "mostrarValores": {
+          "type": "boolean",
+          "default": true
+        },
+        "mostrarPeriodo": {
+          "type": "boolean",
+          "default": true
+        },
+        "mostrarGrade": {
+          "type": "boolean",
+          "default": true
+        },
+        "mostrarFonte": {
+          "type": "boolean",
+          "default": true
+        },
+        "mostrarProgresso": {
+          "type": "boolean",
+          "default": true
+        },
+        "mostrarLider": {
+          "type": "boolean",
+          "default": true
+        },
+        "mostrarZeros": {
+          "type": "boolean",
+          "default": false
+        },
+        "escala": {
+          "type": "string",
+          "default": "dinamica",
+          "enum": [
+            "dinamica",
+            "global",
+            "fixa"
+          ]
+        },
+        "maximoEscala": {
+          "type": "number",
+          "default": 100,
+          "minimum": 1,
+          "maximum": 1000000000000000000
+        },
+        "ordenacao": {
+          "type": "string",
+          "default": "decrescente",
+          "enum": [
+            "crescente",
+            "decrescente"
+          ]
+        },
+        "titulo": {
+          "type": "string",
+          "default": "Redes sociais em ascensão"
+        },
+        "subtitulo": {
+          "type": "string",
+          "default": "Evolução da popularidade · 2002–2026"
+        },
+        "fonteDados": {
+          "type": "string",
+          "default": "Dados fictícios para demonstração"
+        },
+        "marcaDagua": {
+          "type": "string",
+          "default": ""
+        },
+        "prefixo": {
+          "type": "string",
+          "default": ""
+        },
+        "sufixo": {
+          "type": "string",
+          "default": ""
+        },
+        "formatoNumero": {
+          "type": "string",
+          "default": "completo",
+          "enum": [
+            "compacto",
+            "completo",
+            "padrao",
+            "puro",
+            "bruto"
+          ]
+        },
+        "decimais": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 3
+        },
+        "duracao": {
+          "type": "number",
+          "default": 20,
+          "minimum": 2,
+          "maximum": 300
+        },
+        "pausaInicial": {
+          "type": "number",
+          "default": 0.7,
+          "minimum": 0,
+          "maximum": 30
+        },
+        "pausaFinal": {
+          "type": "number",
+          "default": 1.5,
+          "minimum": 0,
+          "maximum": 30
+        },
+        "transicao": {
+          "type": "number",
+          "default": 0.8,
+          "minimum": 0,
+          "maximum": 4
+        },
+        "interpolacao": {
+          "type": "string",
+          "default": "linear",
+          "enum": [
+            "linear",
+            "suave",
+            "degrau"
+          ]
+        },
+        "dadosAusentes": {
+          "type": "string",
+          "default": "interpolar",
+          "enum": [
+            "interpolar",
+            "zero",
+            "repetir"
+          ]
+        },
+        "modoPeriodo": {
+          "type": "string",
+          "default": "igual",
+          "enum": [
+            "igual",
+            "numerico"
+          ]
+        },
+        "modoAno": {
+          "type": "string",
+          "default": "continuo",
+          "enum": [
+            "continuo",
+            "discreto"
+          ]
+        },
+        "fps": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 15,
+          "maximum": 240,
+          "enum": [
+            24,
+            25,
+            30,
+            50,
+            60,
+            90,
+            120,
+            144,
+            240
+          ]
+        },
+        "formatoVideo": {
+          "type": "string",
+          "default": "automatico",
+          "enum": [
+            "automatico",
+            "mp4",
+            "webm"
+          ]
+        },
+        "taxaBits": {
+          "type": "number",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 200
+        },
+        "formatoImagem": {
+          "type": "string",
+          "default": "png",
+          "enum": [
+            "png",
+            "jpeg",
+            "webp"
+          ]
+        },
+        "qualidadeImagem": {
+          "type": "number",
+          "default": 92,
+          "minimum": 10,
+          "maximum": 100
+        },
+        "transparente": {
+          "type": "boolean",
+          "default": false
+        },
+        "audio": {
+          "type": "string",
+          "default": "",
+          "pattern": "^(?:$|data:audio/[^;,]+;base64,)"
+        },
+        "nomeAudio": {
+          "type": "string",
+          "default": ""
+        },
+        "volume": {
+          "type": "number",
+          "default": 65,
+          "minimum": 0,
+          "maximum": 100
+        },
+        "repetirAudio": {
+          "type": "boolean",
+          "default": true
+        },
+        "suavizarAudio": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "participante": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nome",
+        "cor",
+        "valores"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,40}$"
+        },
+        "nome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150,
+          "pattern": "\\S"
+        },
+        "cor": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "corSecundaria": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "imagem": {
+          "type": "string",
+          "maxLength": 26214400,
+          "pattern": "^(?:$|https://|<svg(?:\\s|>)|data:image/(?:svg\\+xml|png|jpeg|webp|gif|bmp|avif)[;,])"
+        },
+        "imagemUrl": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "pattern": "^https://[^\\s/@?#]+(?:[/?#][^\\s]*)?$",
+              "maxLength": 26214400
+            }
+          ]
+        },
+        "pesquisaImagem": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "tipoImagem": {
+          "enum": [
+            "auto",
+            "icone",
+            "logo",
+            "foto"
+          ]
+        },
+        "valores": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 250,
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1000000000000000000
+          }
+        }
+      }
+    },
+    "projeto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "versao",
+        "configuracoes",
+        "periodos",
+        "participantes"
+      ],
+      "properties": {
+        "versao": {
+          "const": 2
+        },
+        "configuracoes": {
+          "$ref": "#/$defs/configuracoes"
+        },
+        "periodos": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 250,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+          }
+        },
+        "participantes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 300,
+          "items": {
+            "$ref": "#/$defs/participante"
+          }
+        }
+      }
+    },
+    "sequencia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "versao",
+        "tipo",
+        "configuracoes",
+        "cenas"
+      ],
+      "properties": {
+        "versao": {
+          "const": 2
+        },
+        "tipo": {
+          "const": "sequencia"
+        },
+        "configuracoes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "proporcao": {
+              "$ref": "#/$defs/configuracoes/properties/proporcao"
+            },
+            "largura": {
+              "$ref": "#/$defs/configuracoes/properties/largura"
+            },
+            "altura": {
+              "$ref": "#/$defs/configuracoes/properties/altura"
+            },
+            "fps": {
+              "$ref": "#/$defs/configuracoes/properties/fps"
+            },
+            "formatoVideo": {
+              "$ref": "#/$defs/configuracoes/properties/formatoVideo"
+            },
+            "taxaBits": {
+              "$ref": "#/$defs/configuracoes/properties/taxaBits"
+            },
+            "audio": {
+              "$ref": "#/$defs/configuracoes/properties/audio"
+            },
+            "nomeAudio": {
+              "$ref": "#/$defs/configuracoes/properties/nomeAudio"
+            },
+            "volume": {
+              "$ref": "#/$defs/configuracoes/properties/volume"
+            },
+            "repetirAudio": {
+              "$ref": "#/$defs/configuracoes/properties/repetirAudio"
+            },
+            "suavizarAudio": {
+              "$ref": "#/$defs/configuracoes/properties/suavizarAudio"
+            },
+            "titulo": {
+              "$ref": "#/$defs/configuracoes/properties/titulo"
+            }
+          }
+        },
+        "cenas": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "projeto",
+              "transicao"
+            ],
+            "properties": {
+              "projeto": {
+                "$ref": "#/$defs/projeto"
+              },
+              "transicao": {
+                "enum": [
+                  "corte",
+                  "fade"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

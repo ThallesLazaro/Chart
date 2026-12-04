@@ -1,0 +1,28 @@
+# ChartVid
+
+> Editor gratuito de gráficos animados y vídeos en el navegador.
+
+El editor no investiga ni verifica datos por sí mismo; genera prompts para uso manual en IA externas. Tras preparar la caché en HTTPS o localhost, el editor y los recursos propios funcionan sin conexión; las fuentes y medios externos pueden requerir red. Las actualizaciones se preparan en una caché separada; guarda y cierra todas las pestañas de ChartVid antes de volver a abrir para aplicarlas.
+
+## Creación y edición
+
+Gráficos: 38 estilos, incluidos rankings, series temporales, comparaciones, mapas, quiz y flujos. Importa CSV, TSV o JSON; edita y actualiza datos, imágenes y composición; organiza proyectos y escenas en el almacenamiento local. Exporta vídeos, imágenes y JSON según la compatibilidad del navegador. Hasta 300 participantes y 250 períodos por proyecto; hasta 20 escenas y 300 segundos por secuencia. Usa null para datos desconocidos, cero solo cuando esté confirmado. JSON v2 tiene 126 opciones de configuración; los nombres de las claves no cambian entre idiomas.
+
+## Documentación completa
+- [pt-BR](https://chartvid.com/documentacao/) · [ChartVid](https://chartvid.com/) · [llms.txt](https://chartvid.com/llms.txt)
+- [en-US](https://chartvid.com/en/documentation/) · [ChartVid](https://chartvid.com/en/) · [llms.txt](https://chartvid.com/en/llms.txt)
+- [es-ES](https://chartvid.com/es/documentacion/) · [ChartVid](https://chartvid.com/es/) · [llms.txt](https://chartvid.com/es/llms.txt)
+- [Documentación completa — texto / text](https://chartvid.com/es/llms-full.txt)
+- [Abrir editor](https://chartvid.com/editor.html?lang=es-ES)
+
+## JSON Schema y ejemplos
+- [JSON Schema](https://chartvid.com/schema-projeto.json)
+- [JSON](https://chartvid.com/es/documentacion/exemplo-projeto.json)
+- [Ejemplo de secuencia](https://chartvid.com/es/documentacion/exemplo-sequencia.json)
+- [API del widget](https://chartvid.com/es/guia-widget.html)
+- [Widget JavaScript](https://chartvid.com/chartvid-widget.js)
+
+## Galería de gráficos
+- [Galería de gráficos](https://chartvid.com/es/galeria.html)
+- [Política de privacidad](https://chartvid.com/es/privacidad.html)
+- [Condiciones de uso](https://chartvid.com/es/terminos-de-uso.html)

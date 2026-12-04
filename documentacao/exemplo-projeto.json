@@ -1,0 +1,57 @@
+{
+  "versao": 2,
+  "configuracoes": {
+    "titulo": "Exemplo fictício de vendas",
+    "subtitulo": "Unidades por mês · dados demonstrativos",
+    "fonteDados": "Dados fictícios para demonstrar o formato JSON; não são estatísticas reais.",
+    "estilo": "horizontal",
+    "proporcao": "16:9",
+    "largura": 1920,
+    "altura": 1080,
+    "duracao": 12,
+    "posicoes": 2,
+    "modoDensidade": "fixo",
+    "mostrarNomes": true,
+    "mostrarValores": true,
+    "mostrarPeriodo": true,
+    "mostrarTotal": false,
+    "mostrarZeros": false,
+    "dadosAusentes": "zero",
+    "interpolacao": "linear",
+    "decimais": 0,
+    "idiomaNumeros": "pt-BR"
+  },
+  "periodos": [
+    "2025-01",
+    "2025-02",
+    "2025-03"
+  ],
+  "participantes": [
+    {
+      "id": "filial-1",
+      "nome": "Filial A",
+      "cor": "#2563EB",
+      "imagem": "",
+      "pesquisaImagem": "Filial A",
+      "tipoImagem": "auto",
+      "valores": [
+        20,
+        35,
+        40
+      ]
+    },
+    {
+      "id": "filial-2",
+      "nome": "Filial B",
+      "cor": "#16A34A",
+      "imagem": "",
+      "pesquisaImagem": "Filial B",
+      "tipoImagem": "auto",
+      "valores": [
+        30,
+        25,
+        45
+      ]
+    }
+  ]
+}

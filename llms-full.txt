@@ -1,0 +1,1094 @@
+# ChartVid — Documentação completa
+
+Editor gratuito de gráficos animados e vídeos, executado no navegador.
+O editor não pesquisa nem verifica dados por conta própria; gera prompts para uso manual em IAs externas. Após a preparação do cache em HTTPS ou localhost, o editor e os recursos próprios funcionam offline; fontes e mídias externas podem exigir rede. Atualizações são preparadas em cache separado; salve e feche todas as abas do ChartVid antes de reabrir para aplicá-las.
+https://chartvid.com/documentacao/
+
+## Comece no modo Básico
+
+Em Seus dados, escolha importar, editar a tabela, usar um modelo ou pesquisar com IA. No painel Visual, escolha o formato e o gráfico; em Textos, ajuste o título e os números. Use Avançado para detalhes. Para um PNG ou SVG transparente, selecione Original (sem fundo ou recorte) em Formato da imagem. A opção é global e não remove fundos opacos já existentes.
+
+## Organização do editor
+
+Em Seus dados, edite os participantes e períodos. Em Visual, escolha o estilo, a ordenação, a escala e as cores. Textos reúne textos, números e informações exibidas. Animação controla duração, movimento e encerramento. Mídia reúne imagens e áudio; Exportar controla o arquivo de saída. O modo avançado oferece ajustes adicionais. Controles sem efeito no estilo atual ficam ocultos, mas seus valores são preservados.
+
+## Comece pelos dados
+
+Importe CSV, TSV ou JSON ou preencha a tabela do editor. Use a mesma unidade para todos os participantes, períodos únicos e valores não negativos. Dados desconhecidos devem permanecer nulos; zero representa um valor confirmado.
+
+## Editar e atualizar os dados
+
+Em Dados → Editar tabela, o modo Por período é o padrão em telas de até 600 px. Alterne para Planilha para ver várias colunas, ou amplie a tabela. Use Editar valores em lote para colar, preencher, copiar ou transformar intervalos; células vazias permanecem distintas de zeros. Confira as mudanças antes de aplicar e use Desfazer se necessário.
+
+Para atualizar o projeto sem perder personalizações, use Mesclar CSV / TSV ou Revisar dados com IA. A mesclagem preserva valores conhecidos até você aprovar conflitos; dados omitidos não são apagados. Confirme a unidade e as colunas do arquivo. A substituição integral é uma opção separada.
+
+Confirme valores, nomes e períodos ao sair do campo. Uma entrada numérica inválida mantém o valor anterior; somente limpar a célula grava null. São aceitos números de 0 a 10^18, ponto ou vírgula decimal e notação científica, sem separadores de milhares. A importação de CSV/TSV e a edição em lote usam a mesma validação numérica.
+
+## Use fontes verificáveis
+
+Os modelos incluem dados reais com fonte e exemplos fictícios identificados. Ao pesquisar dados com uma IA externa, confira as fontes e não trate interpolação da animação como observação histórica. O gerador prepara o prompt; não envia seus dados automaticamente.
+
+## Formato JSON: exemplo importável
+
+O exemplo abaixo é fictício e serve exclusivamente para demonstrar a estrutura de um projeto. As propriedades JSON têm os mesmos nomes em todos os idiomas. versao: 2 identifica o formato do arquivo, não a versão pública do site.
+
+Um projeto individual contém configuracoes, periodos e participantes. Use de 1 a 250 períodos únicos (texto não vazio, até 60 caracteres) e de 1 a 300 participantes. Cada lista valores deve ter exatamente um elemento por período, na mesma ordem: um número entre 0 e 10^18 ou null. Use IDs únicos com até 40 caracteres (letras ASCII, dígitos, hífen e sublinhado). Não escreva números como texto. A unidade é descrita no subtítulo e, quando útil, no sufixo. O motor completa configurações omitidas; para manter todas as escolhas, exporte o JSON completo pelo editor.
+
+```json
+{
+  "versao": 2,
+  "configuracoes": {
+    "titulo": "Exemplo fictício de vendas",
+    "subtitulo": "Unidades por mês · dados demonstrativos",
+    "fonteDados": "Dados fictícios para demonstrar o formato JSON; não são estatísticas reais.",
+    "estilo": "horizontal",
+    "proporcao": "16:9",
+    "largura": 1920,
+    "altura": 1080,
+    "duracao": 12,
+    "posicoes": 2,
+    "modoDensidade": "fixo",
+    "mostrarNomes": true,
+    "mostrarValores": true,
+    "mostrarPeriodo": true,
+    "mostrarTotal": false,
+    "mostrarZeros": false,
+    "dadosAusentes": "zero",
+    "interpolacao": "linear",
+    "decimais": 0,
+    "idiomaNumeros": "pt-BR"
+  },
+  "periodos": [
+    "2025-01",
+    "2025-02",
+    "2025-03"
+  ],
+  "participantes": [
+    {
+      "id": "filial-1",
+      "nome": "Filial A",
+      "cor": "#2563EB",
+      "imagem": "",
+      "pesquisaImagem": "Filial A",
+      "tipoImagem": "auto",
+      "valores": [
+        20,
+        35,
+        40
+      ]
+    },
+    {
+      "id": "filial-2",
+      "nome": "Filial B",
+      "cor": "#16A34A",
+      "imagem": "",
+      "pesquisaImagem": "Filial B",
+      "tipoImagem": "auto",
+      "valores": [
+        30,
+        25,
+        45
+      ]
+    }
+  ]
+}
+```
+
+O exemplo usa meses como rótulos, sem supor datas para gráficos de atributos, fluxos ou perguntas. null é desconhecido; zero é uma observação confirmada. dadosAusentes controla a apresentação visual de lacunas, não altera as observações do arquivo. A interpolação linear e suave representa movimento entre observações, não medições adicionais. Ao solicitar dados de uma IA, exija fontes verificáveis e não invente imagens ou valores. Os campos pesquisaImagem e tipoImagem orientam a busca, não representam uma imagem real.
+
+[Exemplo de sequência com várias cenas](https://chartvid.com/sequencia-exemplo.json)
+
+## Validação, dados ausentes e compatibilidade
+
+O schema descreve o formato estrito recomendado para projetos novos, não todos os formatos que o importador consegue migrar. Valide também no motor: IDs únicos (a comparação é sensível a maiúsculas), nomes não vazios, períodos únicos após remover espaços nas extremidades, exatamente um valor por período, mídia realmente decodificável e compatibilidade matemática de cada estilo. O schema não verifica relações entre listas, duração somada, conteúdo SRT, segurança/decodificação de mídia nem fontes factuais. O importador pode gerar IDs, ajustar configurações, aceitar formatos antigos e JSON apenas de dados; isso não torna essas entradas exemplos do contrato canônico. Arquivo de projeto: até 100 MiB no importador. O formato de backup da biblioteca (tipo chartvid-backup) é outro contrato.
+
+Participantes: id (1–40 caracteres ASCII, letras, dígitos, _ e -), nome (até 150 caracteres), cor (#RRGGBB), corSecundaria opcional (cor ou null), imagem (vazia, URL HTTPS, SVG ou data URL de imagem), imagemUrl (URL HTTPS original ou vazia), pesquisaImagem (até 240 caracteres), tipoImagem (auto, icone, logo, foto) e valores (0 a 10^18 ou null). Use mídia autorizada. URLs de imagem não podem conter credenciais; CORS e suporte do navegador continuam necessários. Não forneça HTML, scripts ou Base64 fictício. O motor usa números JavaScript; inteiros acima de 2^53−1 podem perder precisão.
+
+A interpolação não acrescenta dados ao arquivo. Use null para desconhecidos; zero apenas quando confirmado. Se dadosAusentes=zero, a ausência é desenhada como zero, não é uma medição. O formato JSON aceita até 250 períodos e 300 participantes por cena.
+
+## Referência de configurações JSON
+
+As 126 propriedades abaixo são as chaves públicas de configuracoes. Os tipos, opções e padrões vêm do motor; as explicações são compartilhadas com o gerador de prompts. As propriedades são opcionais; declare modoDensidade explicitamente para projetos novos. O padrão em memória é mostrado, mas o editor pode escolher outros valores ao aplicar um modelo. Dimensões de presets não são aplicadas automaticamente em todo projeto individual: informe largura e altura coerentes.
+
+[Baixar JSON Schema (Draft 2020-12)](https://chartvid.com/schema-projeto.json)
+
+### perfilAnimacao
+
+perfilAnimacao=automatico (padrão), suave, dinamico, cinematografico, minimalista, instantaneo. Ajusta somente a apresentação: janela de transição de posição (fatores 1/1,25/0,65/1,5/0,5/0, limitada a 4 s), revelação visual de alguns estilos e câmera histórica de linhas/áreas (dinamico/cinematografico, mais de seis períodos). Minimalista e instantaneo removem alguns efeitos decorativos; instantaneo não altera interpolacao nem transforma valores em degraus. Aplicável aos 38 estilos: ritmo de câmera acumulativa e ranking-camera, revelações visuais de rosca, raridades, evolução visual, duelo de atributos, dispersão e campeonato, destaques de bolhas, comparativo, indicadores, cronologia, mapa, calendário e contadores, câmera de crescimento e revelação de empilhadas. Em séries constantes ou com uma única observação, a entrada progressiva apresenta participantes, fatias e cartões sem alterar números, dimensões finais ou escalas. Instantaneo dispensa essa entrada; nos estilos sequenciais a apresentação por etapas continua. Ajuste duração e pausas para evitar longos quadros imóveis. Não inventar valores, modificar escalas ou tratar efeitos como medições.
+
+perfilAnimacao
+
+Aceita: texto · "automatico" / "suave" / "dinamico" / "cinematografico" / "minimalista" / "instantaneo" Padrão: "automatico"
+
+### organizacaoComparacao / ampliarPequenos / linhaBaseComparacao / destacarNovo
+
+Comparação de dimensões (escala-objetos e escala-acumulativa): organizacaoComparacao=automatico/horizontal/grade/sobreposicao/grupos; automatico adapta linhas e colunas à proporção, horizontal mantém uma linha, sobreposicao usa contornos/imagens translúcidas na mesma base, grupos acrescenta detalhes. ampliarPequenos=true reserva detalhes para grandezas muito diferentes; cada detalhe declara escala própria. linhaBaseComparacao liga a base; destacarNovo mostra o item atual no rodapé do gráfico. Para distancias, altitude e profundidade, mantenha eixo linear e detalhes com teto indicado; somente ampliarPequenos e destacarNovo se aplicam. Todos os estilos acima revelam em ordem crescente os valores conhecidos da primeira coluna, sem limitar por posicoes. Use duração suficiente e pausaFinal para a visão geral; dimensões físicas positivas em unidade única, zero permitido nos eixos. Não aumente artificialmente objetos pequenos; traços indicam dimensões inferiores a um pixel. Imagens devem ser proporcionais e recortadas. Em projetos extensos, rótulos podem ser reduzidos ou omitidos.
+
+organizacaoComparacao
+
+Aceita: texto · "automatico" / "horizontal" / "grade" / "sobreposicao" / "grupos" Padrão: "automatico"
+
+ampliarPequenos
+
+Aceita: booleano Padrão: true
+
+linhaBaseComparacao
+
+Aceita: booleano Padrão: true
+
+destacarNovo
+
+Aceita: booleano Padrão: true
+
+### legendasSRT
+
+legendasSRT: string SRT opcional, padrão vazio. Intervalos em segundos de vídeo (HH:MM:SS,mmm --> HH:MM:SS,mmm), até 500, sem sobreposição, até 240 caracteres por legenda, 120.000 no total. Texto literal, faixa reservada em todos os quadros. Use apenas texto correto e sincronizado; em sequência, tempos locais por cena. Não invente transcrição ou áudio.
+
+legendasSRT
+
+Aceita: texto · ≤ 120000 chars Padrão: ""
+
+### imagemLider / opacidadeImagemLider / tamanhoImagemLider / posicaoImagemLider / imagemLiderFinal
+
+imagemLider=false por padrão. Em horizontal, vertical, lista, contador, podio e corrida, true usa a imagem existente do primeiro na ordenação, atrás dos elementos; sem imagem, nada aparece. opacidadeImagemLider 0–100 (20); tamanhoImagemLider 20–120% do menor lado útil (75); posicaoImagemLider=automatico/esquerda/centro/direita (automático à direita); imagemLiderFinal=true restringe ao encerramento. Na corrida, usa a maior velocidade da primeira coluna. Transição suave usa a janela de transicao, perfil instantaneo sem suavização. Não altera os dados; use contraste e opacidade baixa.
+
+imagemLider
+
+Aceita: booleano Padrão: false
+
+opacidadeImagemLider
+
+Aceita: número · 0 – 100 Padrão: 20
+
+tamanhoImagemLider
+
+Aceita: número · 20 – 120 Padrão: 75
+
+posicaoImagemLider
+
+Aceita: texto · "automatico" / "esquerda" / "centro" / "direita" Padrão: "automatico"
+
+imagemLiderFinal
+
+Aceita: booleano Padrão: false
+
+### transicaoImagemLider / duracaoTransicaoImagemLider / encaixeImagemLider / alinhamentoVerticalImagemLider / zoomImagemLider / deslocamentoImagemLider / desfoqueImagemLider / protecaoImagemLider
+
+Imagem do líder: transicaoImagemLider=automatico (padrão), corte ou personalizada; duracaoTransicaoImagemLider 0,1–2 s, apenas personalizada. encaixeImagemLider=conter (imagem inteira) ou preencher (recorte quadrado central). alinhamentoVerticalImagemLider=superior/centro/inferior. zoomImagemLider 0–30%, deslocamentoImagemLider 0–15%, movimento ao longo da cena, não no tempo real. desfoqueImagemLider 0–30 pixels equivalentes a 1080 no lado menor; protecaoImagemLider 0–100% reduz a opacidade da imagem com gradiente, não escurece o fundo. Efeitos adicionais desativados por padrão; instantaneo desliga transição e movimento.
+
+transicaoImagemLider
+
+Aceita: texto · "automatico" / "corte" / "personalizada" Padrão: "automatico"
+
+duracaoTransicaoImagemLider
+
+Aceita: número · 0.1 – 2 Padrão: 0.65
+
+encaixeImagemLider
+
+Aceita: texto · "conter" / "preencher" Padrão: "conter"
+
+alinhamentoVerticalImagemLider
+
+Aceita: texto · "superior" / "centro" / "inferior" Padrão: "centro"
+
+zoomImagemLider
+
+Aceita: número · 0 – 30 Padrão: 0
+
+deslocamentoImagemLider
+
+Aceita: número · 0 – 15 Padrão: 0
+
+desfoqueImagemLider
+
+Aceita: número · 0 – 30 Padrão: 0
+
+protecaoImagemLider
+
+Aceita: número · 0 – 100 Padrão: 0
+
+### encerramentoVencedor / duracaoEncerramento / escurecerEncerramento / imagemEncerramento
+
+encerramentoVencedor=false por padrão; ative apenas a pedido. Em horizontal, vertical, lista, contador, podio e corrida de uma coluna, apresenta o primeiro colocado no último período, sem lacunas nem empate. duracaoEncerramento 0,5–12 s, limitada a 40% da duração total; a pausa final cresce se necessário, sem aumentar o vídeo. escurecerEncerramento e imagemEncerramento controlam fundo e imagem existente.
+
+encerramentoVencedor
+
+Aceita: booleano Padrão: false
+
+duracaoEncerramento
+
+Aceita: número · 0.5 – 12 Padrão: 3
+
+escurecerEncerramento
+
+Aceita: booleano Padrão: true
+
+imagemEncerramento
+
+Aceita: booleano Padrão: true
+
+### modoDensidade
+
+modoDensidade=automatico (padrão para novos projetos) calcula posições pela área útil e ignora posicoes em horizontal, vertical, lista e contador. flexivel usa posicoes como mínimo, aumenta quando cabe mais e pode superar a capacidade recomendada; fixo usa posicoes como máximo exato, até o total de participantes. legado reproduz a redução antiga e respeita adaptarDensidade. A capacidade é constante durante o vídeo; considera proporção, fontes, imagens, margens, área segura, título, rodapé e legendas. Não garante legibilidade de nomes longos. Outros estilos preservam limites próprios. Projetos antigos sem a chave mantêm o comportamento anterior. Use automatico salvo pedido explícito de quantidade fixa.
+
+modoDensidade
+
+Aceita: texto · "automatico" / "flexivel" / "fixo" / "legado" Padrão: automatico em projetos novos; sem a chave, fixo ou legado conforme adaptarDensidade
+
+### proporcao / largura / altura / estilo / posicoes
+
+proporcao seleciona o formato; largura/altura são pixels pares da saída (coerentes com o preset); estilo escolhe o renderizador; posicoes é referência ou limite conforme modoDensidade, nunca o total pesquisado. Pódio limita a 3, comparativo a 2 e cronologia a 1 série.
+
+proporcao
+
+Aceita: texto · "16:9" / "9:16" / "1:1" / "4:5" / "4:3" / "21:9" / "4k" / "4k-vertical" / "8k" / "8k-vertical" / "personalizado" Padrão: "16:9"
+
+largura
+
+Aceita: inteiro · 240 – 7680 · 2 px × n Padrão: 1920
+
+altura
+
+Aceita: inteiro · 240 – 7680 · 2 px × n Padrão: 1080
+
+estilo
+
+Aceita: texto · "horizontal" / "vertical" / "lista" / "linhas" / "rosca" / "contador" / "area" / "empilhadas" / "podio" / "bolhas" / "comparativo" / "indicadores" / "cronologia" / "escala-objetos" / "duelo-sequencial" / "ranking-camera" / "revelacao" / "corrida" / "escala-acumulativa" / "raridades" / "evolucao-visual" / "duelo-atributos" / "radar" / "distancias" / "altitude" / "profundidade" / "mosaico" / "piramide" / "pilha-objetos" / "antes-depois" / "dispersao" / "mapa" / "calendario" / "quiz" / "campeonato" / "sankey" / "contadores-simultaneos" / "crescimento" Padrão: "horizontal"
+
+posicoes
+
+Aceita: inteiro · 1 – 300 Padrão: 8
+
+### tema / fundo / fundoSecundario / corTexto / corTextoSecundario / corGrade / corDestaque
+
+tema solido usa fundo; gradiente combina fundo e fundoSecundario. corTexto é a cor externa principal; corTextoSecundario serve a legendas e textos auxiliares; corGrade às linhas/medidores; corDestaque ao período, gancho e destaques. Todas são #RRGGBB. Contraste primeiro, paleta depois.
+
+tema
+
+Aceita: texto · "gradiente" / "solido" Padrão: "gradiente"
+
+fundo
+
+Aceita: texto · #RRGGBB Padrão: "#101a32"
+
+fundoSecundario
+
+Aceita: texto · #RRGGBB Padrão: "#263d60"
+
+corTexto
+
+Aceita: texto · #RRGGBB Padrão: "#f4f7ff"
+
+corTextoSecundario
+
+Aceita: texto · #RRGGBB Padrão: "#a9b9d3"
+
+corGrade
+
+Aceita: texto · #RRGGBB Padrão: "#71829f"
+
+corDestaque
+
+Aceita: texto · #RRGGBB Padrão: "#fbbf24"
+
+### imagemFundo / nomeImagemFundo / opacidadeFundo / encaixeFundo
+
+imagemFundo segue formatos de imagem aceitos; nomeImagemFundo é apenas identificação do arquivo; opacidadeFundo é 0–100%; encaixeFundo=preencher recorta, conter preserva a imagem inteira, esticar deforma. Não gerar mídia fictícia; vazio mantém o fundo de cor.
+
+imagemFundo
+
+Aceita: texto · ≤ 26214400 chars Padrão: ""
+
+nomeImagemFundo
+
+Aceita: texto Padrão: ""
+
+opacidadeFundo
+
+Aceita: número · 0 – 100 Padrão: 35
+
+encaixeFundo
+
+Aceita: texto · "preencher" / "conter" / "esticar" Padrão: "preencher"
+
+### fonte / fonteGooglePersonalizada / fonteValores / tamanhoTitulo / tamanhoNome / tamanhoValor / tamanhoPeriodo / fonteMinima / ajustarRotulos / tituloDuasLinhas
+
+Para barras, comece com tamanhoNome=4 e tamanhoValor=4.2; aumente ou reduza conforme a altura das linhas, os nomes e a reserva dos números. fonte é família geral; fonteGooglePersonalizada só vale quando escolhida google-personalizada; fonteValores=herdar ou família independente. tamanhoTitulo/Nome/Valor/Periodo são percentuais da menor dimensão útil, limitados pelo espaço do layout, não pixels. fonteMinima é o piso relativo preferido no ajuste; o motor pode truncar quando não cabe. ajustarRotulos=reduzir, quebrar ou reticencias; quebrar favorece até duas linhas se houver altura. tituloDuasLinhas permite quebra no título. Faça nomes e números grandes o suficiente e evite títulos excessivos.
+
+fonte
+
+Aceita: texto · "Arial" / "Verdana" / "Georgia" / "Trebuchet MS" / "Impact" / "Courier New" / "system-ui" / "Tahoma" / "Times New Roman" / "monospace" / "Inter" / "Roboto" / "Roboto Condensed" / "Roboto Slab" / "Montserrat" / "Poppins" / "Open Sans" / "Lato" / "Nunito" / "Nunito Sans" / "Oswald" / "Raleway" / "Ubuntu" / "Work Sans" / "DM Sans" / "Manrope" / "Outfit" / "Sora" / "Space Grotesk" / "Plus Jakarta Sans" / "Source Sans 3" / "IBM Plex Sans" / "IBM Plex Mono" / "JetBrains Mono" / "Barlow" / "Barlow Condensed" / "Archivo" / "Archivo Narrow" / "Fira Sans" / "Fira Code" / "Rubik" / "Noto Sans" / "Merriweather" / "Playfair Display" / "Bebas Neue" / "Anton" / "League Spartan" / "Mulish" / "Quicksand" / "Exo 2" / "Rajdhani" / "Urbanist" / "google-personalizada" Padrão: "Arial"
+
+fonteGooglePersonalizada
+
+Aceita: texto Padrão: ""
+
+fonteValores
+
+Aceita: texto · "herdar" / "Arial" / "Verdana" / "Georgia" / "Trebuchet MS" / "Impact" / "Courier New" / "system-ui" / "Tahoma" / "Times New Roman" / "monospace" / "Inter" / "Roboto" / "Roboto Condensed" / "Roboto Slab" / "Montserrat" / "Poppins" / "Open Sans" / "Lato" / "Nunito" / "Nunito Sans" / "Oswald" / "Raleway" / "Ubuntu" / "Work Sans" / "DM Sans" / "Manrope" / "Outfit" / "Sora" / "Space Grotesk" / "Plus Jakarta Sans" / "Source Sans 3" / "IBM Plex Sans" / "IBM Plex Mono" / "JetBrains Mono" / "Barlow" / "Barlow Condensed" / "Archivo" / "Archivo Narrow" / "Fira Sans" / "Fira Code" / "Rubik" / "Noto Sans" / "Merriweather" / "Playfair Display" / "Bebas Neue" / "Anton" / "League Spartan" / "Mulish" / "Quicksand" / "Exo 2" / "Rajdhani" / "Urbanist" / "google-personalizada" Padrão: "herdar"
+
+tamanhoTitulo
+
+Aceita: número · 2 – 12 Padrão: 6
+
+tamanhoNome
+
+Aceita: número · 1 – 7 Padrão: 4
+
+tamanhoValor
+
+Aceita: número · 1 – 7 Padrão: 4.2
+
+tamanhoPeriodo
+
+Aceita: número · 4 – 25 Padrão: 13
+
+fonteMinima
+
+Aceita: número · 60 – 100 Padrão: 75
+
+ajustarRotulos
+
+Aceita: texto · "reduzir" / "quebrar" / "reticencias" Padrão: "reduzir"
+
+tituloDuasLinhas
+
+Aceita: booleano Padrão: true
+
+### margem / zonaSegura / margemSeguraEsquerda / margemSeguraDireita / margemSeguraSuperior / margemSeguraInferior / exibirGuiasSeguranca / adaptarDensidade
+
+margem é recuo interno em % da menor dimensão útil; zonaSegura reserva área adicional antes do recuo. As quatro margemSegura* são percentuais da dimensão correspondente no modo manual. exibirGuiasSeguranca só desenha guias no editor. adaptarDensidade controla a redução anterior no modo legado e demais estilos; nos três modos novos de ranking não interfere. Não combinar margens enormes e muitas categorias.
+
+margem
+
+Aceita: número · 2 – 14 Padrão: 5
+
+zonaSegura
+
+Aceita: texto · "nenhuma" / "automatica" / "vertical" / "horizontal" / "manual" Padrão: "nenhuma"
+
+margemSeguraEsquerda
+
+Aceita: número · 0 – 25 Padrão: 5
+
+margemSeguraDireita
+
+Aceita: número · 0 – 25 Padrão: 5
+
+margemSeguraSuperior
+
+Aceita: número · 0 – 25 Padrão: 5
+
+margemSeguraInferior
+
+Aceita: número · 0 – 25 Padrão: 5
+
+exibirGuiasSeguranca
+
+Aceita: booleano Padrão: true
+
+adaptarDensidade
+
+Aceita: booleano Padrão: false
+
+### alturaBarra / arredondamento / opacidadeBarra / tamanhoLogo / formaLogo / larguraNomes / posicaoNome / posicaoValor
+
+alturaBarra é ocupação relativa da célula (espessura horizontal/largura da coluna), arredondamento é proporção de curvatura e opacidadeBarra é transparência inversa em %. tamanhoLogo é escala relativa; formaLogo circulo/arredondado/quadrado usa placa e recorte; original mantém a imagem inteira, transparência, sem placa nem borda. Para ícones PNG/SVG transparentes, prefira original; não remove fundos opacos existentes. larguraNomes reserva % da área horizontal aos nomes. posicaoNome=fora/automatico prioriza nomes estáveis; dentro permite alternância se couber. posicaoValor é independente: fora acompanha extremidade; dentro/automatico entra suavemente se houver espaço; fixo mantém margem (ou altura fixa nas colunas). Lista alinha valores à direita; outros gráficos têm posições próprias.
+
+alturaBarra
+
+Aceita: número · 25 – 100 Padrão: 73
+
+arredondamento
+
+Aceita: número · 0 – 100 Padrão: 35
+
+opacidadeBarra
+
+Aceita: número · 10 – 100 Padrão: 100
+
+tamanhoLogo
+
+Aceita: número · 30 – 150 Padrão: 85
+
+formaLogo
+
+Aceita: texto · "circulo" / "arredondado" / "quadrado" / "original" Padrão: "circulo"
+
+larguraNomes
+
+Aceita: número · 12 – 70 Padrão: 30
+
+posicaoNome
+
+Aceita: texto · "fora" / "dentro" / "automatico" Padrão: "fora"
+
+posicaoValor
+
+Aceita: texto · "fora" / "dentro" / "fixo" / "automatico" Padrão: "automatico"
+
+### mostrarNomes / mostrarValores / mostrarPosicao / tamanhoPosicao / prefixoPosicao / zerosPosicao / mostrarLogos / mostrarMedidor
+
+mostrarNomes/mostrarValores ligam rótulos/contagens quando suportados. mostrarPosicao liga classificação; tamanhoPosicao é % da fonte de nome; prefixoPosicao acrescenta texto antes da colocação, zerosPosicao exibe 01, 02 etc. mostrarLogos liga imagens/iniciais nos estilos que suportam; mostrarMedidor controla a pequena barra na lista numérica.
+
+mostrarNomes
+
+Aceita: booleano Padrão: true
+
+mostrarValores
+
+Aceita: booleano Padrão: true
+
+mostrarPosicao
+
+Aceita: booleano Padrão: true
+
+tamanhoPosicao
+
+Aceita: número · 40 – 140 Padrão: 85
+
+prefixoPosicao
+
+Aceita: texto Padrão: ""
+
+zerosPosicao
+
+Aceita: booleano Padrão: true
+
+mostrarLogos
+
+Aceita: booleano Padrão: true
+
+mostrarMedidor
+
+Aceita: booleano Padrão: true
+
+### mostrarPeriodo / mostrarGrade / mostrarEixo / mostrarFonte / mostrarProgresso / mostrarLider / mostrarZeros / transicaoZeros
+
+mostrarPeriodo exibe período no rodapé; mostrarGrade liga linhas de referência; mostrarEixo acrescenta números à grade onde implementado (horizontal, linhas/área, empilhadas). mostrarFonte imprime fonteDados em rodapé, que pode truncar textos longos; mostrarProgresso desenha avanço do vídeo, não dado; mostrarLider acrescenta líder/destaque em estilos compatíveis. mostrarZeros inclui valores visuais zero; transicaoZeros suaviza opacidade de entradas/saídas se transicao > 0.
+
+mostrarPeriodo
+
+Aceita: booleano Padrão: true
+
+mostrarGrade
+
+Aceita: booleano Padrão: true
+
+mostrarEixo
+
+Aceita: booleano Padrão: false
+
+mostrarFonte
+
+Aceita: booleano Padrão: true
+
+mostrarProgresso
+
+Aceita: booleano Padrão: true
+
+mostrarLider
+
+Aceita: booleano Padrão: true
+
+mostrarZeros
+
+Aceita: booleano Padrão: false
+
+transicaoZeros
+
+Aceita: booleano Padrão: true
+
+### titulo / subtitulo / fonteDados / marcaDagua / alinhamentoTitulo / gancho / duracaoGancho
+
+titulo é manchete curta; subtitulo explica métrica, unidade, recorte e limitações relevantes; fonteDados guarda referências e metodologia completa, mesmo se não aparecer; marcaDagua é texto opcional no rodapé, não marca obrigatória. alinhamentoTitulo=esquerda/centro/direita também alinha textos do cabeçalho. gancho é texto breve mostrado acima do gráfico por duracaoGancho segundos; não é uma cena separada nem título que muda. O espaço permanece reservado depois.
+
+titulo
+
+Aceita: texto Padrão: "Redes sociais em ascensão"
+
+subtitulo
+
+Aceita: texto Padrão: "Evolução da popularidade · 2002–2026"
+
+fonteDados
+
+Aceita: texto Padrão: "Dados fictícios para demonstração"
+
+marcaDagua
+
+Aceita: texto Padrão: ""
+
+alinhamentoTitulo
+
+Aceita: texto · "esquerda" / "centro" / "direita" Padrão: "esquerda"
+
+gancho
+
+Aceita: texto Padrão: ""
+
+duracaoGancho
+
+Aceita: número · 0.5 – 10 Padrão: 2
+
+### mostrarTotal / rotuloTotal / escopoTotal
+
+mostrarTotal habilita soma das observações disponíveis, com indicação parcial/transição; rotuloTotal identifica o agregado; escopoTotal=todos soma todos ou visiveis soma seleção (em séries fixas usa a seleção histórica). Não é acumulador de períodos. Não somar medidas incompatíveis, taxas ou categorias sobrepostas.
+
+mostrarTotal
+
+Aceita: booleano Padrão: false
+
+rotuloTotal
+
+Aceita: texto Padrão: "Total"
+
+escopoTotal
+
+Aceita: texto · "todos" / "visiveis" Padrão: "todos"
+
+### prefixo / sufixo / formatoNumero / decimais / decimaisFixos / idiomaNumeros
+
+prefixo/sufixo são textos antes/depois do número, não conversores de unidade. formatoNumero=completo/padrao agrupam milhares; compacto abrevia; bruto não agrupa, mas mantém unidade; puro não agrupa nem mostra prefixo/sufixo. decimais controla arredondamento de exibição 0–3; decimaisFixos mantém casas mesmo quando zero. idiomaNumeros escolhe separadores e alguns rótulos internos (pt-BR/en-US/es-ES). Para contagens grandes, evite zero casas se a unidade já é milhões e a precisão exige frações; use sufixo curto.
+
+prefixo
+
+Aceita: texto Padrão: ""
+
+sufixo
+
+Aceita: texto Padrão: ""
+
+formatoNumero
+
+Aceita: texto · "compacto" / "completo" / "padrao" / "puro" / "bruto" Padrão: "completo"
+
+decimais
+
+Aceita: inteiro · 0 – 3 Padrão: 1
+
+decimaisFixos
+
+Aceita: booleano Padrão: true
+
+idiomaNumeros
+
+Aceita: texto · "pt-BR" / "en-US" / "es-ES" Padrão: "pt-BR"
+
+### escala / maximoEscala / ordenacao
+
+escala dinamica usa maior valor do instante em barras/lista/colunas; global usa maior valor do projeto; fixa usa maximoEscala (mínimo aceito 1). Em históricos e estilos de seleção fixa há escalas próprias (linhas/área e comparativo usam global ou fixa; empilhadas não corta a soma histórica). ordenacao crescente/decrescente define ranking; não muda os valores nem garante ordem de seleção histórica. Não escolher teto que corte dados.
+
+escala
+
+Aceita: texto · "dinamica" / "global" / "fixa" Padrão: "dinamica"
+
+maximoEscala
+
+Aceita: número · 1 – 1000000000000000000 Padrão: 100
+
+ordenacao
+
+Aceita: texto · "crescente" / "decrescente" Padrão: "decrescente"
+
+### duracao / pausaInicial / pausaFinal / transicao / interpolacao / dadosAusentes / modoPeriodo / modoAno
+
+duracao inclui pausas em segundos; pausaInicial/Final congelam extremidades (motor limita cada uma a 40% da duração). transicao em segundos suaviza trocas de posição/opacidade; não controla a taxa de contagem. interpolacao=linear muda valor continuamente, suave acelera/desacelera em cada intervalo, degrau mantém até próximo ponto. dadosAusentes=zero representa null como zero apenas no desenho, repetir usa última observação (zero antes da primeira), interpolar preenche lacunas internas visualmente e mantém último após fim; não são dados reais. modoPeriodo=igual dá intervalos iguais, numerico usa distâncias entre rótulos numéricos estritamente crescentes. modoAno=discreto exibe rótulos fornecidos; continuo avança anos inteiros quando rótulos são numéricos. Nenhum muda a fonte de dados.
+
+duracao
+
+Aceita: número · 2 – 300 Padrão: 20
+
+pausaInicial
+
+Aceita: número · 0 – 30 Padrão: 0.7
+
+pausaFinal
+
+Aceita: número · 0 – 30 Padrão: 1.5
+
+transicao
+
+Aceita: número · 0 – 4 Padrão: 0.8
+
+interpolacao
+
+Aceita: texto · "linear" / "suave" / "degrau" Padrão: "linear"
+
+dadosAusentes
+
+Aceita: texto · "interpolar" / "zero" / "repetir" Padrão: "interpolar"
+
+modoPeriodo
+
+Aceita: texto · "igual" / "numerico" Padrão: "igual"
+
+modoAno
+
+Aceita: texto · "continuo" / "discreto" Padrão: "continuo"
+
+### espessuraLinha / aberturaRosca / opacidadeArea / periodosVisiveis / tamanhoBolhas / mostrarVariacao
+
+espessuraLinha regula traço em linhas/área; aberturaRosca é % da abertura interna (0=pizza); opacidadeArea preenchimento em %; periodosVisiveis limita janela em empilhadas e cronologia; tamanhoBolhas é % do diâmetro máximo que cabe na célula (área proporcional ao valor); mostrarVariacao liga variação de observações no painel de indicadores. Não usar opções específicas como se fossem universais.
+
+espessuraLinha
+
+Aceita: número · 1 – 15 Padrão: 4
+
+aberturaRosca
+
+Aceita: número · 0 – 85 Padrão: 55
+
+opacidadeArea
+
+Aceita: número · 0 – 85 Padrão: 24
+
+periodosVisiveis
+
+Aceita: inteiro · 2 – 12 Padrão: 6
+
+tamanhoBolhas
+
+Aceita: número · 30 – 100 Padrão: 85
+
+mostrarVariacao
+
+Aceita: booleano Padrão: true
+
+### fps / formatoVideo / taxaBits / formatoImagem / qualidadeImagem / transparente
+
+fps é cadência de vídeo, não duração; 60 é bom ponto de partida para redes, acima disso depende do dispositivo. formatoVideo=automatico/mp4/webm escolhe contêiner, não garante codec. taxaBits em Mbps, combine com resolução/FPS. formatoImagem=png/jpeg/webp; qualidadeImagem em % para formatos com perdas (PNG ignora); transparente afeta imagens que suportam alfa, não promete vídeo transparente. Não priorize 8K/240 FPS sem necessidade.
+
+fps
+
+Aceita: inteiro · 24 / 25 / 30 / 50 / 60 / 90 / 120 / 144 / 240 Padrão: 30
+
+formatoVideo
+
+Aceita: texto · "automatico" / "mp4" / "webm" Padrão: "automatico"
+
+taxaBits
+
+Aceita: número · 1 – 200 Padrão: 8
+
+formatoImagem
+
+Aceita: texto · "png" / "jpeg" / "webp" Padrão: "png"
+
+qualidadeImagem
+
+Aceita: número · 10 – 100 Padrão: 92
+
+transparente
+
+Aceita: booleano Padrão: false
+
+### audio / nomeAudio / volume / repetirAudio / suavizarAudio
+
+audio é data URL de áudio real autorizado, ou vazio; nomeAudio é nome informativo; volume 0–100%; repetirAudio repete até duração; suavizarAudio aplica fade. Não invente trilha, Base64 ou endereço de música; deixe vazio sem mídia fornecida. Os controles não alteram o ritmo do gráfico.
+
+audio
+
+Aceita: texto Padrão: ""
+
+nomeAudio
+
+Aceita: texto Padrão: ""
+
+volume
+
+Aceita: número · 0 – 100 Padrão: 65
+
+repetirAudio
+
+Aceita: booleano Padrão: true
+
+suavizarAudio
+
+Aceita: booleano Padrão: true
+
+## Contrato de sequências
+
+Uma sequência contém versao: 2, tipo: "sequencia", configuracoes globais e cenas, de 1 a 20, cada uma com projeto individual e transicao (corte ou fade, referente à entrada da cena). Não aninhe sequências. A soma das durações individuais não pode superar 300 s. A saída é limitada a 33.177.600 pixels. As dimensões e a trilha global prevalecem; cada cena mantém duração, dados e apresentação. Fade vai ao preto durante até 0,35 s de cada lado da troca, sem sobrepor cenas nem ampliar o vídeo. As legendas SRT usam os tempos locais da cena. A configuração global aceita somente as seguintes chaves:
+
+proporcao, largura, altura, fps, formatoVideo, taxaBits, audio, nomeAudio, volume, repetirAudio, suavizarAudio, titulo
+
+[Baixar sequência demonstrativa](https://chartvid.com/documentacao/exemplo-sequencia.json)
+
+```json
+{
+  "versao": 2,
+  "tipo": "sequencia",
+  "configuracoes": {
+    "titulo": "Contrato de sequências",
+    "proporcao": "16:9",
+    "largura": 1920,
+    "altura": 1080,
+    "fps": 30,
+    "formatoVideo": "automatico",
+    "audio": ""
+  },
+  "cenas": [
+    {
+      "transicao": "corte",
+      "projeto": {
+        "versao": 2,
+        "configuracoes": {
+          "titulo": "Exemplo fictício de vendas",
+          "subtitulo": "Unidades por mês · dados demonstrativos",
+          "fonteDados": "Dados fictícios para demonstrar o formato JSON; não são estatísticas reais.",
+          "estilo": "horizontal",
+          "proporcao": "16:9",
+          "largura": 1920,
+          "altura": 1080,
+          "duracao": 6,
+          "posicoes": 2,
+          "modoDensidade": "fixo",
+          "mostrarNomes": true,
+          "mostrarValores": true,
+          "mostrarPeriodo": true,
+          "mostrarTotal": false,
+          "mostrarZeros": false,
+          "dadosAusentes": "zero",
+          "interpolacao": "linear",
+          "decimais": 0,
+          "idiomaNumeros": "pt-BR"
+        },
+        "periodos": [
+          "2025-01",
+          "2025-02",
+          "2025-03"
+        ],
+        "participantes": [
+          {
+            "id": "filial-1",
+            "nome": "Filial A",
+            "cor": "#2563EB",
+            "imagem": "",
+            "pesquisaImagem": "Filial A",
+            "tipoImagem": "auto",
+            "valores": [
+              20,
+              35,
+              40
+            ]
+          },
+          {
+            "id": "filial-2",
+            "nome": "Filial B",
+            "cor": "#16A34A",
+            "imagem": "",
+            "pesquisaImagem": "Filial B",
+            "tipoImagem": "auto",
+            "valores": [
+              30,
+              25,
+              45
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "transicao": "fade",
+      "projeto": {
+        "versao": 2,
+        "configuracoes": {
+          "titulo": "Exemplo fictício de vendas",
+          "subtitulo": "Unidades por mês · dados demonstrativos",
+          "fonteDados": "Dados fictícios para demonstrar o formato JSON; não são estatísticas reais.",
+          "estilo": "linhas",
+          "proporcao": "16:9",
+          "largura": 1920,
+          "altura": 1080,
+          "duracao": 6,
+          "posicoes": 2,
+          "modoDensidade": "fixo",
+          "mostrarNomes": true,
+          "mostrarValores": true,
+          "mostrarPeriodo": true,
+          "mostrarTotal": false,
+          "mostrarZeros": false,
+          "dadosAusentes": "zero",
+          "interpolacao": "linear",
+          "decimais": 0,
+          "idiomaNumeros": "pt-BR"
+        },
+        "periodos": [
+          "2025-01",
+          "2025-02",
+          "2025-03"
+        ],
+        "participantes": [
+          {
+            "id": "filial-1",
+            "nome": "Filial A",
+            "cor": "#2563EB",
+            "imagem": "",
+            "pesquisaImagem": "Filial A",
+            "tipoImagem": "auto",
+            "valores": [
+              20,
+              35,
+              40
+            ]
+          },
+          {
+            "id": "filial-2",
+            "nome": "Filial B",
+            "cor": "#16A34A",
+            "imagem": "",
+            "pesquisaImagem": "Filial B",
+            "tipoImagem": "auto",
+            "valores": [
+              30,
+              25,
+              45
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+## Escolha o gráfico adequado
+
+Barras e colunas mostram mudanças de classificação. Linhas e áreas mostram evolução histórica. Pódios destacam três posições; bolhas representam valores por área. Roscas e colunas empilhadas só fazem sentido para parcelas comparáveis de um total. Há 38 tipos de gráficos e 44 modelos demonstrativos editáveis.
+
+## Referência dos 38 tipos de gráfico
+
+Cada página explica a estrutura dos dados, a aplicação do estilo e suas limitações, com um exemplo do próprio editor. O identificador mostrado é o valor público de configuracoes.estilo, independentemente do idioma.
+
+- [Barras horizontais](https://chartvid.com/pt/grafico-horizontal.html) horizontal Compare a classificação de vários participantes ao longo do tempo. Use uma unidade comum e limite as posições visíveis para ler os nomes.
+
+- [Colunas verticais](https://chartvid.com/pt/grafico-vertical.html) vertical Compare magnitudes em colunas que mudam de posição. Use uma escala comum e nomes curtos.
+
+- [Lista de posições / numérica](https://chartvid.com/pt/grafico-lista.html) lista Mostre a ordem e os valores sem depender do comprimento das barras. É útil para listas com nomes extensos.
+
+- [Linhas históricas](https://chartvid.com/pt/grafico-linhas.html) linhas Compare trajetórias ao longo de períodos ordenados. Deixe lacunas quando não houver observações.
+
+- [Pizza / rosca](https://chartvid.com/pt/grafico-rosca.html) rosca Mostre parcelas de um mesmo total em cada período. Use valores não negativos e categorias que não se sobreponham.
+
+- [Contador de indicadores](https://chartvid.com/pt/grafico-contador.html) contador Acompanhe a evolução de um indicador em destaque. Informe a unidade e a origem de cada observação.
+
+- [Áreas históricas](https://chartvid.com/pt/grafico-area.html) area Acompanhe a evolução de magnitudes com áreas preenchidas. Use a mesma unidade e evite interpretar sobreposições como somas.
+
+- [Colunas empilhadas](https://chartvid.com/pt/grafico-empilhadas.html) empilhadas Compare a composição de totais por período. As parcelas precisam ser aditivas e ter a mesma unidade.
+
+- [Pódio animado](https://chartvid.com/pt/grafico-podio.html) podio Mostre os três primeiros colocados e as trocas de liderança. Use períodos ordenados e valores comparáveis.
+
+- [Bolhas proporcionais](https://chartvid.com/pt/grafico-bolhas.html) bolhas Compare magnitudes pela área das bolhas. Use a mesma medida para todos e evite usar o diâmetro como se fosse a área.
+
+- [Comparativo lado a lado](https://chartvid.com/pt/grafico-comparativo.html) comparativo Apresente valores lado a lado para facilitar comparações diretas. Mantenha a mesma unidade e escala.
+
+- [Painel de indicadores](https://chartvid.com/pt/grafico-indicadores.html) indicadores Organize indicadores em cartões. Use dados comparáveis e confira a leitura dos valores no formato final.
+
+- [Linha do tempo de valores](https://chartvid.com/pt/grafico-cronologia.html) cronologia Apresente valores em sequência cronológica. Ordene os períodos e não transforme lacunas em eventos confirmados.
+
+- [Comparação de tamanhos](https://chartvid.com/pt/grafico-escala-objetos.html) escala-objetos Compare dimensões físicas com uma medida linear comum. Use imagens proporcionais e confira os detalhes ampliados.
+
+- [Duelo de valores](https://chartvid.com/pt/grafico-duelo-sequencial.html) duelo-sequencial Compare participantes em pares ao longo do vídeo. Use uma métrica comum e declare como os pares são ordenados.
+
+- [Ranking com câmera deslizante](https://chartvid.com/pt/grafico-ranking-camera.html) ranking-camera Explore uma classificação com câmera deslizante. Confira os nomes nas bordas e use valores comparáveis.
+
+- [Contagem regressiva](https://chartvid.com/pt/grafico-revelacao.html) revelacao Revele participantes um de cada vez até o resultado final. Defina a ordem de classificação conforme a métrica.
+
+- [Corrida de velocidade](https://chartvid.com/pt/grafico-corrida.html) corrida Compare competidores em pistas animadas. Os movimentos são uma representação visual dos valores, não uma simulação física da corrida.
+
+- [Comparação de tamanho acumulativa](https://chartvid.com/pt/grafico-escala-acumulativa.html) escala-acumulativa Reúna objetos pequenos e grandes na mesma composição. As áreas ampliadas indicam quando usam uma escala diferente.
+
+- [Probabilidades e raridades](https://chartvid.com/pt/grafico-raridades.html) raridades Compare probabilidades usando uma grade de células. Use a mesma base de referência e indique se os valores são percentuais ou frações.
+
+- [Evolução visual](https://chartvid.com/pt/grafico-evolucao-visual.html) evolucao-visual Conte uma história por meio de imagens associadas a épocas. Use imagens autorizadas e períodos verificáveis.
+
+- [Duelo de atributos](https://chartvid.com/pt/grafico-duelo-atributos.html) duelo-atributos Compare atributos de dois participantes em sequência. Use atributos com escalas comparáveis e informe a unidade.
+
+- [Radar de atributos](https://chartvid.com/pt/grafico-radar.html) radar Compare perfis de atributos em vários eixos. Use escalas compatíveis e explique as unidades de cada atributo.
+
+- [Comparação de distâncias](https://chartvid.com/pt/grafico-distancias.html) distancias Compare distâncias em uma régua acumulativa. Use uma única unidade linear e identifique ampliações.
+
+- [Escala de altitude](https://chartvid.com/pt/grafico-altitude.html) altitude Apresente alturas ou altitudes com a mesma referência vertical. Não misture altura de objetos e altitude sobre o nível do mar.
+
+- [Escala de profundidade](https://chartvid.com/pt/grafico-profundidade.html) profundidade Compare profundidades medidas a partir de uma referência comum. Declare a unidade e o sentido da escala.
+
+- [Mosaico proporcional](https://chartvid.com/pt/grafico-mosaico.html) mosaico Mostre a composição de um total por áreas proporcionais. Use parcelas não negativas e aditivas.
+
+- [Pirâmide de níveis](https://chartvid.com/pt/grafico-piramide.html) piramide Organize níveis de uma hierarquia ou comparação. Declare o significado de cada nível e use valores comparáveis.
+
+- [Pilha de objetos](https://chartvid.com/pt/grafico-pilha-objetos.html) pilha-objetos Represente quantidades por unidades empilhadas. Informe quanto cada bloco representa e não confunda blocos ilustrativos com objetos reais.
+
+- [Antes e depois](https://chartvid.com/pt/grafico-antes-depois.html) antes-depois Compare dois momentos de uma mesma medida. Identifique as datas e não atribua causalidade apenas à diferença observada.
+
+- [Dispersão](https://chartvid.com/pt/grafico-dispersao.html) dispersao Visualize a relação entre dois valores em coordenadas. Identifique as medidas dos eixos e não confunda correlação com causalidade.
+
+- [Mapa-múndi animado](https://chartvid.com/pt/grafico-mapa.html) mapa Compare valores por país em um mapa simplificado de fronteiras modernas. Use identificadores ISO3 e não o interprete como mapa histórico.
+
+- [Calendário de intensidade](https://chartvid.com/pt/grafico-calendario.html) calendario Mostre a intensidade de uma medida por data. Use períodos ISO no formato AAAA-MM-DD e uma série de valores.
+
+- [Quiz com revelação](https://chartvid.com/pt/grafico-quiz.html) quiz Apresente perguntas e revele a resposta. Organize as perguntas nos períodos e as alternativas nos participantes, com 1 para correta e 0 para incorreta.
+
+- [Campeonato eliminatório](https://chartvid.com/pt/grafico-campeonato.html) campeonato Mostre uma chave eliminatória simples. Use 2, 4, 8 ou 16 competidores e resultados confirmados ou claramente fictícios.
+
+- [Fluxo de dados (Sankey)](https://chartvid.com/pt/grafico-sankey.html) sankey Visualize fluxos entre duas etapas. Organize origens e destinos em uma matriz de valores aditivos.
+
+- [Contadores simultâneos](https://chartvid.com/pt/grafico-contadores-simultaneos.html) contadores-simultaneos Acompanhe várias contagens na mesma composição. Use uma unidade consistente e períodos alinhados.
+
+- [Evolução e crescimento](https://chartvid.com/pt/grafico-crescimento.html) crescimento Acompanhe mudanças de magnitude ao longo dos períodos. Identifique simulações e não trate projeções como observações.
+
+## Estilos com estruturas especiais
+
+Há também 23 cenas adicionais, como corrida de velocidade, câmera deslizante, calendário, mapa, Sankey, campeonato e quiz. Selecione um modelo e observe as instruções de dados do tipo escolhido. O mapa usa fronteiras modernas simplificadas Natural Earth; não é um atlas histórico.
+
+### Estilos com estruturas especiais
+
+A regra de uma métrica/colunas cronológicas vale para séries temporais comuns. Nos estilos a seguir as colunas têm o significado indicado e não precisam ser datas.
+
+mapa: participantes com ID ISO-3 (BRA, USA, etc.) ou nome iniciado pelo código ISO-3 seguido de dois pontos; valores temporais comparáveis, mapa-múndi fixo Natural Earth, não representa fronteiras históricas; países sem observação não recebem cor de dado, não preencher lacunas.
+
+calendario: uma linha, períodos em datas únicas AAAA-MM-DD, valores não negativos observados; dias ausentes são nulos.
+
+quiz: rótulos dos períodos são perguntas curtas, nomes dos participantes são alternativas; cada coluna deve conter exatamente um 1 (correta), ao menos um 0 (alternativa errada), null para alternativa não mostrada, máximo 8 alternativas por questão. 0/1 são codificação explícita de respostas, não uma métrica.
+
+campeonato: 2,4,8 ou 16 participantes em ordem de chave inicial, colunas são rodadas (log2 do número de equipes), valores são placares reais por rodada, null para eliminado/ausente; pares consecutivos na ordem inicial, vencedor é maior placar, empate fica indefinido; só use se essa chave corresponder às partidas reais.
+
+sankey: linhas são origens, colunas destinos, células são fluxos não negativos comparáveis e aditivos; até 12 origens e 12 destinos, null significa fluxo não informado; não inventar caminhos.
+
+contadores-simultaneos: até 12 séries comparáveis, cartões fixos, números animados apenas entre observações existentes.
+
+crescimento: uma série observada ou cenário matemático solicitado explicitamente, rotule simulação e declare fórmula/premissas em fonteDados; valores intermediários são visuais. Use limites e estrutura apropriados ao estilo escolhido. Nunca converta dados reais em pontos de quiz/campeonato sem informação suficiente.
+
+### Estilos de entretenimento
+
+ranking-camera: uma coluna de valores, câmera percorre cartões do último ao primeiro; posicoes é janela de 1–5.
+
+revelacao: uma coluna, revela cada colocado com imagem e valor.
+
+corrida: uma coluna de velocidades na mesma unidade, pistas de distância relativa ao tempo; posicoes limita os mais rápidos (máx. 12).
+
+escala-acumulativa: uma coluna de dimensões lineares positivas, ordem crescente automática, todos os objetos revelados, imagens transparentes recortadas; não use para grandezas não lineares.
+
+raridades: uma coluna de percentuais 0–100; use sufixo %, grade de 100 células fracionárias.
+
+distancias, altitude e profundidade: uma coluna não negativa na mesma unidade, posição numa régua linear comum.
+
+mosaico: uma coluna de parcelas aditivas, faixas proporcionais ao total informado; não use para categorias sobrepostas.
+
+piramide: uma coluna de magnitudes, barras por nível, até 12.
+
+pilha-objetos: uma coluna de magnitudes, 100 blocos relativos ao máximo, escala explicitada.
+
+evolucao-visual: períodos cronológicos e uma linha por imagem/versão histórica, valor 1 somente no período documentado, null nos outros; imagens originais, sem inventar versões.
+
+duelo-atributos e radar: exatamente duas linhas e colunas de atributos comparáveis na MESMA escala/unidade; radar de 3–12 atributos, duelo revela cada atributo, sem somar pontuações.
+
+antes-depois: uma linha, duas datas observadas e mesma métrica; comparação inicial/final.
+
+dispersao: duas colunas X/Y, uma linha por ponto, unidades nos rótulos, não são períodos cronológicos; pontos observados, eixos lineares desde zero. Para cenas estáticas não invente anos; mostrarPeriodo=false, mostrarTotal=false. A animação revela dados observados, não inventa variação. Configure duração suficiente para percorrer os participantes. Preserve null. Não use valores sintéticos exceto se o usuário pedir explicitamente uma simulação identificada.
+
+No mosaico, um total observado igual a zero não tem parcelas proporcionais; o gráfico informa esse total em vez de ausência de dados. Na pilha de objetos, 100 blocos equivalem ao máximo observado. Quando o valor por bloco arredondaria a zero, a legenda declara o teto em notação científica. Com máximo zero, a escala é zero e nenhum bloco é desenhado.
+
+No Sankey, fluxos observados de total zero não geram faixas; a mensagem distingue zero de ausência de observações. As espessuras usam a proporção do fluxo informado. Na comparação antes/depois, a variação percentual é omitida quando não é finita ou a base não é positiva. Na dispersão, cada eixo conserva sua própria escala linear desde zero.
+
+## Comparações acumulativas
+
+Os estilos Comparação de tamanhos e Comparação de tamanho acumulativa conservam os objetos revelados em uma escala linear comum. Em Visual, escolha a organização automática, horizontal, em grade, sobreposta ou em grupos. Detalhes ampliados têm escala identificada. Use a pausa final para mostrar o conjunto. Em distância, altitude e profundidade, o eixo conserva as medidas anteriores; rótulos pequenos podem ser omitidos.
+
+## Personalize o vídeo
+
+Escolha formato horizontal, vertical ou quadrado; ajuste títulos, fontes, cores, imagens e duração. Se necessário, ative as margens de segurança para redes sociais e confira a prévia. Para evitar deslocamentos, prefira notação completa e casas decimais fixas.
+
+## Quantidade de participantes
+
+Em Visual → Participantes na composição, escolha Inteligente (padrão dos projetos novos), Limite flexível ou Quantidade fixa. Inteligente calcula a capacidade recomendada e aproveita o espaço; Flexível usa a quantidade configurada como mínimo e pode exceder a capacidade recomendada; Fixa mantém o limite escolhido até o total disponível. Disponível em barras horizontais, colunas, lista e contador. O resumo informa a capacidade estimada, não o número de itens desenhados a cada instante. A quantidade fica estável na reprodução, mas zeros, dados ausentes, entradas e saídas podem reduzir temporariamente a presença de itens. Confira a legibilidade e a área segura. Outros estilos mantêm suas capacidades próprias. Arquivos anteriores conservam o comportamento original.
+
+No JSON v2, configuracoes.modoDensidade aceita automatico, flexivel, fixo e legado (compatibilidade). posicoes aceita 1–300 nos quatro estilos citados; nos outros, até 30 e limites próprios. adaptarDensidade continua controlando a redução anterior no modo legado e nos demais estilos. Sem a nova chave, projetos antigos usam fixo se adaptarDensidade=false ou legado se true. A capacidade é estimada em função de proporção, fontes, imagens, margens, área segura, título, rodapé e legendas; nenhuma observação é removida.
+
+## Movimento de apresentação
+
+Com uma única observação ou valores constantes, barras, colunas, listas, pódio, rosca, contadores e cartões podem ser apresentados progressivamente. Os valores e as escalas permanecem reais. Linhas e crescimento com uma observação mostram um ponto, sem inventar uma série. Os estilos sequenciais conservam suas próprias etapas. O perfil Instantâneo dispensa a nova entrada progressiva. Ajuste duração e pausas ao conteúdo.
+
+### Revisar movimento
+
+O botão Revisar compara 17 quadros pequenos do intervalo útil, ignorando cabeçalho, rodapé, barra de progresso e legendas. Trechos pouco variáveis recebem uma sugestão de ajuste. É uma estimativa visual; não mede fluidez, FPS, legibilidade ou qualidade do codificador. Imagens ainda não carregadas podem alterar a estimativa.
+
+## Imagem do líder e encerramento
+
+Em Mídia, ative Imagem do líder nos estilos compatíveis. Combine esquerda, centro ou direita com topo, centro ou parte inferior. Ajuste tamanho, opacidade e, no modo avançado, transição, zoom, desfoque e gradiente. A imagem fica atrás do gráfico. Em Animação, o Encerramento do vencedor é opcional e ocupa parte da duração existente. Empates e dados finais ausentes impedem o anúncio de um vencedor único.
+
+## Ícones portáteis e revisão de dados
+
+No modal de imagem do participante, pesquise no Google Imagens, cole com Ctrl+V ou selecione um arquivo. O editor recorta margens totalmente transparentes e incorpora a imagem em PNG ou WebP, preservando a URL de origem quando conhecida. Imagens remotas bloqueadas por CORS podem exigir um arquivo local. Em Seus dados, Revisar dados com IA gera um prompt sem Base64, para conferir fontes ou acrescentar períodos. Confira as mudanças antes de aplicar; imagens com a mesma URL são mantidas. Em Visual, Melhorar estilo aplica ajustes recomendados sem substituir os dados.
+
+SVG incorporado em JSON ou colado como código: somente formas estáticas, atributos de apresentação e referências locais (#id). Scripts, eventos, animações SVG, CSS embutido e referências externas são recusados. Use PNG/WebP para SVGs mais complexos. Imagens remotas HTTPS exigem CORS e podem revelar o endereço IP ao provedor; a política sem Referer não torna a solicitação anônima.
+
+## Pesquisa de imagens e colagem de JSON
+
+No modal de imagem, abra Personalizar pesquisa de imagem para informar nome completo, ano, modelo ou versão sem alterar o nome que aparece no vídeo. Escolha Automático, Ícone, Logotipo ou Foto ou objeto. O modo automático usa palavras do termo e do título/subtítulo para sugerir icon, logo ou png transparent; não identifica objetos visualmente. Salve a pesquisa ou aplique a imagem. Os prompts de criação e revisão pedem um único bloco de código Markdown json. Em Importar e Revisar dados com IA, Colar JSON da área de transferência valida antes de preencher o campo; se a permissão for negada, use Ctrl+V no campo. Confira antes de aplicar.
+
+No editor de imagens, ajuste sombra, brilho, margem transparente de 0 a 128 px e compare com o original. Escolha a qualidade antes de carregar: Econômica (512 px / 128 KiB), Equilibrada (1024 px / 256 KiB), Alta (2048 px / 512 KiB); os limites são máximos do lado maior e do texto Base64, não garantia de resolução. Imagens já incorporadas dentro dos limites são preservadas ao salvar, inclusive margens intencionais. Use o recorte manual se necessário. Projetos grandes podem exceder o limite de 100 MiB.
+
+Os participantes aceitam pesquisaImagem (texto opcional de até 240 caracteres) e tipoImagem (auto, icone, logo ou foto). São metadados de pesquisa do editor, não mudam nome, valores ou renderização no widget. O modo auto é implícito e pode ser omitido ao serializar. A revisão de dados mantém os campos ausentes e não envia Base64.
+
+Os prompts exigem pesquisaImagem e tipoImagem para cada participante, inclusive sem URL. Use identificação verificável mais específica (ano, modelo, geração, edição, país ou contexto histórico); na falta de detalhes, use o nome confirmado e auto se houver dúvida sobre o tipo. O editor acrescenta os sufixos de busca; não os repita. Na revisão, complete campos ausentes e preserve escolhas válidas, sem trocar a URL ou a imagem incorporada apenas por alterar o termo. A importação de projetos antigos continua aceitando a ausência dos campos.
+
+## Edição de imagens e capas
+
+Edite imagens de participantes e fundos: recorte, rotação, espelhamento, opacidade e remoção de fundo por cor. Aplique ao projeto ou baixe em PNG. Em Exportação, Criar capa gera uma imagem em PNG, JPG ou WebP com título, cores e quadro escolhidos. As dimensões são 1280 × 720, 1080 × 1920, 1080 × 1080 ou 1080 × 1350. A capa não altera o projeto. A remoção por cor não utiliza IA e também pode afetar o objeto.
+
+## Preparar imagens e cores
+
+Na tabela, use Preparar participantes ou Importar imagens em lote para associar arquivos por nome ou ID, conferir correspondências e revisar as cores. A extração local sugere uma ou duas cores, sem substituir as atuais antes da confirmação. Nos seletores de imagem do participante e do fundo, use Escolher arquivo, Colar imagem ou a pesquisa externa. Se o celular fornecer uma imagem opaca, baixe o arquivo original para preservar a transparência.
+
+## Personalizar no celular
+
+As abas permanecem acessíveis durante a rolagem. A prévia flutuante reutiliza o vídeo do editor: toque para reproduzir ou pausar, arraste para mover e use dois dedos para redimensionar. A área segura de redes sociais é opcional e vem desativada nos projetos novos, inclusive em 9:16. Ações secundárias ficam no menu suspenso Mais opções quando falta espaço. O menu se sobrepõe ao editor sem deslocar a tabela; pressione Esc ou clique fora para fechar.
+
+Os diálogos do editor e da galeria mantêm a página na posição original enquanto estão abertos. Role o conteúdo do diálogo e feche-o para voltar ao mesmo ponto. Em painéis estreitos, a barra de reprodução usa duas linhas e encurta períodos longos visualmente, sem modificar os dados.
+
+## Biblioteca visual e edição de imagens
+
+Em Modelos de vídeo, use Assistir para conferir o movimento antes de carregar um modelo. Em Como usar o ChartVid, cada etapa abre sua área do editor. Ao selecionar novamente uma aba, a área recebe destaque temporário. No editor de imagens, Contorno e cores permite realçar a silhueta (inclusive buracos internos), inverter ou recolorir. A cor de fundo da prévia permite testar o contraste; não é gravada na imagem.
+
+## Vídeos com várias cenas
+
+No editor, abra Cenas. Adicione o gráfico atual ou importe um JSON, organize a ordem, ajuste a duração de cada cena e escolha corte ou fade para preto. Pré-visualize, salve o JSON ou exporte o vídeo. São até 20 cenas e 300 segundos, com uma única resolução e trilha sonora global. Salve a sequência antes de recarregar a página. Os 12 temas prontos são independentes da identidade do site; as cores dos participantes são opcionais nos seis novos temas.
+
+## Legendas, voz e vários vídeos
+
+Em Mídias, importe legendas SRT ou combine uma gravação de voz com a trilha atual. Os tempos das legendas são locais a cada cena. Em Exportação, Exportar em lote processa até cinco projetos JSON, um de cada vez. O navegador precisa permitir múltiplos downloads. Não há transcrição nem geração automática de voz.
+
+## Biblioteca e backups
+
+Meus projetos guarda gráficos e sequências em registros independentes no navegador. Organize por pasta, favorito e estilo; use Versões para recuperar edições ou guardar pontos manuais. O backup JSON integral inclui histórico, pastas e favoritos; o ZIP reúne os JSONs das edições atuais. Importe JSON ou ZIP e confira a prévia antes de restaurar. Ignorar duplicados é a opção padrão. Limpar os dados do site pode apagar a biblioteca; mantenha backups fora do navegador.
+
+Se outra aba alterar ou excluir um projeto aberto, o salvamento desatualizado é recusado. A edição continua no editor: baixe o JSON ou guarde uma cópia com outro ID em Meus projetos, antes de recarregar. A restauração por substituição não troca gráficos por sequências nem o contrário.
+
+## Antes de exportar
+
+Na aba Exportar, use a verificação pré-exportação para revisar mídias, fontes, codecs, tamanho estimado, movimento e legibilidade. O teste do dispositivo oferece recomendações e, quando houver uma amostra de codificação aplicável, uma estimativa de tempo. São avaliações locais, sem alteração automática do projeto; confira a prévia e o vídeo final.
+
+## Exporte e revise
+
+Salve o projeto JSON para continuar depois. Exporte PNG ou vídeo MP4/WebM conforme o suporte do navegador. Áudio, resolução e FPS dependem dos codificadores e da memória disponíveis. Teste um vídeo curto em 1080p antes de usar 4K ou taxas elevadas.
+
+O cancelamento da exportação descarta resultados atrasados e libera a interface. Se o codificador não responder durante 60 segundos na fila ou finalização, a operação é interrompida; isso não limita a duração total do vídeo. A conversão de imagens também tem limite de espera de 60 segundos. Se o navegador devolver um formato de imagem diferente do solicitado, escolha outro formato; o editor não baixa um arquivo substituto silenciosamente.
+
+No MP4 quadro a quadro, a duração efetiva é o número inteiro de quadros (duração solicitada × FPS, arredondado) dividido pelo FPS. O empacotador rejeita amostras fora de ordem, quadros vazios, ausência de quadro-chave inicial e trilhas AAC que não cubram essa duração. A lista de edição do MP4 recorta o atraso informado pelo codificador e a sobra do último pacote. A decodificação de áudio pode ser cancelada e tem limite de espera de 60 segundos. A gravação em tempo real continua sujeita a variações de cadência e sincronização.
+
+A consulta de compatibilidade de H.264 e AAC tem até 15 segundos por tipo de codificador. Trilhas mono ou estéreo são verificadas após a decodificação: o PCM é limitado a 256 MiB, reduzido a 10% da memória aproximada informada pelo navegador quando menor, ou a 128 MiB quando desconhecida. Arquivos muito longos ainda podem falhar durante a decodificação; o limite não mede memória livre. A fila de vídeo tem de um a oito quadros pendentes, conforme a estimativa RGBA de 96 MiB. A área máxima é 8K UHD, sem garantia de codificação nessa resolução.
+
+## Widget e integração com sites
+
+Use chartvid-widget.js e um projeto JSON para incorporar o gráfico em outra página. O widget oferece controles de reprodução e API JavaScript; não é o editor nem um exportador de vídeos. Em sites externos o crédito contém um link para ChartVid com UTM do hostname identificado. O alias widget.js é mantido para integrações anteriores. A documentação específica contém exemplos de HTML e métodos da API.
+
+[Consultar a API e os exemplos do widget](https://chartvid.com/pt/widget-guia.html)
+
+## Privacidade, funcionamento local e compatibilidade
+
+Os projetos são processados no navegador. O armazenamento local depende do navegador e pode ser removido; exporte um backup. Imagens HTTPS e fontes remotas podem exigir conexão e permissões CORS. A exportação de vídeo depende dos codecs, memória e recursos do dispositivo. Após o primeiro acesso em HTTPS ou localhost, o ChartVid baixa e verifica os recursos locais. Aguarde a indicação Disponível offline antes de desconectar. Editor, modelos, galerias, idiomas, documentação, projetos locais e exportação compatível com o navegador podem funcionar sem rede. Busca de imagens, novas mídias externas, Google Fonts e serviços de terceiros precisam de conexão. A instalação depende do navegador (menu Instalar ou Adicionar à Tela de Início); em file:// não há Service Worker. O navegador pode remover o cache por falta de espaço ou limpeza de dados. Ao servir arquivos locais, o Service Worker verifica os bytes; se houver corrupção, tenta recuperar somente a mesma geração. O reparo manual verifica também arquivos já presentes. O indicador consulta a presença dos recursos, não é uma verificação contínua de todos os bytes. Não há recarga automática. Ao entrar, voltar à página ou recuperar a conexão, o ChartVid verifica atualizações; reutiliza arquivos verificados e prepara a nova versão sem substituir a atual. Quando o aviso Atualização preparada aparecer, salve os projetos e feche todas as abas e janelas do ChartVid; a próxima abertura aplica a nova versão. Recarregar uma aba pode não ativar a atualização. Se o download falhar, a versão atual permanece. Não há garantia de disponibilidade de recursos externos sem rede. O editor não precisa de scripts de terceiros para criar gráficos. Ao abrir um projeto com imagens HTTPS ou fontes Google, o navegador pode contactar esses provedores, mesmo sem nova ação de pesquisa. O provedor pode receber o IP. A busca de imagens abre o Google com o termo escolhido. No widget, o carregamento de JSON remoto solicita a URL configurada pelo integrador, sem credenciais; o UTM identifica o domínio quando o visitante clica no crédito. O pacote atual não inclui scripts de Analytics ou AdSense. O mapa usa dados Natural Earth de domínio público.
+
+[Política de privacidade](https://chartvid.com/pt/privacidade.html) · [Condições de uso](https://chartvid.com/pt/termos.html)
+

@@ -1,0 +1,28 @@
+# ChartVid
+
+> Free browser-based animated chart and video editor.
+
+The editor does not research or verify data itself; it prepares prompts for manual use with external AI. After cache preparation on HTTPS or localhost, the editor and local resources work offline; external fonts and media may require a connection. Updates are staged in a separate cache; save and close all ChartVid tabs before reopening to apply them.
+
+## Creation and editing
+
+Charts: 38 styles including rankings, time series, comparisons, maps, quizzes and flows. Import CSV, TSV or JSON; edit and update data, images and composition; organize projects and scenes in local storage. Export videos, images and JSON depending on browser support. Up to 300 participants and 250 periods per project; up to 20 scenes and 300 seconds per sequence. Use null for unknown observations, zero only when confirmed. JSON v2 has 126 optional settings; key names do not change across languages.
+
+## Complete documentation
+- [pt-BR](https://chartvid.com/documentacao/) · [ChartVid](https://chartvid.com/) · [llms.txt](https://chartvid.com/llms.txt)
+- [en-US](https://chartvid.com/en/documentation/) · [ChartVid](https://chartvid.com/en/) · [llms.txt](https://chartvid.com/en/llms.txt)
+- [es-ES](https://chartvid.com/es/documentacion/) · [ChartVid](https://chartvid.com/es/) · [llms.txt](https://chartvid.com/es/llms.txt)
+- [Complete documentation — texto / text](https://chartvid.com/en/llms-full.txt)
+- [Open editor](https://chartvid.com/editor.html?lang=en-US)
+
+## JSON Schema and examples
+- [JSON Schema](https://chartvid.com/schema-projeto.json)
+- [JSON](https://chartvid.com/en/documentation/exemplo-projeto.json)
+- [Sequence example](https://chartvid.com/en/documentation/exemplo-sequencia.json)
+- [Widget API](https://chartvid.com/en/widget-guide.html)
+- [Widget JavaScript](https://chartvid.com/chartvid-widget.js)
+
+## Chart gallery
+- [Chart gallery](https://chartvid.com/en/gallery.html)
+- [Privacy policy](https://chartvid.com/en/privacy.html)
+- [Terms of use](https://chartvid.com/en/terms-of-use.html)
