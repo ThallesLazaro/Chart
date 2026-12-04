@@ -1072,6 +1072,8 @@ Meus projetos guarda gráficos e sequências em registros independentes no naveg
 
 Se outra aba alterar ou excluir um projeto aberto, o salvamento desatualizado é recusado. A edição continua no editor: baixe o JSON ou guarde uma cópia com outro ID em Meus projetos, antes de recarregar. A restauração por substituição não troca gráficos por sequências nem o contrário.
 
+Quando uma atualização offline estiver preparada, use Atualizar agora no próprio aviso. O editor confirma o salvamento local do projeto e das cenas e suspende a entrada durante a troca. Exportações, importações, diálogos abertos, falhas de armazenamento e outras abas do editor impedem a recarga. Páginas públicas podem atualizar automaticamente quando todas autorizarem. Se uma aba antiga não responder, salve e feche as outras abas. Não limpe os dados do navegador para atualizar.
+
 ## Antes de exportar
 
 Na aba Exportar, use a verificação pré-exportação para revisar mídias, fontes, codecs, tamanho estimado, movimento e legibilidade. O teste do dispositivo oferece recomendações e, quando houver uma amostra de codificação aplicável, uma estimativa de tempo. São avaliações locais, sem alteração automática do projeto; confira a prévia e o vídeo final.

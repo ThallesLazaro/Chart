@@ -1072,6 +1072,8 @@ Mis proyectos guarda gráficos y secuencias en registros independientes del nave
 
 Si otra pestaña modifica o elimina un proyecto abierto, se rechaza el guardado desactualizado. La edición permanece en el editor: descarga el JSON o guarda una copia con otro ID en Mis proyectos antes de recargar. La restauración por sustitución no intercambia gráficos y secuencias.
 
+Cuando una actualización sin conexión esté preparada, selecciona Actualizar ahora en el aviso. El editor confirma el guardado local del proyecto y las escenas y suspende la entrada durante el cambio. Las exportaciones, importaciones, diálogos abiertos, fallos de almacenamiento y otras pestañas del editor impiden la recarga. Las páginas públicas pueden actualizarse automáticamente cuando todas lo autorizan. Si una pestaña antigua no responde, guarda y cierra las otras pestañas. No borres los datos del navegador para actualizar.
+
 ## Antes de exportar
 
 En Exportar, usa la verificación previa para revisar medios, fuentes, códecs, tamaño estimado, movimiento y legibilidad. La prueba del dispositivo ofrece recomendaciones y una estimación de tiempo cuando existe una muestra de codificación aplicable. Estas evaluaciones locales no modifican el proyecto automáticamente; revisa la vista previa y el vídeo final.

@@ -1070,6 +1070,8 @@ My projects saves charts and sequences as independent browser records. Organize 
 
 If another tab changes or deletes an open project, a stale save is rejected. Your edit stays in the editor: download JSON or save a copy with a new ID in My projects before reloading. Restoration by replacement cannot swap charts and sequences.
 
+When an offline update is ready, choose Update now in the notice. The editor confirms local saving of the project and scenes and suspends input during the switch. Exports, imports, open dialogs, storage failures and other editor tabs prevent reload. Public pages can update automatically when all consent. If an older tab does not respond, save and close the other tabs. Do not clear browser data to update.
+
 ## Before exporting
 
 In Export, use the pre-export check to review media, fonts, codecs, estimated size, movement and readability. The device test offers recommendations and a time estimate when an applicable encoding sample is available. These local checks do not change the project automatically; review the preview and finished video.
