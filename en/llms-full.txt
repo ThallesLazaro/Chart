@@ -110,9 +110,169 @@ When importing as a new project, the editor can remove trailing commas outside s
 
 ## JSON settings reference
 
-The 126 properties below are the public configuracoes keys. Types, options and defaults come from the engine; explanations are shared with the prompt generator. Properties are optional; set modoDensidade explicitly for new projects. The in-memory default is shown, but editor templates may choose other values. Preset dimensions are not automatically applied to every individual project: supply consistent largura and altura.
+The 156 properties below are the public configuracoes keys. Types, options and defaults come from the engine; explanations are shared with the prompt generator. Properties are optional; set modoDensidade explicitly for new projects. The in-memory default is shown, but editor templates may choose other values. Preset dimensions are not automatically applied to every individual project: supply consistent largura and altura.
 
 [Download JSON Schema (Draft 2020-12)](https://chartvid.com/schema-projeto.json)
+
+### cameraColunas / ordemCameraColunas / colunasCamera / pausaCameraColunas / transicaoCameraColunas
+
+Only vertical style. cameraColunas=desligada preserves ordinary ranking; continua pans across participants, paginas switches groups with optional travel. ordemCameraColunas=tabela/inicial/final fixes identities by table order or actual first/last period value (chosen sort direction, missing last); values and ranks keep evolving. colunasCamera=0 uses recommended capacity (larguraMinimaColuna, fonts, ratio), 1–30 is cells per screen; supersedes modoDensidade and posicoes, never deletes participants. pausaCameraColunas=0–40% of travel time at each end before finale; transicaoCameraColunas=0–100% of page interval (0 cut; paginas only). Use global scale for comparable heights across pages; never fix scale below maximum. Hidden zeros can leave gaps and participants unseen. Selection total includes partly visible cells with displayed values. Avoid rapid travel by adjusting duration and columns per screen. For many power or size comparisons combine side image, original shape, camera and global scale. Do not enable if everyone fits and the user needs simultaneous competition.
+
+cameraColunas
+
+Accepted: string · "desligada" / "continua" / "paginas" Default: "desligada"
+
+ordemCameraColunas
+
+Accepted: string · "tabela" / "inicial" / "final" Default: "tabela"
+
+colunasCamera
+
+Accepted: integer · 0 – 30 Default: 0
+
+pausaCameraColunas
+
+Accepted: number · 0 – 40 Default: 8
+
+transicaoCameraColunas
+
+Accepted: number · 0 – 100 Default: 35
+
+### posicaoImagemColuna / alinhamentoImagemColuna / tamanhoImagemColuna / larguraImagemColuna / opacidadeImagemColuna / larguraMinimaColuna
+
+Only vertical style with mostrarLogos=true. posicaoImagemColuna=padrao preserves the small image below bars and uses tamanhoLogo. esquerda/direita splits each slot into image and proportional bar; images are independent of value. alinhamentoImagemColuna=base/centro/topo aligns in the common side area; larguraImagemColuna=20–75% of usable slot width. acima/abaixo reserves a separate strip up to 38% of chart height. tamanhoImagemColuna=10–100% of available area (side or strip); opacidadeImagemColuna=10–100%. formaLogo=original contains the whole figure with aspect ratio and transparency; never invent images. larguraMinimaColuna=0 (automatic) or 1–40% of shorter safe-area side; affects recommended capacity used in modoDensidade=automatico, not a hard cap in fixo/flexivel. For power, size, product or character comparisons, consider vertical with original shape, side image baseline aligned, global scale and automatic density. For many items use cameraColunas in vertical style or another composition that displays all (e.g. ranking-camera); do not claim all appear if filtered. posicaoValor=fixo uses full slot width at top; other positions stay in bar lane.
+
+posicaoImagemColuna
+
+Accepted: string · "padrao" / "esquerda" / "direita" / "acima" / "abaixo" Default: "padrao"
+
+alinhamentoImagemColuna
+
+Accepted: string · "base" / "centro" / "topo" Default: "base"
+
+tamanhoImagemColuna
+
+Accepted: number · 10 – 100 Default: 60
+
+larguraImagemColuna
+
+Accepted: number · 20 – 75 Default: 50
+
+opacidadeImagemColuna
+
+Accepted: number · 10 – 100 Default: 100
+
+larguraMinimaColuna
+
+Accepted: number · 0 – 40 Default: 0
+
+### mostrarAnotacoesComparacao / anotacoesComparacao
+
+In escala-objetos with evoluirComparacao=true, mostrarAnotacoesComparacao defaults to false. true enables anotacoesComparacao (array of up to 500 objects {participanteId,periodo,texto}, default []). participanteId must be an existing ID or empty string for a general event; periodo is an exact existing label; texto is literal, 1–120 characters. One annotation per ID/period combination at most. Individual text replaces automatic information for that period, obeying scope; it can exist with a null observation (never invent a value). General events appear above participants regardless of scope; the area stays reserved. Use only verified or explicitly supplied events, never invent months within annual series. For annotations only, use contextoComparacao=nenhum.
+
+mostrarAnotacoesComparacao
+
+Accepted: boolean Default: false
+
+anotacoesComparacao
+
+Accepted: array · ≤ 500 Default: []
+
+### idsContextoComparacao
+
+escopoContextoComparacao=selecionados shows automatic information and individual annotations only on IDs in idsContextoComparacao (array of up to 300 existing unique IDs, default []). Does not change chart participants or general events. An empty array shows no individual context.
+
+idsContextoComparacao
+
+Accepted: array · ≤ 300 Default: []
+
+### contextoComparacao / textoContextoComparacao
+
+In escala-objetos with evoluirComparacao=true: contextoComparacao=nenhum (default), periodo, diferenca (original unit), percentual (relative change with positive previous baseline), pontos (percentage-point difference, only for % values), recorde (strict new high above all earlier known values, requiring at least one), or personalizado. Changes compare actual consecutive observations; hidden when baseline or observation is missing or relative change is nonfinite. Show the period. Do not use relative change when percentage points are intended. textoContextoComparacao is literal text up to 120 characters, optionally using {nome}, {periodo}, {valor}, only in personalizado mode. Never invent events or dates.
+
+contextoComparacao
+
+Accepted: string · "nenhum" / "periodo" / "diferenca" / "percentual" / "pontos" / "recorde" / "personalizado" Default: "nenhum"
+
+textoContextoComparacao
+
+Accepted: string · ≤ 120 chars Default: "{periodo}"
+
+### escopoContextoComparacao / posicaoContextoComparacao / corContextoComparacao / tamanhoContextoComparacao
+
+For active contextoComparacao: escopoContextoComparacao=todos, selecionados or lider (highest displayed value when all are visible, first by ranking when only leaders); posicaoContextoComparacao=inferior/superior; corContextoComparacao=automatica (change direction, not a value judgment), participante or destaque; tamanhoContextoComparacao=1–5% of the shorter side. Opaque badge with automatic contrast. Reserve space; avoid redundant labels and visual clutter.
+
+escopoContextoComparacao
+
+Accepted: string · "todos" / "lider" / "selecionados" Default: "todos"
+
+posicaoContextoComparacao
+
+Accepted: string · "superior" / "inferior" Default: "inferior"
+
+corContextoComparacao
+
+Accepted: string · "automatica" / "participante" / "destaque" Default: "automatica"
+
+tamanhoContextoComparacao
+
+Accepted: number · 1 – 5 Default: 2.2
+
+### participantesComparacao / limiteLideresComparacao / gradeComparacao
+
+In escala-objetos with evoluirComparacao=true: participantesComparacao=todos (default) keeps all entered items, including missing values labeled No data; lideres displays up to limiteLideresComparacao (0 = automatic capacity, 1–300 = manual maximum) of already entered items, ranked by the displayed value according to ordenacao. Missing values are excluded from leaders; observed zero is eligible. gradeComparacao=fixa reserves all slots and preserves visual scale with a global/fixed maximum; adaptativa rearranges when visible count changes, using available space and potentially changing visual scale. For 50 foods use todos if readable, or automatic leaders for readability.
+
+participantesComparacao
+
+Accepted: string · "todos" / "lideres" Default: "todos"
+
+limiteLideresComparacao
+
+Accepted: integer · 0 – 300 Default: 0
+
+gradeComparacao
+
+Accepted: string · "fixa" / "adaptativa" Default: "fixa"
+
+### ordemEntrada / idsEntrada / calendarioAposEntrada
+
+Temporal size comparison: ordemEntrada=tabela (default), crescente or decrescente by first-period value, or personalizada. Ties keep table order; missing values enter last. With personalizada, idsEntrada is a comma-separated ID list, e.g. "goku,ssj2,ssj". Omitted IDs follow in table order. calendarioAposEntrada=false advances during entry; true holds the first period until the last entry. Leave time for evolution (e.g. 30 s entry in 120 s).
+
+ordemEntrada
+
+Accepted: string · "tabela" / "crescente" / "decrescente" / "personalizada" Default: "tabela"
+
+idsEntrada
+
+Accepted: string · ≤ 12300 chars Default: ""
+
+calendarioAposEntrada
+
+Accepted: boolean Default: false
+
+### evoluirComparacao / duracaoEntradaParticipantes / animarValorComparacao
+
+In escala-objetos, evoluirComparacao=true uses all periods in an image grid and ignores periodoComparacao. Show the period. By default, table-order entry takes duracaoEntradaParticipantes seconds (0–300, default 30, limited to video duration); zero shows everyone immediately. Size interpolates between known observations; numbers show observed period values unless animarValorComparacao=true also animates the number. Global scale keeps a common reference; dynamic scale uses visible items. Example: duracao=120, pausaInicial=0 and entry=30.
+
+evoluirComparacao
+
+Accepted: boolean Default: false
+
+duracaoEntradaParticipantes
+
+Accepted: number · 0 – 300 Default: 30
+
+animarValorComparacao
+
+Accepted: boolean Default: false
+
+### periodoComparacao
+
+For escala-objetos and duelo-sequencial use an exact period label, e.g. "2025". Empty uses the first column. Use evoluirComparacao=true for time-based image comparison. Honor a requested static style, select the relevant period and match the title, hook and unit to that column. Never infer the month of a peak from an annual maximum.
+
+periodoComparacao
+
+Accepted: string · ≤ 60 chars Default: ""
 
 ### perfilAnimacao
 
@@ -124,7 +284,7 @@ Accepted: string · "automatico" / "suave" / "dinamico" / "cinematografico" / "m
 
 ### organizacaoComparacao / ampliarPequenos / linhaBaseComparacao / destacarNovo
 
-Size comparison (escala-objetos and escala-acumulativa): organizacaoComparacao=automatico/horizontal/grade/sobreposicao/grupos; automatic adapts rows and columns, horizontal keeps one row, overlay uses outlines/translucent images on a shared baseline, groups adds detail views. ampliarPequenos=true reserves details for widely differing sizes; each detail indicates its separate scale. linhaBaseComparacao toggles the baseline; destacarNovo shows the current item in the chart footer. For distancias, altitude and profundidade, keep a linear axis and detail axes with explicit maxima; only ampliarPequenos and destacarNovo apply. These styles reveal known first-column values in ascending order without a posicoes cap. Choose sufficient duration and pausaFinal for the overview. Use positive physical sizes in one unit; zero is permitted on axes. Ticks mark subpixel objects; never exaggerate size. Crop proportional images tightly. Long projects may omit tiny labels.
+Size comparison (escala-objetos and escala-acumulativa): organizacaoComparacao=automatico/horizontal/grade/sobreposicao/grupos; automatic adapts rows and columns, horizontal keeps one row, overlay uses outlines/translucent images on a shared baseline, groups adds detail views. ampliarPequenos=true reserves details for widely differing sizes; each detail indicates its separate scale. linhaBaseComparacao toggles the baseline; destacarNovo shows the current item in the chart footer. For distancias, altitude and profundidade, keep a linear axis and detail axes with explicit maxima; only ampliarPequenos and destacarNovo apply. These styles reveal known values from the displayed column in ascending order without a posicoes cap. Choose sufficient duration and pausaFinal for the overview. Use positive physical sizes in one unit; zero is permitted on axes. Ticks mark subpixel objects; never exaggerate size. Crop proportional images tightly. Long projects may omit tiny labels.
 
 organizacaoComparacao
 
@@ -1038,7 +1198,7 @@ Prompts require pesquisaImagem and tipoImagem for each participant, even without
 
 Crop, rotate, flip, adjust opacity and remove a background color from participant images or backgrounds. Apply the result or download PNG. In Export, Create thumbnail makes a PNG, JPG or WebP with a chosen frame, title and colors. The four sizes are 1280 × 720, 1080 × 1920, 1080 × 1080 and 1080 × 1350. A thumbnail does not change your project. Color removal is not AI segmentation and may affect the subject.
 
-When pasting participant images, the editor may automatically remove a uniform opaque black background connected to the edges without affecting isolated dark areas. Images with existing transparency are not processed by this removal. A quick Remove black background or Restore original background action appears next to an opaque paste preview. Automatic removal can be turned off. The original clipboard file remains available in the draft until applying, replacing or closing it; this heuristic does not semantically identify the subject and may remove dark regions connected to the background. Review the preview before applying.
+When pasting participant images, the editor may automatically remove a uniform opaque black background connected to the edges without affecting isolated dark areas. Images with existing transparency are not processed by this removal. White, Black and Custom shortcuts and background restoration appear next to an opaque paste preview. In the image editor, protection of internal colors can be disabled for global color removal. Optional smart crop attempts to remove uniform backgrounds and small isolated peripheral debris; it does not recognize marks or objects semantically. Use View original and Reset adjustments to compare. Automatic removal can be turned off. The original clipboard file remains available in the draft until applying, replacing or closing it; this heuristic does not semantically identify the subject and may remove dark regions connected to the background. Review the preview before applying.
 
 ## Prepare images and colors
 

@@ -6,7 +6,7 @@ El editor no investiga ni verifica datos por sí mismo; genera prompts para uso 
 
 ## Creación y edición
 
-Gráficos: 38 estilos, incluidos rankings, series temporales, comparaciones, mapas, quiz y flujos. Importa CSV, TSV o JSON; edita y actualiza datos, imágenes y composición; organiza proyectos y escenas en el almacenamiento local. Exporta vídeos, imágenes y JSON según la compatibilidad del navegador. Hasta 300 participantes y 250 períodos por proyecto; hasta 20 escenas y 300 segundos por secuencia. Usa null para datos desconocidos, cero solo cuando esté confirmado. JSON v2 tiene 126 opciones de configuración; los nombres de las claves no cambian entre idiomas.
+Gráficos: 38 estilos, incluidos rankings, series temporales, comparaciones, mapas, quiz y flujos. Importa CSV, TSV o JSON; edita y actualiza datos, imágenes y composición; organiza proyectos y escenas en el almacenamiento local. Exporta vídeos, imágenes y JSON según la compatibilidad del navegador. Hasta 300 participantes y 250 períodos por proyecto; hasta 20 escenas y 300 segundos por secuencia. Usa null para datos desconocidos, cero solo cuando esté confirmado. JSON v2 tiene 156 opciones de configuración; los nombres de las claves no cambian entre idiomas.
 
 ## Documentación completa
 - [pt-BR](https://chartvid.com/pt/documentacao/) · [ChartVid](https://chartvid.com/) · [llms.txt](https://chartvid.com/llms.txt)

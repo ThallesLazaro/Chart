@@ -110,9 +110,169 @@ Al importar como proyecto nuevo, el editor puede quitar comas finales fuera de c
 
 ## Referencia de configuración JSON
 
-Las 126 propiedades siguientes son las claves públicas de configuracoes. Los tipos, opciones y valores predeterminados proceden del motor; las explicaciones se comparten con el generador de prompts. Las propiedades son opcionales; declara modoDensidade explícitamente para proyectos nuevos. Se muestra el valor inicial en memoria, pero las plantillas pueden elegir otros valores. Las dimensiones de un formato no se aplican automáticamente a todos los proyectos individuales: indica largura y altura coherentes.
+Las 156 propiedades siguientes son las claves públicas de configuracoes. Los tipos, opciones y valores predeterminados proceden del motor; las explicaciones se comparten con el generador de prompts. Las propiedades son opcionales; declara modoDensidade explícitamente para proyectos nuevos. Se muestra el valor inicial en memoria, pero las plantillas pueden elegir otros valores. Las dimensiones de un formato no se aplican automáticamente a todos los proyectos individuales: indica largura y altura coherentes.
 
 [Descargar JSON Schema (Draft 2020-12)](https://chartvid.com/schema-projeto.json)
+
+### cameraColunas / ordemCameraColunas / colunasCamera / pausaCameraColunas / transicaoCameraColunas
+
+Solo estilo vertical. cameraColunas=desligada conserva la clasificación normal; continua recorre participantes, paginas alterna grupos con desplazamiento opcional. ordemCameraColunas=tabela/inicial/final fija identidades por orden de tabla o valor real del primer/último período (orden elegido, ausentes al final); valores y clasificación siguen evolucionando. colunasCamera=0 usa capacidad recomendada (larguraMinimaColuna, fuentes, proporción), 1–30 es celdas por pantalla; sustituye modoDensidade y posicoes, no elimina participantes. pausaCameraColunas=0–40% del tiempo del recorrido en cada extremo antes del cierre; transicaoCameraColunas=0–100% del intervalo entre páginas (0 corte; solo paginas). Usa escala global para comparar alturas entre páginas; nunca fijes escala bajo el máximo. Los ceros ocultos pueden dejar huecos y participantes sin mostrar. El total de selección incluye celdas parcialmente visibles con valor mostrado. Evita un recorrido rápido ajustando duración y columnas por pantalla. Para muchas comparaciones de poder o tamaño combina imagen lateral, forma original, cámara y escala global. No actives si todos caben y el usuario necesita competición simultánea.
+
+cameraColunas
+
+Admite: texto · "desligada" / "continua" / "paginas" Predeterminado: "desligada"
+
+ordemCameraColunas
+
+Admite: texto · "tabela" / "inicial" / "final" Predeterminado: "tabela"
+
+colunasCamera
+
+Admite: entero · 0 – 30 Predeterminado: 0
+
+pausaCameraColunas
+
+Admite: número · 0 – 40 Predeterminado: 8
+
+transicaoCameraColunas
+
+Admite: número · 0 – 100 Predeterminado: 35
+
+### posicaoImagemColuna / alinhamentoImagemColuna / tamanhoImagemColuna / larguraImagemColuna / opacidadeImagemColuna / larguraMinimaColuna
+
+Solo estilo vertical con mostrarLogos=true. posicaoImagemColuna=padrao conserva la imagen pequeña debajo y usa tamanhoLogo. esquerda/direita divide cada celda entre imagen y barra proporcional; las imágenes son independientes del valor. alinhamentoImagemColuna=base/centro/topo alinea en la zona lateral común; larguraImagemColuna=20–75% del ancho útil. acima/abaixo reserva una franja hasta el 38% de altura útil. tamanhoImagemColuna=10–100% de zona disponible (lateral o franja); opacidadeImagemColuna=10–100%. formaLogo=original encaja la figura entera conservando proporción y transparencia; no inventes imágenes. larguraMinimaColuna=0 (automática) o 1–40% del lado menor del área segura; afecta capacidad recomendada aplicada en modoDensidade=automatico, no es límite en fixo/flexivel. Para comparaciones de poder, tamaño, productos o personajes considera vertical con forma original, imagen lateral alineada a la base, escala global y densidad automática. Con muchos participantes usa cameraColunas en el estilo vertical u otra composición que muestre todos (p. ej. ranking-camera); no digas que aparecen todos si se filtran. posicaoValor=fixo usa el ancho íntegro arriba; las otras posiciones quedan en la zona de la barra.
+
+posicaoImagemColuna
+
+Admite: texto · "padrao" / "esquerda" / "direita" / "acima" / "abaixo" Predeterminado: "padrao"
+
+alinhamentoImagemColuna
+
+Admite: texto · "base" / "centro" / "topo" Predeterminado: "base"
+
+tamanhoImagemColuna
+
+Admite: número · 10 – 100 Predeterminado: 60
+
+larguraImagemColuna
+
+Admite: número · 20 – 75 Predeterminado: 50
+
+opacidadeImagemColuna
+
+Admite: número · 10 – 100 Predeterminado: 100
+
+larguraMinimaColuna
+
+Admite: número · 0 – 40 Predeterminado: 0
+
+### mostrarAnotacoesComparacao / anotacoesComparacao
+
+En escala-objetos con evoluirComparacao=true, mostrarAnotacoesComparacao=false por defecto. true activa anotacoesComparacao (lista de hasta 500 objetos {participanteId,periodo,texto}, por defecto []). participanteId debe ser ID existente o cadena vacía para acontecimiento general; periodo es etiqueta exacta existente; texto literal, 1–120 caracteres. Una anotación por combinación ID/período. El texto individual sustituye información automática en ese período, según alcance; puede existir con observación null (no inventes valores). El acontecimiento general aparece encima de los participantes sin depender del alcance; se reserva espacio fijo. Usa solo acontecimientos confirmados o proporcionados, no inventes meses en series anuales. Solo anotaciones: contextoComparacao=nenhum.
+
+mostrarAnotacoesComparacao
+
+Admite: booleano Predeterminado: false
+
+anotacoesComparacao
+
+Admite: lista · ≤ 500 Predeterminado: []
+
+### idsContextoComparacao
+
+escopoContextoComparacao=selecionados muestra información automática y anotaciones individuales solo en IDs de idsContextoComparacao (lista de hasta 300 IDs existentes únicos, por defecto []). No altera participantes ni acontecimientos generales. Lista vacía no muestra contexto individual.
+
+idsContextoComparacao
+
+Admite: lista · ≤ 300 Predeterminado: []
+
+### contextoComparacao / textoContextoComparacao
+
+En escala-objetos con evoluirComparacao=true: contextoComparacao=nenhum (predeterminado), periodo, diferenca (unidad original), percentual (variación relativa con base anterior positiva), pontos (diferencia en puntos porcentuales, solo valores en %), recorde (nuevo máximo estrictamente superior a los anteriores conocidos, con al menos uno), o personalizado. Las diferencias comparan observaciones consecutivas reales; se ocultan sin base o dato, o con variación relativa no finita. Muestra el período. No uses variación relativa cuando se buscan puntos porcentuales. textoContextoComparacao es texto literal de hasta 120 caracteres con tokens opcionales {nome}, {periodo}, {valor}, solo en personalizado. Nunca inventes eventos ni fechas.
+
+contextoComparacao
+
+Admite: texto · "nenhum" / "periodo" / "diferenca" / "percentual" / "pontos" / "recorde" / "personalizado" Predeterminado: "nenhum"
+
+textoContextoComparacao
+
+Admite: texto · ≤ 120 chars Predeterminado: "{periodo}"
+
+### escopoContextoComparacao / posicaoContextoComparacao / corContextoComparacao / tamanhoContextoComparacao
+
+Para contextoComparacao activo: escopoContextoComparacao=todos, selecionados o lider (mayor valor visible con todos, primero según ordenación con solo líderes); posicaoContextoComparacao=inferior/superior; corContextoComparacao=automatica (dirección del cambio, no juicio de valor), participante o destaque; tamanhoContextoComparacao=1–5% del lado menor. Placa opaca con contraste automático. Reserva espacio; evita etiquetas redundantes y saturación visual.
+
+escopoContextoComparacao
+
+Admite: texto · "todos" / "lider" / "selecionados" Predeterminado: "todos"
+
+posicaoContextoComparacao
+
+Admite: texto · "superior" / "inferior" Predeterminado: "inferior"
+
+corContextoComparacao
+
+Admite: texto · "automatica" / "participante" / "destaque" Predeterminado: "automatica"
+
+tamanhoContextoComparacao
+
+Admite: número · 1 – 5 Predeterminado: 2.2
+
+### participantesComparacao / limiteLideresComparacao / gradeComparacao
+
+En escala-objetos con evoluirComparacao=true: participantesComparacao=todos (predeterminado) mantiene todos los elementos presentados, incluidos los ausentes como Sin datos; lideres muestra hasta limiteLideresComparacao (0 = capacidad automática, 1–300 = máximo manual) de los ya presentados, ordenados por el valor visible según ordenacao. Los ausentes quedan fuera de los líderes; cero observado sí es válido. gradeComparacao=fixa reserva todas las posiciones y conserva la escala visual con máximo global/fijo; adaptativa reorganiza cuando cambia la cantidad visible, aprovecha el espacio y puede variar la escala visual. Para 50 alimentos usa todos si son legibles, o líderes automáticos para favorecer la lectura.
+
+participantesComparacao
+
+Admite: texto · "todos" / "lideres" Predeterminado: "todos"
+
+limiteLideresComparacao
+
+Admite: entero · 0 – 300 Predeterminado: 0
+
+gradeComparacao
+
+Admite: texto · "fixa" / "adaptativa" Predeterminado: "fixa"
+
+### ordemEntrada / idsEntrada / calendarioAposEntrada
+
+Comparación temporal de tamaños: ordemEntrada=tabela (predeterminada), crescente o decrescente por valor del primer período, o personalizada. Los empates conservan el orden de tabla y los valores ausentes entran al final. En personalizada, idsEntrada contiene IDs separados por comas, por ejemplo "goku,ssj2,ssj". Los omitidos siguen en orden de tabla. calendarioAposEntrada=false avanza durante la entrada; true conserva el primer período hasta la última entrada. Reserva tiempo para la evolución (p. ej. 30 s de entrada en 120 s).
+
+ordemEntrada
+
+Admite: texto · "tabela" / "crescente" / "decrescente" / "personalizada" Predeterminado: "tabela"
+
+idsEntrada
+
+Admite: texto · ≤ 12300 chars Predeterminado: ""
+
+calendarioAposEntrada
+
+Admite: booleano Predeterminado: false
+
+### evoluirComparacao / duracaoEntradaParticipantes / animarValorComparacao
+
+En escala-objetos, evoluirComparacao=true usa todos los períodos en una cuadrícula de imágenes e ignora periodoComparacao. Muestra el período. Por defecto, la entrada sigue el orden de la tabla durante duracaoEntradaParticipantes segundos (0–300, por defecto 30, limitada a la duración); cero muestra todos desde el inicio. El tamaño interpola observaciones conocidas; los números muestran valores observados salvo que animarValorComparacao=true active su animación. La escala global conserva la referencia; la dinámica usa los elementos visibles. Ejemplo: duracao=120, pausaInicial=0 y entrada de 30 s.
+
+evoluirComparacao
+
+Admite: booleano Predeterminado: false
+
+duracaoEntradaParticipantes
+
+Admite: número · 0 – 300 Predeterminado: 30
+
+animarValorComparacao
+
+Admite: booleano Predeterminado: false
+
+### periodoComparacao
+
+Para escala-objetos y duelo-sequencial usa el nombre exacto del período, por ejemplo "2025". Vacío usa la primera columna. Usa evoluirComparacao=true para comparar imágenes a lo largo del tiempo. Respeta el estilo estático solicitado, selecciona el período pertinente y ajusta el título, el gancho y la unidad a esa columna. No deduzcas el mes de un máximo anual.
+
+periodoComparacao
+
+Admite: texto · ≤ 60 chars Predeterminado: ""
 
 ### perfilAnimacao
 
@@ -124,7 +284,7 @@ Admite: texto · "automatico" / "suave" / "dinamico" / "cinematografico" / "mini
 
 ### organizacaoComparacao / ampliarPequenos / linhaBaseComparacao / destacarNovo
 
-Comparación de tamaños (escala-objetos y escala-acumulativa): organizacaoComparacao=automatico/horizontal/grade/sobreposicao/grupos; automático adapta filas y columnas, horizontal usa una fila, superposición usa contornos/imágenes translúcidas sobre una base común, grupos añade detalles. ampliarPequenos=true reserva detalles para magnitudes muy diferentes; cada detalle indica su escala. linhaBaseComparacao activa la base; destacarNovo muestra el elemento actual en el pie. Para distancias, altitude y profundidade, conserva un eje lineal y detalles con máximo explícito; solo ampliarPequenos y destacarNovo se aplican. Revela valores conocidos de la primera columna en orden ascendente, sin límite posicoes. Elige duración suficiente y pausaFinal para la vista general. Usa tamaños positivos en una unidad; cero permitido en ejes. Los trazos indican objetos menores de un píxel. Recorta imágenes proporcionales. En proyectos extensos pueden omitirse etiquetas pequeñas.
+Comparación de tamaños (escala-objetos y escala-acumulativa): organizacaoComparacao=automatico/horizontal/grade/sobreposicao/grupos; automático adapta filas y columnas, horizontal usa una fila, superposición usa contornos/imágenes translúcidas sobre una base común, grupos añade detalles. ampliarPequenos=true reserva detalles para magnitudes muy diferentes; cada detalle indica su escala. linhaBaseComparacao activa la base; destacarNovo muestra el elemento actual en el pie. Para distancias, altitude y profundidade, conserva un eje lineal y detalles con máximo explícito; solo ampliarPequenos y destacarNovo se aplican. Revela valores conocidos de la columna utilizada en orden ascendente, sin límite posicoes. Elige duración suficiente y pausaFinal para la vista general. Usa tamaños positivos en una unidad; cero permitido en ejes. Los trazos indican objetos menores de un píxel. Recorta imágenes proporcionales. En proyectos extensos pueden omitirse etiquetas pequeñas.
 
 organizacaoComparacao
 
@@ -1040,7 +1200,7 @@ Los prompts exigen pesquisaImagem y tipoImagem para cada participante, incluso s
 
 Recorta, gira, refleja, ajusta la opacidad y elimina un color de las imágenes de participantes o fondos. Aplica el resultado o descarga PNG. En Exportación, Crear portada genera PNG, JPG o WebP con fotograma, título y colores seleccionados. Tamaños: 1280 × 720, 1080 × 1920, 1080 × 1080 y 1080 × 1350. La portada no modifica el proyecto. La eliminación por color no es segmentación con IA y puede afectar al objeto.
 
-Al pegar imágenes de participantes, el editor puede eliminar automáticamente un fondo negro opaco uniforme conectado a los bordes sin afectar zonas oscuras aisladas. Las imágenes con transparencia existente no pasan por esta eliminación. La acción rápida Eliminar fondo negro o Restaurar fondo original aparece junto a la vista previa de una imagen pegada opaca. La opción automática puede desactivarse. El archivo original permanece disponible en el borrador hasta aplicar, sustituir o cerrar; la heurística no identifica semánticamente el objeto y puede eliminar partes oscuras conectadas al fondo. Revisa la vista previa antes de aplicar.
+Al pegar imágenes de participantes, el editor puede eliminar automáticamente un fondo negro opaco uniforme conectado a los bordes sin afectar zonas oscuras aisladas. Las imágenes con transparencia existente no pasan por esta eliminación. Los atajos Blanco, Negro y Personalizado y la restauración aparecen junto a la vista previa de una imagen pegada opaca. En el editor de imágenes, se puede desactivar la protección de colores internos para eliminar colores globalmente. El recorte inteligente opcional intenta eliminar fondos uniformes y residuos pequeños, aislados y periféricos; no reconoce marcas ni objetos semánticamente. Usa Ver original y Restaurar ajustes para comparar. La opción automática puede desactivarse. El archivo original permanece disponible en el borrador hasta aplicar, sustituir o cerrar; la heurística no identifica semánticamente el objeto y puede eliminar partes oscuras conectadas al fondo. Revisa la vista previa antes de aplicar.
 
 ## Preparar imágenes y colores
 

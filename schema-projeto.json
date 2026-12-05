@@ -16,6 +16,161 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "ordemEntrada": {
+          "type": "string",
+          "default": "tabela",
+          "enum": [
+            "tabela",
+            "crescente",
+            "decrescente",
+            "personalizada"
+          ]
+        },
+        "idsEntrada": {
+          "type": "string",
+          "default": "",
+          "maxLength": 12300
+        },
+        "calendarioAposEntrada": {
+          "type": "boolean",
+          "default": false
+        },
+        "participantesComparacao": {
+          "type": "string",
+          "default": "todos",
+          "enum": [
+            "todos",
+            "lideres"
+          ]
+        },
+        "limiteLideresComparacao": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 300
+        },
+        "gradeComparacao": {
+          "type": "string",
+          "default": "fixa",
+          "enum": [
+            "fixa",
+            "adaptativa"
+          ]
+        },
+        "contextoComparacao": {
+          "type": "string",
+          "default": "nenhum",
+          "enum": [
+            "nenhum",
+            "periodo",
+            "diferenca",
+            "percentual",
+            "pontos",
+            "recorde",
+            "personalizado"
+          ]
+        },
+        "escopoContextoComparacao": {
+          "type": "string",
+          "default": "todos",
+          "enum": [
+            "todos",
+            "lider",
+            "selecionados"
+          ]
+        },
+        "posicaoContextoComparacao": {
+          "type": "string",
+          "default": "inferior",
+          "enum": [
+            "superior",
+            "inferior"
+          ]
+        },
+        "corContextoComparacao": {
+          "type": "string",
+          "default": "automatica",
+          "enum": [
+            "automatica",
+            "participante",
+            "destaque"
+          ]
+        },
+        "tamanhoContextoComparacao": {
+          "type": "number",
+          "default": 2.2,
+          "minimum": 1,
+          "maximum": 5
+        },
+        "textoContextoComparacao": {
+          "type": "string",
+          "default": "{periodo}",
+          "maxLength": 120
+        },
+        "mostrarAnotacoesComparacao": {
+          "type": "boolean",
+          "default": false
+        },
+        "anotacoesComparacao": {
+          "type": "array",
+          "default": [],
+          "maxItems": 500,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "participanteId",
+              "periodo",
+              "texto"
+            ],
+            "properties": {
+              "participanteId": {
+                "type": "string",
+                "pattern": "^(?:[A-Za-z0-9_-]{1,40})?$"
+              },
+              "periodo": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "texto": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "\\S"
+              }
+            }
+          }
+        },
+        "idsContextoComparacao": {
+          "type": "array",
+          "default": [],
+          "maxItems": 300,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,40}$"
+          }
+        },
+        "evoluirComparacao": {
+          "type": "boolean",
+          "default": false
+        },
+        "animarValorComparacao": {
+          "type": "boolean",
+          "default": false
+        },
+        "duracaoEntradaParticipantes": {
+          "type": "number",
+          "default": 30,
+          "minimum": 0,
+          "maximum": 300
+        },
+        "periodoComparacao": {
+          "type": "string",
+          "default": "",
+          "maxLength": 60
+        },
         "perfilAnimacao": {
           "type": "string",
           "default": "automatico",
@@ -671,6 +826,86 @@
             "quadrado",
             "original"
           ]
+        },
+        "posicaoImagemColuna": {
+          "type": "string",
+          "default": "padrao",
+          "enum": [
+            "padrao",
+            "esquerda",
+            "direita",
+            "acima",
+            "abaixo"
+          ]
+        },
+        "alinhamentoImagemColuna": {
+          "type": "string",
+          "default": "base",
+          "enum": [
+            "base",
+            "centro",
+            "topo"
+          ]
+        },
+        "tamanhoImagemColuna": {
+          "type": "number",
+          "default": 60,
+          "minimum": 10,
+          "maximum": 100
+        },
+        "larguraImagemColuna": {
+          "type": "number",
+          "default": 50,
+          "minimum": 20,
+          "maximum": 75
+        },
+        "opacidadeImagemColuna": {
+          "type": "number",
+          "default": 100,
+          "minimum": 10,
+          "maximum": 100
+        },
+        "larguraMinimaColuna": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 40
+        },
+        "cameraColunas": {
+          "type": "string",
+          "default": "desligada",
+          "enum": [
+            "desligada",
+            "continua",
+            "paginas"
+          ]
+        },
+        "ordemCameraColunas": {
+          "type": "string",
+          "default": "tabela",
+          "enum": [
+            "tabela",
+            "inicial",
+            "final"
+          ]
+        },
+        "colunasCamera": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 30
+        },
+        "pausaCameraColunas": {
+          "type": "number",
+          "default": 8,
+          "minimum": 0,
+          "maximum": 40
+        },
+        "transicaoCameraColunas": {
+          "type": "number",
+          "default": 35,
+          "minimum": 0,
+          "maximum": 100
         },
         "posicaoNome": {
           "type": "string",
