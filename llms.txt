@@ -6,7 +6,7 @@ O editor não pesquisa nem verifica dados por conta própria; gera prompts para 
 
 ## Criação e edição
 
-Gráficos: 38 estilos, incluindo rankings, séries históricas, comparações, mapas, quiz e fluxos. Importe CSV, TSV ou JSON; edite e atualize dados, imagens e composição; organize projetos e cenas no armazenamento local. Exporte vídeos, imagens e JSON conforme o suporte do navegador. Capacidade técnica da tabela: P×T + 100×(P+T) ≤ 1.000.000, sendo P participantes e T períodos; em sequências, somar o custo de cada tabela e 2.000 por cena. Duração de até 47.721 s pela faixa temporal do MP4; a exportação depende do dispositivo. Use null para dados desconhecidos, zero somente quando confirmado. O JSON v2 tem 156 configurações opcionais; os nomes das chaves não mudam com o idioma.
+Gráficos: 38 estilos, incluindo rankings, séries históricas, comparações, mapas, quiz e fluxos. Importe CSV, TSV ou JSON; edite e atualize dados, imagens e composição; organize projetos e cenas no armazenamento local. Exporte vídeos, imagens e JSON conforme o suporte do navegador. Capacidade técnica da tabela: P×T + 100×(P+T) ≤ 1.000.000, sendo P participantes e T períodos; em sequências, somar o custo de cada tabela e 2.000 por cena. Duração de até 47.721 s pela faixa temporal do MP4; a exportação depende do dispositivo. Use null para dados desconhecidos, zero somente quando confirmado. O JSON v2 tem 157 configurações opcionais; os nomes das chaves não mudam com o idioma.
 
 ## Documentação completa
 - [pt-BR](https://chartvid.com/pt/documentacao/) · [ChartVid](https://chartvid.com/) · [llms.txt](https://chartvid.com/llms.txt)

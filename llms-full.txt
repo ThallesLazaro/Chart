@@ -12,6 +12,12 @@ Em Seus dados, escolha importar, editar a tabela, usar um modelo ou pesquisar co
 
 Em Seus dados, edite os participantes e períodos. Em Visual, escolha o estilo, a ordenação, a escala e as cores. Textos reúne textos, números e informações exibidas. Animação controla duração, movimento e encerramento. Mídia reúne imagens e áudio; Exportar controla o arquivo de saída. O modo avançado oferece ajustes adicionais. Controles sem efeito no estilo atual ficam ocultos, mas seus valores são preservados.
 
+### Identidade visual
+
+Em Visual ou Textos, use Guardar visual atual para memorizar fontes, tamanhos, cores do tema e acabamento de barras e imagens neste navegador. Ative Lembrar ajustes e usar em novos projetos para capturar o visual atual e manter os ajustes manuais seguintes, aplicando-os ao criar um Novo projeto. Aplicar visual salvo modifica somente as propriedades visuais e pode ser desfeito. Modelos, importações, links e projetos já salvos não são modificados automaticamente; Esquecer remove a preferência, não altera o projeto. Os dados, cores individuais dos participantes, textos e mídias ficam fora dessa memória. A preferência é local, não faz parte do JSON, do link compartilhado nem do backup da biblioteca; fontes Google continuam dependentes de rede quando não disponíveis localmente.
+
+Os grupos de personalização podem ser recolhidos ou reabertos pelo título, com teclado ou toque. Todos começam abertos; a escolha vale para a sessão do editor e não altera o projeto. Campos curtos ficam lado a lado quando há espaço suficiente. No celular, o menu e o fechamento de diálogos usam ícones reconhecíveis, com nome acessível; ações de criação e exportação conservam texto.
+
 No menu do editor, Compartilhar cria um link com as configurações atuais, com opções de escopo completo, básico ou somente navegação. Os textos do vídeo são opcionais. O link não carrega participantes, séries, imagens, áudio ou fontes personalizadas; para compartilhar um projeto completo, exporte o JSON. Ao abrir o link, as configurações válidas são aplicadas a uma cópia local dos dados recuperados, sem substituir o registro original. Exemplo: editor.html#v=1&estilo=vertical&duracao=60&modal=importar. Fechar um diálogo retira a respectiva rota do fragmento; Voltar fecha as camadas na ordem inversa. Os links internos usam #v=1&idioma=pt-BR; um link de modelo acrescenta &modal=modelos&modelo=vertical e filtra o catálogo sem substituir o gráfico. Links antigos com lang e estilo na consulta continuam funcionando. Um novo fragmento aberto no mesmo editor é processado sem recarregar; durante operações ou com diálogos abertos, feche-os antes de abrir outro link. Voltar/Avançar não reaplica configurações nem reabre rascunhos fechados. O formato do link tem versão independente do JSON.
 
 ## Comece pelos dados
@@ -112,7 +118,7 @@ Ao importar como novo projeto, o editor pode retirar vírgulas finais fora de st
 
 ## Referência de configurações JSON
 
-As 156 propriedades abaixo são as chaves públicas de configuracoes. Os tipos, opções e padrões vêm do motor; as explicações são compartilhadas com o gerador de prompts. As propriedades são opcionais; declare modoDensidade explicitamente para projetos novos. O padrão em memória é mostrado, mas o editor pode escolher outros valores ao aplicar um modelo. Dimensões de presets não são aplicadas automaticamente em todo projeto individual: informe largura e altura coerentes.
+As 157 propriedades abaixo são as chaves públicas de configuracoes. Os tipos, opções e padrões vêm do motor; as explicações são compartilhadas com o gerador de prompts. As propriedades são opcionais; declare modoDensidade explicitamente para projetos novos. O padrão em memória é mostrado, mas o editor pode escolher outros valores ao aplicar um modelo. Dimensões de presets não são aplicadas automaticamente em todo projeto individual: informe largura e altura coerentes.
 
 [Baixar JSON Schema (Draft 2020-12)](https://chartvid.com/schema-projeto.json)
 
@@ -303,6 +309,14 @@ Aceita: booleano Padrão: true
 destacarNovo
 
 Aceita: booleano Padrão: true
+
+### dublagensLegendas
+
+Lista de voz por legenda, padrão []. Somente áudio WAV real gravado/importado no editor, objetos {inicio,fim,texto,audio} com identidade exata SRT, até 64 MiB de strings Base64 somadas. Não invente áudio; forneça [] em projetos gerados por IA. Música global conservada; voz 80%, música 20% do volume configurado durante o intervalo.
+
+dublagensLegendas
+
+Aceita: lista Padrão: []
 
 ### legendasSRT
 
@@ -1227,6 +1241,10 @@ No editor, abra Cenas. Adicione o gráfico atual ou importe um JSON, organize a 
 ## Legendas, voz e vários vídeos
 
 Em Mídias, importe legendas SRT ou combine uma gravação de voz com a trilha atual. Os tempos das legendas são locais a cada cena. Em Exportação, Exportar em lote processa até cinco projetos JSON, um de cada vez. O navegador precisa permitir múltiplos downloads. Não há transcrição nem geração automática de voz.
+
+Em Mídia > Trilha sonora > Músicas gratuitas, acesse as bibliotecas do YouTube, Pixabay e Mixkit. Os links abrem em outra aba e precisam de internet. Confira a licença de cada faixa, as plataformas permitidas e os créditos exigidos; gratuito não significa sem direitos autorais. Baixe a faixa autorizada e importe pelo botão Escolher. Nenhuma música é baixada automaticamente.
+
+Em Mídia > Legendas, importe/escreva o SRT, atualize os trechos e selecione um intervalo. Grave sua voz com autorização de microfone ou importe um arquivo local, ouça, substitua ou remova a voz. Aplique as legendas para salvar. O áudio começa no início do trecho e não toca fora dele; se exceder o intervalo, confirme o corte ou grave novamente. Alterar texto ou tempos exige uma nova gravação para o trecho alterado. A música original continua independente, reduzida a 20% do volume configurado durante trechos dublados. Voz em WAV mono 24 kHz, orçamento de 64 MiB Base64 por projeto e limite de memória PCM para a mistura de exportação. Áudio acompanha JSON completo; não entra nos links de configuração nem no widget sem opt-in. Em sequências, o tempo da voz é local à cena. Microfone requer HTTPS e permissão; importar áudio é a alternativa. Não há síntese de voz do navegador apenas na prévia.
 
 ## Biblioteca e backups
 

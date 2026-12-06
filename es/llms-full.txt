@@ -12,6 +12,12 @@ En Tus datos, importa, edita la tabla, usa una plantilla o investiga con IA. Eli
 
 Edita participantes y períodos en Tus datos. Aspecto reúne estilo, orden, escala y colores. Textos controla textos, números e información visible. Animación controla duración, movimiento y cierre. Multimedia reúne imágenes y audio; Exportar controla el archivo de salida. El modo avanzado ofrece más ajustes. Los controles sin efecto en el gráfico actual se ocultan sin borrar sus valores.
 
+### Identidad visual
+
+En Visual o Textos, usa Guardar estilo actual para recordar fuentes, tamaños, colores del tema y acabado de barras e imágenes en este navegador. Activa Recordar ajustes y usar en proyectos nuevos para guardar el estilo actual y conservar los ajustes visuales manuales posteriores, aplicándolos al crear un Nuevo proyecto. Aplicar estilo guardado cambia solo propiedades visuales y se puede deshacer. Las plantillas, importaciones, enlaces y proyectos guardados no cambian automáticamente; Olvidar elimina la preferencia, no el proyecto. Se excluyen datos, colores individuales de participantes, textos y archivos multimedia. La preferencia es local y no forma parte del JSON, del enlace compartido ni de las copias de la biblioteca; Google Fonts sigue necesitando conexión si no está disponible localmente.
+
+Contrae o abre los grupos de personalización desde sus títulos, con teclado o toque. Todos empiezan abiertos; la elección se conserva durante la sesión del editor sin cambiar el proyecto. Los campos cortos aparecen lado a lado cuando hay espacio. En el móvil, el menú y el cierre de diálogos usan iconos reconocibles con nombre accesible; las acciones de creación y exportación mantienen texto.
+
 En el menú del editor, Compartir crea un enlace con la configuración actual, con alcance completo, básico o solo navegación. Los textos del vídeo son opcionales. El enlace no incluye participantes, series, imágenes, audio ni fuentes personalizadas; exporta el JSON para compartir un proyecto completo. Al abrirlo, la configuración válida se aplica a una copia local de los datos recuperados, sin sustituir el registro original. Ejemplo: editor.html#v=1&estilo=vertical&duracao=60&modal=importar. Cerrar un diálogo elimina su ruta del fragmento; Atrás cierra las capas en orden inverso. Los enlaces internos usan #v=1&idioma=es-ES; un enlace de plantilla añade &modal=modelos&modelo=vertical y filtra el catálogo sin sustituir el gráfico. Los enlaces antiguos con lang y estilo en la consulta siguen funcionando. Un fragmento nuevo en el mismo editor se procesa sin recargar; termina las operaciones y cierra los diálogos antes de abrir otro enlace. Atrás/Adelante no vuelve a aplicar ajustes ni abre borradores cerrados. La versión del enlace es independiente del JSON.
 
 ## Empieza con los datos
@@ -112,7 +118,7 @@ Al importar como proyecto nuevo, el editor puede quitar comas finales fuera de c
 
 ## Referencia de configuración JSON
 
-Las 156 propiedades siguientes son las claves públicas de configuracoes. Los tipos, opciones y valores predeterminados proceden del motor; las explicaciones se comparten con el generador de prompts. Las propiedades son opcionales; declara modoDensidade explícitamente para proyectos nuevos. Se muestra el valor inicial en memoria, pero las plantillas pueden elegir otros valores. Las dimensiones de un formato no se aplican automáticamente a todos los proyectos individuales: indica largura y altura coherentes.
+Las 157 propiedades siguientes son las claves públicas de configuracoes. Los tipos, opciones y valores predeterminados proceden del motor; las explicaciones se comparten con el generador de prompts. Las propiedades son opcionales; declara modoDensidade explícitamente para proyectos nuevos. Se muestra el valor inicial en memoria, pero las plantillas pueden elegir otros valores. Las dimensiones de un formato no se aplican automáticamente a todos los proyectos individuales: indica largura y altura coherentes.
 
 [Descargar JSON Schema (Draft 2020-12)](https://chartvid.com/schema-projeto.json)
 
@@ -303,6 +309,14 @@ Admite: booleano Predeterminado: true
 destacarNovo
 
 Admite: booleano Predeterminado: true
+
+### dublagensLegendas
+
+Lista de voz por subtítulo, predeterminado []. Solo WAV real grabado/importado en editor, objetos {inicio,fim,texto,audio} idénticos a SRT, hasta 64 MiB de cadenas Base64 combinadas. No inventes audio; usa [] en proyectos generados por IA. Música global conservada; voz 80%, música 20% del volumen configurado durante el intervalo.
+
+dublagensLegendas
+
+Admite: lista Predeterminado: []
 
 ### legendasSRT
 
@@ -1227,6 +1241,10 @@ Abre Escenas en el editor. Añade el gráfico actual o importa JSON, cambia el o
 ## Subtítulos, voz y varios vídeos
 
 En Medios, importa subtítulos SRT o combina una voz grabada con la pista actual. Los tiempos de subtítulos son locales a cada escena. En Exportación, Exportar en lote procesa hasta cinco proyectos JSON uno por uno. Permite varias descargas en el navegador. No hay transcripción ni generación automática de voz.
+
+En Multimedia > Banda sonora > Música gratuita, abre las bibliotecas de YouTube, Pixabay y Mixkit. Los enlaces se abren en otra pestaña y requieren internet. Comprueba la licencia de cada pista, las plataformas permitidas y los créditos exigidos; gratis no significa libre de derechos de autor. Descarga una pista autorizada e impórtala con Elegir. No se descarga música automáticamente.
+
+En Multimedia > Subtítulos, importa/escribe SRT, actualiza los intervalos y selecciona uno. Graba tu voz con permiso de micrófono o importa un archivo local, escucha, sustituye o elimina la voz. Aplica los subtítulos para guardar. El audio comienza al inicio del intervalo y no suena fuera de él; si es demasiado largo, confirma el recorte o vuelve a grabar. Cambiar el texto o los tiempos requiere una nueva grabación para ese intervalo. La música original sigue independiente y baja al 20% del volumen configurado durante el doblaje. WAV mono 24 kHz, presupuesto de 64 MiB Base64 por proyecto y límite de memoria PCM para la mezcla de exportación. El JSON completo incluye audio; enlaces de configuración y widget sin audio autorizado no lo incluyen. En secuencias el tiempo de voz es local a la escena. El micrófono requiere HTTPS y permiso; importar audio es la alternativa. No se ofrece síntesis de voz solo en la vista previa.
 
 ## Biblioteca y respaldos
 

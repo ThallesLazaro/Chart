@@ -12,6 +12,12 @@ Under Your data, import, edit the table, use a template or research with AI. Cho
 
 Edit participants and periods in Your data. Appearance contains chart style, sorting, scale and colors. Text controls text, numbers and displayed information. Animation controls duration, movement and the ending. Media contains images and audio; Export controls the output file. Advanced mode exposes more settings. Controls that have no effect on the current chart are hidden without deleting their values.
 
+### Visual identity
+
+In Visual or Texts, use Save current look to remember fonts, sizes, theme colors and bar and image styling in this browser. Enable Remember changes and use in new projects to capture the current look and retain subsequent manual styling changes, applying them when creating a New project. Apply saved look changes only visual properties and supports Undo. Templates, imports, links and saved projects are not changed automatically; Forget removes the preference, not the project. Data, individual participant colors, text and media are excluded. The preference is local and separate from JSON, shared links and library backups; Google Fonts still need connectivity when unavailable locally.
+
+Collapse or reopen customization groups by selecting their headings with a keyboard or touch. All start open; the choice lasts for the editor session without changing the project. Short fields appear side by side when space allows. On mobile, menu and dialog close buttons use recognizable icons with accessible names; creation and export actions retain text.
+
 In the editor menu, Share creates a link with your current settings, with complete, basic or navigation-only scope. Video texts are optional. The link does not carry participants, series, images, audio or custom fonts; export JSON to share a complete project. When opening the link, valid settings are applied to a local copy of the recovered data, without replacing the original record. Example: editor.html#v=1&estilo=vertical&duracao=60&modal=importar. Closing a dialog removes its route from the fragment; Back closes layers in reverse order. Internal links use #v=1&idioma=en-US; a template link adds &modal=modelos&modelo=vertical and filters the catalogue without replacing the chart. Older links using lang and estilo in the query still work. A new fragment in the same editor is processed without reloading; finish ongoing operations and close dialogs before opening another link. Back/Forward does not reapply settings or reopen closed drafts. The link format is versioned independently of JSON.
 
 ## Start with the data
@@ -112,7 +118,7 @@ When importing as a new project, the editor can remove trailing commas outside s
 
 ## JSON settings reference
 
-The 156 properties below are the public configuracoes keys. Types, options and defaults come from the engine; explanations are shared with the prompt generator. Properties are optional; set modoDensidade explicitly for new projects. The in-memory default is shown, but editor templates may choose other values. Preset dimensions are not automatically applied to every individual project: supply consistent largura and altura.
+The 157 properties below are the public configuracoes keys. Types, options and defaults come from the engine; explanations are shared with the prompt generator. Properties are optional; set modoDensidade explicitly for new projects. The in-memory default is shown, but editor templates may choose other values. Preset dimensions are not automatically applied to every individual project: supply consistent largura and altura.
 
 [Download JSON Schema (Draft 2020-12)](https://chartvid.com/schema-projeto.json)
 
@@ -303,6 +309,14 @@ Accepted: boolean Default: true
 destacarNovo
 
 Accepted: boolean Default: true
+
+### dublagensLegendas
+
+Caption voice clip list, default []. Only real WAV recorded/imported in editor, objects {inicio,fim,texto,audio} matching SRT exactly, up to 64 MiB combined Base64 strings. Never invent audio; use [] for AI-generated projects. Global music preserved; voice 80%, music 20% of configured volume during the cue.
+
+dublagensLegendas
+
+Accepted: array Default: []
 
 ### legendasSRT
 
@@ -1225,6 +1239,10 @@ Open Scenes in the editor. Add the current chart or import JSON, reorder scenes,
 ## Captions, voice and multiple videos
 
 In Media, import SRT captions or mix a recorded voice with the current soundtrack. Caption times are local to each scene. In Export, Batch export processes up to five JSON projects one at a time. Allow multiple downloads in the browser. Automatic transcription and voice generation are not available.
+
+In Media > Soundtrack > Free music, open the YouTube, Pixabay and Mixkit libraries. Links open in another tab and require internet. Check each track’s license, allowed platforms and attribution requirements; free does not mean copyright-free. Download an authorized track and import it using Choose. No music is downloaded automatically.
+
+In Media > Captions, import/write SRT, refresh cues and select a cue. Record your voice with microphone permission or import a local file, listen, replace or remove the voice. Apply captions to save. Audio starts at the cue start and stops within it; if too long, confirm trimming or record again. Editing text or timestamps requires a new recording for that cue. Original music remains independent, lowered to 20% of configured volume during dubbed cues. Mono 24 kHz WAV, 64 MiB Base64 budget per project and PCM export mix memory limit. Complete JSON carries the audio; setting links and widget without audio opt-in do not. Sequence voice timing is scene-local. Microphone requires HTTPS and permission; importing audio is the alternative. Browser speech synthesis is not offered as a preview-only feature.
 
 ## Library and backups
 

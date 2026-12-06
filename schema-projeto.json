@@ -211,6 +211,39 @@
           "default": "",
           "maxLength": 120000
         },
+        "dublagensLegendas": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "inicio",
+              "fim",
+              "texto",
+              "audio"
+            ],
+            "properties": {
+              "inicio": {
+                "type": "number",
+                "minimum": 0
+              },
+              "fim": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "texto": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "audio": {
+                "type": "string",
+                "pattern": "^data:audio/wav;base64,[A-Za-z0-9+/]+={0,2}$"
+              }
+            }
+          }
+        },
         "proporcao": {
           "type": "string",
           "default": "16:9",
