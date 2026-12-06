@@ -1,146 +1,166 @@
 if(!(location.hostname.toLowerCase()==="chartvid.com"||location.hostname.toLowerCase().endsWith(".chartvid.com")))throw new Error("ChartVid: https://chartvid.com/");
 const ChartVidDialogos =(()=>{
 const raiz = document.documentElement;
-let _4c73 = null;
-const _a425 =()=> !!document.querySelector('dialog[open]');
+let _d922 = null;
+const _4c5b =()=> !!document.querySelector('dialog[open]');
 const sessao = Math.random().toString(36).slice(2)+ Date.now().toString(36);
-const chave = "char\x74vidMod\x61\x69s";
-let pilha =[],_47e2 =[],_cd73 = 0,_45e6 = null,emPop = false,_98da = false,_6cf2 = true;
-const _98ba = history.state;
-let _2660=null;
-function _d67b(){
-if(!_6cf2||!("sc\x72\x6fllResto\x72ation" in history))return;
-try{if(_2660===null)_2660=history.scrollRestoration;history.scrollRestoration='manual';}catch{}
+const chave = "c\x68\x61rtvidMo\x64ais";
+let pilha =[],_8bd4 =[],_321a = 0,_76ca = null,emPop = false,_de75 = false,_a7eb = true;
+let _e2a7=null,_e908=null,_0e59=location.href,_78c7=history.state;
+function _8238(n=pilha.length){return _e2a7?_e2a7(pilha.slice(0,n).map(c=>c.dialogo)):undefined;}
+function _8680(){
+if(!_e2a7)return;
+const url=_8238();
+if(url&&url!==location.href)history.replaceState(history.state,'',url);
+_0e59=location.href;_78c7=history.state;
 }
-function _b570(){
-if(_2660===null)return;
+function configurarURL(_7e54,_4c71){_e2a7=_7e54;_e908=_4c71;_0e59=location.href;_78c7=history.state;_4872();}
+function _e671(e){
+if(!_e908||e?.state?.[chave]||e?.state?.chartvidLinkVisitado)return false;
+_e908(_0e59,_78c7);return true;
+}
+let _54fe=null;
+function _9278(){
+if(!_a7eb||!("sc\x72o\x6cl\x52estoration" in history))return;
+try{if(_54fe===null)_54fe=history.scrollRestoration;history.scrollRestoration='manual';}catch{}
+}
+function _e4d6(){
+if(_54fe===null)return;
 setTimeout(()=>{
-if(pilha.length||_45e6||_6cf2&&_47e2.length)return;
-try{history.scrollRestoration=_2660;}catch{}
-_2660=null;
+if(pilha.length||_76ca||_a7eb&&_8bd4.length)return;
+try{history.scrollRestoration=_54fe;}catch{}
+_54fe=null;
 },0);
 }
 const ids =()=> pilha.map(c => c.id);
-function _e110(a,b){
+function _8f73(a,b){
 let n=0;while(n<a.length&&n<b.length&&a[n]===b[n])n++;return n;
 }
-function _3d44(e){
+function _1d32(e){
 const m=e?.[chave];
 return m?.sessao===sessao&&Array.isArray(m.ids)?m.ids:[];
 }
-function _3fa9(){
-if(_98da||!_6cf2)return;
-_98da=true;
-queueMicrotask(()=>{_98da=false;_8545();});
+function _4872(){
+if(_de75||!_a7eb)return;
+_de75=true;
+queueMicrotask(()=>{_de75=false;_485c();});
 }
-function _8545(){
-if(emPop||_45e6||!_6cf2)return;
-const _7e53=ids(),comuns=_e110(_47e2,_7e53);
+function _485c(){
+if(emPop||_76ca||!_a7eb)return;
+const _c444=ids(),comuns=_8f73(_8bd4,_c444);
 try{
-if(comuns<_47e2.length){
-const _317b={comuns};
-_45e6=_317b;
-history.go(comuns-_47e2.length);
-_317b.timer=setTimeout(()=>{
-if(_45e6!==_317b)return;
-_45e6=null;
-_6cf2=false;_b570();
+if(comuns<_8bd4.length){
+const _ac67={comuns};
+_76ca=_ac67;
+history.go(comuns-_8bd4.length);
+_ac67.timer=setTimeout(()=>{
+if(_76ca!==_ac67)return;
+_76ca=null;
+_a7eb=false;_e4d6();
 },1500);
 return;
 }
-for(let n=comuns;n<_7e53.length;n++){
-const _182e=_7e53.slice(0,n+1);
-_d67b();
-history.pushState({...((_98ba&&typeof _98ba==='object')?_98ba:{}),[chave]:{sessao,ids:_182e}},'');
-_47e2=_182e;
+for(let n=comuns;n<_c444.length;n++){
+const _4248=_c444.slice(0,n+1);
+_9278();
+history.pushState({...((history.state&&typeof history.state==='object')?history.state:{}),[chave]:{sessao,ids:_4248}},'',_8238(n+1)||location.href);
+_8bd4=_4248;
 }
-if(!_7e53.length)_b570();
-}catch{_6cf2=false;_45e6=null;_b570();}
+_8680();
+if(!_c444.length)_e4d6();
+}catch{_a7eb=false;_76ca=null;_e4d6();}
 }
-function _1f4d(){
+function _7b36(){
 pilha=pilha.filter(c=>c.dialogo.open&&c.dialogo.isConnected);
 for(const dialogo of document.querySelectorAll('dialog[open]')){
-if(!pilha.some(c=>c.dialogo===dialogo))pilha.push({dialogo,id:++_cd73});
+if(!pilha.some(c=>c.dialogo===dialogo))pilha.push({dialogo,id:++_321a});
 }
-_3fa9();
-if(!pilha.length&&!_6cf2)_b570();
+_4872();
+if(!pilha.length&&!_a7eb)_e4d6();
 }
 window.addEventListener('popstate',e=>{
-if(!_6cf2)return;
-const _b509=_47e2,_7522=_3d44(e.state);
-const _65ba=_45e6;
-const _71c1=_65ba&&_7522.length===_65ba.comuns&&_e110(_b509,_7522)===_7522.length;
-if(_65ba){clearTimeout(_65ba.timer);_45e6=null;}
-_47e2=_7522;
-if(!_71c1&&_e110(_b509,_7522)===_7522.length&&_7522.length<_b509.length){
+if(!_a7eb)return;
+if(!_76ca&&_e671(e)){_4872();return;}
+const _b1fe=_8bd4,_afe8=_1d32(e.state);
+const _b9ce=_76ca;
+const _afb6=_b9ce&&_afe8.length===_b9ce.comuns&&_8f73(_b1fe,_afe8)===_afe8.length;
+if(_b9ce){clearTimeout(_b9ce.timer);_76ca=null;}
+_8bd4=_afe8;
+if(!_afb6&&_8f73(_b1fe,_afe8)===_afe8.length&&_afe8.length<_b1fe.length){
 emPop=true;
 try{
-const _4496=pilha.filter(c=>!_7522.includes(c.id)).reverse();
-for(const _8f38 of _4496){
-if(!_8f38.dialogo.open)continue;
-const _76c4=new Event('cancel',{cancelable:true});
-const _0ec6=_8f38.dialogo.dispatchEvent(_76c4);
-if(_0ec6&&_8f38.dialogo.open)_8f38.dialogo.close();
-if(!_0ec6&&_8f38.dialogo.open)break;
+const _7b63=pilha.filter(c=>!_afe8.includes(c.id)).reverse();
+for(const _3f6d of _7b63){
+if(!_3f6d.dialogo.open)continue;
+const _ef74=new Event('cancel',{cancelable:true});
+const _1860=_3f6d.dialogo.dispatchEvent(_ef74);
+if(_1860&&_3f6d.dialogo.open)_3f6d.dialogo.close();
+if(!_1860&&_3f6d.dialogo.open)break;
 }
-}finally{emPop=false;_1bd7();}
-}else _1f4d();
-_3fa9();
+}finally{emPop=false;_6fc8();}
+}else _7b36();
+_4872();
 });
-function _5707(){
-if(_4c73)return;
-_d67b();
+window.addEventListener("h\x61sh\x63hang\x65",()=>{_e671({state:history.state});});
+function _f295(){
+if(_d922)return;
+_9278();
 const corpo = document.body;
-const _6fac = Math.max(0,window.innerWidth - raiz.clientWidth);
-const _8886 = getComputedStyle(raiz).scrollbarGutter;
-const _83f0 = typeof CSS !== "u\x6ede\x66ine\x64" && CSS.supports("scro\x6clb\x61r-gu\x74ter",'stable');
-_4c73 ={
+const _a2da = Math.max(0,window.innerWidth - raiz.clientWidth);
+const _c9a7 = getComputedStyle(raiz).scrollbarGutter;
+const _a88f = typeof CSS !== "unde\x66in\x65\x64" && CSS.supports("scro\x6c\x6cbar-g\x75tter",'stable');
+_d922 ={
 x: window.scrollX,y: window.scrollY,
-padding: corpo.style.getPropertyValue("pa\x64ding-in\x6cine-end"),
-prioridade: corpo.style.getPropertyPriority("padding-i\x6elin\x65-e\x6ed"),
-compensou: _6fac > 0 && !_83f0
+padding: corpo.style.getPropertyValue("p\x61dding-i\x6el\x69ne-end"),
+prioridade: corpo.style.getPropertyPriority("padding\x2dinline\x2dend"),
+compensou: _a2da > 0 && !_a88f
 };
-if(_6fac > 0 && _83f0 && !_8886?.includes('stable')){
-raiz.classList.add("dialog\x6f-reservar-\x62a\x72ra");
-}else if(_4c73.compensou){
-const _c81f = parseFloat(getComputedStyle(corpo).paddingInlineEnd)|| 0;
-corpo.style.setProperty("padding-\x69nline\x2den\x64",`${_c81f + _6fac}px`);
+if(_a2da > 0 && _a88f && !_c9a7?.includes('stable')){
+raiz.classList.add("dialogo\x2dres\x65rvar-ba\x72ra");
+}else if(_d922.compensou){
+const _256c = parseFloat(getComputedStyle(corpo).paddingInlineEnd)|| 0;
+corpo.style.setProperty("pad\x64ing-i\x6eline-\x65nd",`${_256c + _a2da}px`);
 }
-raiz.classList.add("di\x61logo-travar-r\x6fla\x67em");
+raiz.classList.add("dialogo-tr\x61v\x61r-rolag\x65m");
 }
-function _fa7a(){
-if(!_4c73)return;
-const _3b0b = _4c73;
-_4c73 = null;
-raiz.classList.remove("\x64i\x61logo-\x74ravar-rolagem","di\x61l\x6f\x67o-reservar-barra");
-if(_3b0b.compensou){
-if(_3b0b.padding)document.body.style.setProperty("\x70adding-i\x6eline-en\x64",_3b0b.padding,_3b0b.prioridade);
-else document.body.style.removeProperty("pad\x64ing\x2dinline-e\x6ed");
+function _58ec(){
+if(!_d922)return;
+const _a9ba = _d922;
+_d922 = null;
+raiz.classList.remove("dialo\x67o-travar-ro\x6cag\x65m","dial\x6fgo-reser\x76\x61r-barra");
+if(_a9ba.compensou){
+if(_a9ba.padding)document.body.style.setProperty("paddi\x6eg-inline-\x65\x6ed",_a9ba.padding,_a9ba.prioridade);
+else document.body.style.removeProperty("pad\x64ing\x2dinline-end");
 }
-if(window.scrollX !== _3b0b.x || window.scrollY !== _3b0b.y){
-window.scrollTo({left: _3b0b.x,top: _3b0b.y,behavior: 'instant'});
+if(window.scrollX !== _a9ba.x || window.scrollY !== _a9ba.y){
+window.scrollTo({left: _a9ba.x,top: _a9ba.y,behavior: 'instant'});
 }
 }
-function _1bd7(){
-if(_a425())_5707();
-else _fa7a();
-_1f4d();
+function _6fc8(){
+if(_4c5b())_f295();
+else _58ec();
+_7b36();
 }
-function abrir(dialogo){
-_5707();
-try{dialogo.showModal();if(!pilha.some(c=>c.dialogo===dialogo))pilha.push({dialogo,id:++_cd73});}
-finally{_1bd7();}
+function reiniciarRolagem(_bcd7){
+_bcd7.scrollTop=0;_bcd7.scrollLeft=0;
+const corpo=_bcd7.querySelector(':scope > .corpo-dialogo');
+if(corpo){corpo.scrollTop=0;corpo.scrollLeft=0;}
 }
-function fechar(_369e){
-try{_369e.close();}
-finally{_1bd7();}
+function abrir(dialogo,{reiniciar=false}={}){
+_f295();
+try{dialogo.showModal();if(reiniciar)reiniciarRolagem(dialogo);if(!pilha.some(c=>c.dialogo===dialogo))pilha.push({dialogo,id:++_321a});}
+finally{_6fc8();}
 }
-const _7f1c = new MutationObserver(_da21 =>{
-if(_da21.some(r => r.type === "\x61\x74\x74ributes" ? r.target.tagName === 'DIALOG' :
-_4c73 &&[...r.removedNodes].some(n => n.nodeType === 1 &&(n.tagName === 'DIALOG' || n.querySelector('dialog[open]')))))_1bd7();
+function fechar(_4f7d){
+try{_4f7d.close();}
+finally{_6fc8();}
+}
+const _c064 = new MutationObserver(_7d4d =>{
+if(_7d4d.some(r => r.type === "attri\x62u\x74\x65s" ? r.target.tagName === 'DIALOG' :
+_d922 &&[...r.removedNodes].some(n => n.nodeType === 1 &&(n.tagName === 'DIALOG' || n.querySelector('dialog[open]')))))_6fc8();
 });
-_7f1c.observe(raiz,{subtree: true,childList: true,attributes: true,attributeFilter:['open']});
-document.addEventListener('close',e =>{if(e.target.tagName === 'DIALOG')_1bd7();},true);
-_1bd7();
-return Object.freeze({abrir,fechar});
+_c064.observe(raiz,{subtree: true,childList: true,attributes: true,attributeFilter:['open']});
+document.addEventListener('close',e =>{if(e.target.tagName === 'DIALOG')_6fc8();},true);
+_6fc8();
+return Object.freeze({abrir,fechar,configurarURL,reiniciarRolagem});
 })();

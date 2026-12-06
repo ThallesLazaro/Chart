@@ -12,6 +12,8 @@ En Tus datos, importa, edita la tabla, usa una plantilla o investiga con IA. Eli
 
 Edita participantes y períodos en Tus datos. Aspecto reúne estilo, orden, escala y colores. Textos controla textos, números e información visible. Animación controla duración, movimiento y cierre. Multimedia reúne imágenes y audio; Exportar controla el archivo de salida. El modo avanzado ofrece más ajustes. Los controles sin efecto en el gráfico actual se ocultan sin borrar sus valores.
 
+En el menú del editor, Compartir crea un enlace con la configuración actual, con alcance completo, básico o solo navegación. Los textos del vídeo son opcionales. El enlace no incluye participantes, series, imágenes, audio ni fuentes personalizadas; exporta el JSON para compartir un proyecto completo. Al abrirlo, la configuración válida se aplica a una copia local de los datos recuperados, sin sustituir el registro original. Ejemplo: editor.html#v=1&estilo=vertical&duracao=60&modal=importar. Cerrar un diálogo elimina su ruta del fragmento; Atrás cierra las capas en orden inverso. Los enlaces internos usan #v=1&idioma=es-ES; un enlace de plantilla añade &modal=modelos&modelo=vertical y filtra el catálogo sin sustituir el gráfico. Los enlaces antiguos con lang y estilo en la consulta siguen funcionando. Un fragmento nuevo en el mismo editor se procesa sin recargar; termina las operaciones y cierra los diálogos antes de abrir otro enlace. Atrás/Adelante no vuelve a aplicar ajustes ni abre borradores cerrados. La versión del enlace es independiente del JSON.
+
 ## Empieza con los datos
 
 Importa CSV, TSV o JSON, o rellena la tabla del editor. Utiliza una unidad común, períodos únicos y valores no negativos. Los datos desconocidos deben ser nulos; cero significa un cero confirmado.
@@ -32,7 +34,7 @@ Las plantillas incluyen datos reales con fuente y ejemplos ficticios identificad
 
 El siguiente ejemplo es ficticio y sirve para demostrar la estructura de un proyecto. Los nombres de las propiedades JSON son iguales en todos los idiomas. versao: 2 identifica el formato del archivo, no la versión pública del sitio.
 
-Un proyecto individual contiene configuracoes, periodos y participantes. Usa de 1 a 250 períodos únicos (textos no vacíos de hasta 60 caracteres) y de 1 a 300 participantes. Cada lista valores debe contener exactamente una entrada por período, en el mismo orden: un número de 0 a 10^18 o null. Usa identificadores únicos de hasta 40 caracteres (letras ASCII, dígitos, guiones y guiones bajos). No escribas números como texto. Describe la unidad en el subtítulo y, cuando resulte útil, en el sufijo. El motor completa los ajustes omitidos; exporta el JSON completo desde el editor para conservar todas las opciones.
+Un proyecto individual contiene configuracoes, periodos y participantes. Usa uno o más períodos únicos (textos no vacíos de hasta 60 caracteres) y uno o más participantes. Cada lista valores debe contener exactamente una entrada por período, en el mismo orden: un número de 0 a 10^18 o null. Usa identificadores únicos de hasta 40 caracteres (letras ASCII, dígitos, guiones y guiones bajos). No escribas números como texto. Describe la unidad en el subtítulo y, cuando resulte útil, en el sufijo. El motor completa los ajustes omitidos; exporta el JSON completo desde el editor para conservar todas las opciones.
 
 ```json
 {
@@ -104,7 +106,7 @@ El esquema describe el formato estricto recomendado para proyectos nuevos, no to
 
 Participantes: id (1–40 letras ASCII, dígitos, _ y -), nome (hasta 150 caracteres), cor (#RRGGBB), corSecundaria opcional (color o null), imagem (vacía, URL HTTPS, SVG o data URL de imagen), imagemUrl (URL HTTPS original o vacía), pesquisaImagem (hasta 240 caracteres), tipoImagem (auto, icone, logo, foto) y valores (0 a 10^18 o null). Utiliza medios autorizados. Las URL de imágenes no pueden contener credenciales; CORS y soporte del navegador siguen siendo necesarios. No proporciones HTML, scripts ni Base64 inventado. El motor utiliza números JavaScript; los enteros superiores a 2^53−1 pueden perder precisión.
 
-La interpolación no añade observaciones al archivo. Usa null para datos desconocidos; cero solo si está confirmado. dadosAusentes=zero dibuja la ausencia como cero, no es una medición. JSON admite hasta 250 períodos y 300 participantes por escena.
+La interpolación no añade observaciones al archivo. Usa null para datos desconocidos; cero solo si está confirmado. dadosAusentes=zero dibuja la ausencia como cero, no es una medición. Capacidad técnica de tabla: P×T + 100×(P+T) ≤ 1.000.000, donde P son participantes y T períodos; en secuencias, suma el coste de cada tabla y 2.000 por escena. Duración máxima de 47.721 s por el rango temporal MP4; la exportación depende del dispositivo.
 
 Al importar como proyecto nuevo, el editor puede quitar comas finales fuera de cadenas, recortar o convertir etiquetas numéricas, convertir números decimales inequívocos escritos como texto y usar la paleta para colores principales ausentes o no válidos. Se informan las correcciones antes de confirmar. Los períodos vacíos o repetidos requieren revisión en la interfaz; se indica la ubicación de IDs no válidos o repetidos y listas de valores desalineadas. El prompt de corrección contiene los problemas, sin enviar automáticamente el archivo. No se inventan fechas ni valores, no se eliminan columnas ni se sustituye null por cero. El contrato del widget, la apertura directa de copias, las secuencias y la combinación siguen siendo estrictos.
 
@@ -168,7 +170,7 @@ Admite: número · 0 – 40 Predeterminado: 0
 
 ### mostrarAnotacoesComparacao / anotacoesComparacao
 
-En escala-objetos con evoluirComparacao=true, mostrarAnotacoesComparacao=false por defecto. true activa anotacoesComparacao (lista de hasta 500 objetos {participanteId,periodo,texto}, por defecto []). participanteId debe ser ID existente o cadena vacía para acontecimiento general; periodo es etiqueta exacta existente; texto literal, 1–120 caracteres. Una anotación por combinación ID/período. El texto individual sustituye información automática en ese período, según alcance; puede existir con observación null (no inventes valores). El acontecimiento general aparece encima de los participantes sin depender del alcance; se reserva espacio fijo. Usa solo acontecimientos confirmados o proporcionados, no inventes meses en series anuales. Solo anotaciones: contextoComparacao=nenhum.
+En escala-objetos con evoluirComparacao=true, mostrarAnotacoesComparacao=false por defecto. true activa anotacoesComparacao (lista de objetos dentro de la capacidad técnica {participanteId,periodo,texto}, por defecto []). participanteId debe ser ID existente o cadena vacía para acontecimiento general; periodo es etiqueta exacta existente; texto literal, 1–120 caracteres. Una anotación por combinación ID/período. El texto individual sustituye información automática en ese período, según alcance; puede existir con observación null (no inventes valores). El acontecimiento general aparece encima de los participantes sin depender del alcance; se reserva espacio fijo. Usa solo acontecimientos confirmados o proporcionados, no inventes meses en series anuales. Solo anotaciones: contextoComparacao=nenhum.
 
 mostrarAnotacoesComparacao
 
@@ -176,15 +178,15 @@ Admite: booleano Predeterminado: false
 
 anotacoesComparacao
 
-Admite: lista · ≤ 500 Predeterminado: []
+Admite: lista · ≤ 9900 Predeterminado: []
 
 ### idsContextoComparacao
 
-escopoContextoComparacao=selecionados muestra información automática y anotaciones individuales solo en IDs de idsContextoComparacao (lista de hasta 300 IDs existentes únicos, por defecto []). No altera participantes ni acontecimientos generales. Lista vacía no muestra contexto individual.
+escopoContextoComparacao=selecionados muestra información automática y anotaciones individuales solo en IDs de idsContextoComparacao (lista de IDs existentes existentes únicos, por defecto []). No altera participantes ni acontecimientos generales. Lista vacía no muestra contexto individual.
 
 idsContextoComparacao
 
-Admite: lista · ≤ 300 Predeterminado: []
+Admite: lista · ≤ 9900 Predeterminado: []
 
 ### contextoComparacao / textoContextoComparacao
 
@@ -220,7 +222,7 @@ Admite: número · 1 – 5 Predeterminado: 2.2
 
 ### participantesComparacao / limiteLideresComparacao / gradeComparacao
 
-En escala-objetos con evoluirComparacao=true: participantesComparacao=todos (predeterminado) mantiene todos los elementos presentados, incluidos los ausentes como Sin datos; lideres muestra hasta limiteLideresComparacao (0 = capacidad automática, 1–300 = máximo manual) de los ya presentados, ordenados por el valor visible según ordenacao. Los ausentes quedan fuera de los líderes; cero observado sí es válido. gradeComparacao=fixa reserva todas las posiciones y conserva la escala visual con máximo global/fijo; adaptativa reorganiza cuando cambia la cantidad visible, aprovecha el espacio y puede variar la escala visual. Para 50 alimentos usa todos si son legibles, o líderes automáticos para favorecer la lectura.
+En escala-objetos con evoluirComparacao=true: participantesComparacao=todos (predeterminado) mantiene todos los elementos presentados, incluidos los ausentes como Sin datos; lideres muestra hasta limiteLideresComparacao (0 = capacidad automática, 1 ou mais = máximo manual) de los ya presentados, ordenados por el valor visible según ordenacao. Los ausentes quedan fuera de los líderes; cero observado sí es válido. gradeComparacao=fixa reserva todas las posiciones y conserva la escala visual con máximo global/fijo; adaptativa reorganiza cuando cambia la cantidad visible, aprovecha el espacio y puede variar la escala visual. Para 50 alimentos usa todos si son legibles, o líderes automáticos para favorecer la lectura.
 
 participantesComparacao
 
@@ -228,7 +230,7 @@ Admite: texto · "todos" / "lideres" Predeterminado: "todos"
 
 limiteLideresComparacao
 
-Admite: entero · 0 – 300 Predeterminado: 0
+Admite: entero · 0 – 9900 Predeterminado: 0
 
 gradeComparacao
 
@@ -244,7 +246,7 @@ Admite: texto · "tabela" / "crescente" / "decrescente" / "personalizada" Predet
 
 idsEntrada
 
-Admite: texto · ≤ 12300 chars Predeterminado: ""
+Admite: texto · ≤ 405900 chars Predeterminado: ""
 
 calendarioAposEntrada
 
@@ -252,7 +254,7 @@ Admite: booleano Predeterminado: false
 
 ### evoluirComparacao / duracaoEntradaParticipantes / animarValorComparacao
 
-En escala-objetos, evoluirComparacao=true usa todos los períodos en una cuadrícula de imágenes e ignora periodoComparacao. Muestra el período. Por defecto, la entrada sigue el orden de la tabla durante duracaoEntradaParticipantes segundos (0–300, por defecto 30, limitada a la duración); cero muestra todos desde el inicio. El tamaño interpola observaciones conocidas; los números muestran valores observados salvo que animarValorComparacao=true active su animación. La escala global conserva la referencia; la dinámica usa los elementos visibles. Ejemplo: duracao=120, pausaInicial=0 y entrada de 30 s.
+En escala-objetos, evoluirComparacao=true usa todos los períodos en una cuadrícula de imágenes e ignora periodoComparacao. Muestra el período. Por defecto, la entrada sigue el orden de la tabla durante duracaoEntradaParticipantes segundos (0 o más, por defecto 30, limitada a la duración); cero muestra todos desde el inicio. El tamaño interpola observaciones conocidas; los números muestran valores observados salvo que animarValorComparacao=true active su animación. La escala global conserva la referencia; la dinámica usa los elementos visibles. Ejemplo: duracao=120, pausaInicial=0 y entrada de 30 s.
 
 evoluirComparacao
 
@@ -260,7 +262,7 @@ Admite: booleano Predeterminado: false
 
 duracaoEntradaParticipantes
 
-Admite: número · 0 – 300 Predeterminado: 30
+Admite: número · 0 – 47721 Predeterminado: 30
 
 animarValorComparacao
 
@@ -304,7 +306,7 @@ Admite: booleano Predeterminado: true
 
 ### legendasSRT
 
-legendasSRT: texto SRT opcional, vacío por defecto. HH:MM:SS,mmm --> HH:MM:SS,mmm relativos al vídeo, hasta 500 intervalos sin solapamiento, 240 caracteres por subtítulo y 120.000 en total. Texto literal, espacio reservado. Tiempo local por escena. No inventes transcripción ni audio.
+legendasSRT: texto SRT opcional, vacío por defecto. HH:MM:SS,mmm --> HH:MM:SS,mmm relativos al vídeo, intervalos sin solapamiento, 240 caracteres por subtítulo y 120.000 en total. Texto literal, espacio reservado. Tiempo local por escena. No inventes transcripción ni audio.
 
 legendasSRT
 
@@ -372,7 +374,7 @@ Admite: número · 0 – 100 Predeterminado: 0
 
 ### encerramentoVencedor / duracaoEncerramento / escurecerEncerramento / imagemEncerramento
 
-encerramentoVencedor=false por defecto; activa solo si se solicita. Horizontal, vertical, lista, contador, podio y corrida de una columna muestran el primer puesto del último período, sin datos ausentes ni empate. duracaoEncerramento 0,5–12 s, máximo 40% de la duración; aumenta la pausa final si es necesario, sin alargar el vídeo. escurecerEncerramento e imagemEncerramento controlan el oscurecimiento y la imagen existente.
+encerramentoVencedor=false por defecto; activa solo si se solicita. Horizontal, vertical, lista, contador, podio y corrida de una columna muestran el primer puesto del último período, sin datos ausentes ni empate. duracaoEncerramento desde 0,5 s, máximo 40% de la duración; aumenta la pausa final si es necesario, sin alargar el vídeo. escurecerEncerramento e imagemEncerramento controlan el oscurecimiento y la imagen existente.
 
 encerramentoVencedor
 
@@ -380,7 +382,7 @@ Admite: booleano Predeterminado: false
 
 duracaoEncerramento
 
-Admite: número · 0.5 – 12 Predeterminado: 3
+Admite: número · 0.5 – 47721 Predeterminado: 3
 
 escurecerEncerramento
 
@@ -420,7 +422,7 @@ Admite: texto · "horizontal" / "vertical" / "lista" / "linhas" / "rosca" / "con
 
 posicoes
 
-Admite: entero · 1 – 300 Predeterminado: 8
+Admite: entero · 1 – 9900 Predeterminado: 8
 
 ### tema / fundo / fundoSecundario / corTexto / corTextoSecundario / corGrade / corDestaque
 
@@ -692,7 +694,7 @@ Admite: texto Predeterminado: ""
 
 duracaoGancho
 
-Admite: número · 0.5 – 10 Predeterminado: 2
+Admite: número · 0.5 – 47721 Predeterminado: 2
 
 ### mostrarTotal / rotuloTotal / escopoTotal
 
@@ -760,15 +762,15 @@ duracao incluye pausas en segundos; pausaInicial/Final congelan extremos (cada u
 
 duracao
 
-Admite: número · 2 – 300 Predeterminado: 20
+Admite: número · 2 – 47721 Predeterminado: 20
 
 pausaInicial
 
-Admite: número · 0 – 30 Predeterminado: 0.7
+Admite: número · 0 – 47721 Predeterminado: 0.7
 
 pausaFinal
 
-Admite: número · 0 – 30 Predeterminado: 1.5
+Admite: número · 0 – 47721 Predeterminado: 1.5
 
 transicao
 
@@ -872,7 +874,7 @@ Admite: booleano Predeterminado: true
 
 ## Contrato de secuencias
 
-Una secuencia contiene versao: 2, tipo: "sequencia", configuracoes globales y 1–20 cenas, cada una con projeto individual y transicao (corte o fade, para la entrada de la escena). No anides secuencias. La suma de las duraciones no puede superar 300 s. La salida está limitada a 33.177.600 píxeles. Prevalecen las dimensiones y el audio globales; cada escena conserva duración, datos y presentación. Fade funde a negro durante hasta 0,35 s a cada lado del corte, sin superposición ni ampliación del vídeo. Los subtítulos SRT usan tiempos locales de cada escena. La configuración global solo admite estas claves:
+Una secuencia contiene versao: 2, tipo: "sequencia", configuracoes globales y una o más cenas, cada una con projeto individual y transicao (corte o fade, para la entrada de la escena). No anides secuencias. La suma de las duraciones no puede superar 47.721 s (rango temporal MP4). La salida está limitada a 33.177.600 píxeles. Prevalecen las dimensiones y el audio globales; cada escena conserva duración, datos y presentación. Fade funde a negro durante hasta 0,35 s a cada lado del corte, sin superposición ni ampliación del vídeo. Los subtítulos SRT usan tiempos locales de cada escena. La configuración global solo admite estas claves:
 
 proporcao, largura, altura, fps, formatoVideo, taxaBits, audio, nomeAudio, volume, repetirAudio, suavizarAudio, titulo
 
@@ -1166,7 +1168,7 @@ Elige formato horizontal, vertical o cuadrado; ajusta títulos, fuentes, colores
 
 En Visual → Participantes en la composición, elige Inteligente (predeterminado en proyectos nuevos), Límite flexible o Cantidad fija. Inteligente calcula la capacidad recomendada y aprovecha el espacio; Flexible usa la cantidad configurada como mínimo y puede superar la capacidad recomendada; Fija conserva el límite elegido hasta el total disponible. Disponible en barras horizontales, columnas, lista y contador. El resumen indica la capacidad estimada, no el número dibujado en cada instante. La capacidad permanece estable durante la reproducción, pero ceros, datos ausentes y entradas/salidas pueden reducir temporalmente los elementos visibles. Comprueba la legibilidad y las áreas seguras. Otros estilos conservan sus propios límites. Los archivos anteriores conservan su comportamiento.
 
-En JSON v2, configuracoes.modoDensidade admite automatico, flexivel, fixo y legado (compatibilidad). posicoes admite 1–300 en los cuatro estilos indicados; en los demás, hasta 30 y límites propios. adaptarDensidade sigue controlando la reducción anterior en legado y otros estilos. Sin la nueva clave, los proyectos antiguos usan fixo si adaptarDensidade=false o legado si true. La capacidad se estima según proporción, fuentes, imágenes, márgenes, área segura, encabezado, pie y subtítulos; no se elimina ninguna observación.
+En JSON v2, configuracoes.modoDensidade admite automatico, flexivel, fixo y legado (compatibilidad). posicoes admite de 1 hasta la capacidad técnica en los cuatro estilos indicados; en los demás, hasta 30 y límites propios. adaptarDensidade sigue controlando la reducción anterior en legado y otros estilos. Sin la nueva clave, los proyectos antiguos usan fixo si adaptarDensidade=false o legado si true. La capacidad se estima según proporción, fuentes, imágenes, márgenes, área segura, encabezado, pie y subtítulos; no se elimina ninguna observación.
 
 ## Movimiento de presentación
 
@@ -1220,7 +1222,7 @@ En Modelos de video, usa Ver animación para comprobar el movimiento antes de ca
 
 ## Videos con varias escenas
 
-Abre Escenas en el editor. Añade el gráfico actual o importa JSON, cambia el orden y la duración de las escenas y elige corte o fundido a negro. Previsualiza, guarda JSON o exporta el video. Hasta 20 escenas y 300 segundos, con resolución y audio globales. El borrador de escenas se guarda localmente si hay almacenamiento; exporta JSON como copia de seguridad. Hay doce temas; los seis nuevos pueden cambiar opcionalmente los colores de los participantes.
+Abre Escenas en el editor. Añade el gráfico actual o importa JSON, cambia el orden y la duración de las escenas y elige corte o fundido a negro. Previsualiza, guarda JSON o exporta el video. Combina escenas dentro de la capacidad técnica, con resolución y audio globales. El borrador de escenas se guarda localmente si hay almacenamiento; exporta JSON como copia de seguridad. Hay doce temas; los seis nuevos pueden cambiar opcionalmente los colores de los participantes.
 
 ## Subtítulos, voz y varios vídeos
 
