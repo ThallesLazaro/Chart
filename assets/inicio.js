@@ -2,44 +2,46 @@ if(!(location.hostname.toLowerCase()==="chartvid.com"||location.hostname.toLower
 (function(){
 const idioma = document.documentElement.lang;
 const area = document.getElementById('exemplo');
-const _bd6c =[...document.querySelectorAll('[data-demo]')];
-const fonte = document.getElementById("fonte\x45x\x65\x6dplo");
+const _0502 =[...document.querySelectorAll('[data-demo]')];
+const _a73d = document.querySelector('.abas-exemplos');
+const fonte = document.getElementById("font\x65Ex\x65\x6dplo");
 const mais = document.querySelector('.mais-demonstracoes');
-const _3793 = mais?.querySelector('summary');
-const _e44e = _3793?.textContent;
-const _e6a8 = matchMedia('(max-width: 960px)');
-function _5beb(){if(mais)mais.open = !_e6a8.matches;}
-_5beb();
-_e6a8.addEventListener?.('change',_5beb);
-const _68b0 ={'pt-BR':['Fonte: ','Dados fictícios para demonstração'],'en-US':['Source: ','Fictional demonstration data'],'es-ES':['Fuente: ','Datos ficticios de demostración']}[idioma];
-if(!area || !fonte || !_68b0 || typeof ChartVidCatalogo === "\x75ndefi\x6ee\x64" || typeof ChartVid === "\x75\x6edefin\x65d")return;
-function _50a6(_ce1a){
-const _f38c = _ce1a.projeto.configuracoes?.fonteDados || _ce1a.projeto.settings?.source || '';
-const url = _f38c.match(/https:\/\/[^\s<>"']+/)?.[0];
-fonte.textContent = _ce1a.real ? _68b0[0]+ _f38c : _68b0[1];
-if(url && _ce1a.real)fonte.href = url;
+const _bea3 = mais?.querySelector('summary');
+const _9a06 = _bea3?.textContent;
+const _cd2c = matchMedia('(max-width: 960px)');
+function _d305(){if(mais)mais.open = !_cd2c.matches;}
+_d305();
+_cd2c.addEventListener?.('change',_d305);
+const _30f1 ={'pt-BR':['Fonte: ','Dados fictícios para demonstração'],'en-US':['Source: ','Fictional demonstration data'],'es-ES':['Fuente: ','Datos ficticios de demostración']}[idioma];
+if(!area || !fonte || !_30f1 || typeof ChartVidCatalogo === "undefi\x6e\x65\x64" || typeof ChartVid === "u\x6ede\x66\x69ned" || typeof ChartVidDemonstracao !== 'function')return;
+function _0b68(_704c){
+const _c75d = _704c.projeto.configuracoes?.fonteDados || _704c.projeto.settings?.source || '';
+const url = _c75d.match(/https:\/\/[^\s<>"']+/)?.[0];
+fonte.textContent = _704c.real ? _30f1[0]+ _c75d : _30f1[1];
+if(url && _704c.real)fonte.href = url;
 else fonte.removeAttribute('href');
 }
-const _3a2c ={estilo:"h\x6fr\x69zontal",real:false,projeto:ChartVidDemonstracao(idioma)};
-if(!_3a2c)return;
-let _7aef;
+const _c7c1 ={estilo:"ho\x72\x69zon\x74al",real:false,projeto:ChartVidDemonstracao(idioma)};
+if(!_c7c1)return;
+let _fcc6;
 try{
-_7aef = ChartVid.criar({elemento:area,projeto:_3a2c.projeto,reproduzirAutomaticamente:true,repetir:true,controles:true,idioma});
+_fcc6 = ChartVid.criar({elemento:area,projeto:_c7c1.projeto,reproduzirAutomaticamente:true,repetir:true,controles:true,idioma});
 area.querySelector('.miniatura-inicial')?.remove();
-_50a6(_3a2c);
+_0b68(_c7c1);
 }catch(erro){return;}
-for(const botao of _bd6c)botao.addEventListener('click',()=>{
-if(botao.getAttribute("aria-p\x72esse\x64")=== 'true')return;
-const _f432 = botao.dataset.demo==="\x68ori\x7aon\x74al"?_3a2c:ChartVidCatalogo.find(m => m.estilo === botao.dataset.demo);
-if(!_f432)return;
-try{_7aef.atualizarProjeto(_f432.projeto);}catch(erro){return;}
-for(const item of _bd6c)item.setAttribute("a\x72ia-pre\x73se\x64",String(item === botao));
-_50a6(_f432);
-if(mais && _3793){
-const _17dc = mais.contains(botao);
-_3793.textContent = _17dc ? _e44e + ' · ' + botao.textContent.trim(): _e44e;
-if(_e6a8.matches)mais.open = false;
-if(_17dc && getComputedStyle(_3793).display !== 'none')_3793.focus();
+for(const botao of _0502)botao.addEventListener('click',()=>{
+if(botao.getAttribute("ari\x61\x2dpr\x65ssed")=== 'true')return;
+const _6efb = botao.dataset.demo==="hor\x69zo\x6et\x61l"?_c7c1:ChartVidCatalogo.find(m => m.estilo === botao.dataset.demo);
+if(!_6efb)return;
+try{_fcc6.atualizarProjeto(_6efb.projeto);}catch(erro){return;}
+for(const item of _0502)item.setAttribute("\x61ri\x61-\x70ressed",String(item === botao));
+_0b68(_6efb);
+if(mais && _bea3){
+const _0ba2 = mais.contains(botao);
+_bea3.textContent = _0ba2 ? _9a06 + ' · ' + botao.textContent.trim(): _9a06;
+if(_cd2c.matches)mais.open = false;
+if(_0ba2 && getComputedStyle(_bea3).display !== 'none')_bea3.focus();
 }
 });
+if(_a73d)_a73d.hidden = false;
 })();

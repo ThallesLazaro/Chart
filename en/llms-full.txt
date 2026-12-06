@@ -18,7 +18,13 @@ In Visual or Texts, use Save current look to remember fonts, sizes, theme colors
 
 Collapse or reopen customization groups by selecting their headings with a keyboard or touch. All start open; the choice lasts for the editor session without changing the project. Short fields appear side by side when space allows. On mobile, menu and dialog close buttons use recognizable icons with accessible names; creation and export actions retain text.
 
+The shortcut bar takes you straight to Preview, Customize, Data or Export and indicates the current section. On wide screens, preview and settings sit side by side; the data table uses the workspace width. On smaller screens, sections are stacked and the Data shortcut opens the table directly. Shortcuts do not change the JSON or shared URL.
+
+Customization tabs use icons and labels. When there are five or more groups, Jump to a setting group opens the chosen group directly, including by keyboard. Slider values and hexadecimal color codes appear beside their labels; selectors and switches remain native controls. A theme is marked only when its configuration properties match the project; this does not mean individual participant colors match its palette. The expanded state of additional themes and the optional palette choice are retained during the session without changing JSON.
+
 In the editor menu, Share creates a link with your current settings, with complete, basic or navigation-only scope. Video texts are optional. The link does not carry participants, series, images, audio or custom fonts; export JSON to share a complete project. When opening the link, valid settings are applied to a local copy of the recovered data, without replacing the original record. Example: editor.html#v=1&estilo=vertical&duracao=60&modal=importar. Closing a dialog removes its route from the fragment; Back closes layers in reverse order. Internal links use #v=1&idioma=en-US; a template link adds &modal=modelos&modelo=vertical and filters the catalogue without replacing the chart. Older links using lang and estilo in the query still work. A new fragment in the same editor is processed without reloading; finish ongoing operations and close dialogs before opening another link. Back/Forward does not reapply settings or reopen closed drafts. The link format is versioned independently of JSON.
+
+Share separates scope options, the generated link and the complete project. Download JSON project uses the same current-chart export available in the editor and closes the dialog to show progress. This shortcut does not put participants or media in the link, send files automatically or export the scene sequence instead of the chart.
 
 ## Start with the data
 
@@ -31,6 +37,14 @@ In Data → Edit table, the By period view is the default on screens up to 600 p
 To update without losing customizations, use Merge CSV / TSV or Review data with AI. Merging protects known values until you approve conflicts; omitted data is not deleted. Confirm the file's unit and columns. Full replacement is a separate option.
 
 Leaving a cell commits values, names and periods. Invalid numeric input keeps the previous value; only clearing the cell saves null. Numbers from 0 to 10^18, a decimal point or comma and scientific notation are accepted, without thousands separators. CSV/TSV imports and batch edits use the same numeric validation.
+
+### Editing and reviewing data
+
+The table shows participant and period counts and the actual save status in this browser. Undo and Redo sit beside the By period or Spreadsheet view and stay with the expanded table. Search by name or ID and use Clear filters to return to all participants, including when no results match. Filters and view preferences do not change data or JSON.
+
+Each participant has a menu for colors, images where supported, movement and deletion. On the menu button, Arrow Down or Arrow Up opens the options; Tab visits the controls and Escape closes the menu and returns focus. Text and color fields keep their native arrow behavior. Adding a participant or period focuses its name. Enter, Tab and arrows in numeric cells navigate across pages, confirming the current edit before changing cells.
+
+The selection reports the cell count; Shift + click selects a continuous range when filters are cleared. A dash in an empty field indicates a missing observation without changing null to zero. Merge and AI review show each participant, period, current and proposed value, distinguishing conflicts from new values. Select only the changes you want to apply; the proposal does not modify the project before confirmation. Space and Tab preserve focus on choices. AI remains external: copy the prompt and explicitly import the response.
 
 ## Use verifiable sources
 
@@ -1216,6 +1230,8 @@ Crop, rotate, flip, adjust opacity and remove a background color from participan
 
 When pasting participant images, the editor may automatically remove a uniform opaque black background connected to the edges without affecting isolated dark areas. Images with existing transparency are not processed by this removal. White, Black and Custom shortcuts and background restoration appear next to an opaque paste preview. In the image editor, protection of internal colors can be disabled for global color removal. Optional smart crop attempts to remove uniform backgrounds and small isolated peripheral debris; it does not recognize marks or objects semantically. Use View original and Reset adjustments to compare. Automatic removal can be turned off. The original clipboard file remains available in the draft until applying, replacing or closing it; this heuristic does not semantically identify the subject and may remove dark regions connected to the background. Review the preview before applying.
 
+In Edit image, use Jump to tool to access Image and preview, Crop and position, Transparency and background, Outline and colors, or Shadow, glow and margin. The shortcut opens the group when needed and moves focus to its heading without changing project data, settings or its URL. Adjustment tools become available after an image loads. The header stays compact; descriptions and context appear in the dialog body. Review the preview and confirm application to keep the edit.
+
 ## Prepare images and colors
 
 Use participant preparation or batch image import in the table to match files by name or ID, review matches and inspect colors. Local extraction suggests one or two colors without replacing existing ones before confirmation. The participant and background image selectors support file selection, pasting and external search. If your phone supplies an opaque image, download the original file to preserve transparency.
@@ -1232,9 +1248,13 @@ When the floating preview appears, drag its edges or corners with the mouse to r
 
 In Video templates, use Preview to watch the animation before loading a template. In How to use ChartVid, each step opens its editor area. Selecting a tab again briefly highlights its area. In the image editor, Outline and colors lets you highlight the silhouette (including inner holes), invert or recolor it. The preview background lets you check contrast; it is not saved in the image.
 
+In Video templates, combine search, purpose and chart type. Clear filters restores the catalog and focus to search. Labels distinguish real and fictional data; an unavailable thumbnail does not prevent using Preview. Opening a preview does not replace the project. Use template still requires confirmation and can be undone.
+
 ## Multi-scene videos
 
 Open Scenes in the editor. Add the current chart or import JSON, reorder scenes, adjust durations and choose cut or fade to black. Preview, save JSON or export video. Combine scenes within the technical budget, with one output resolution and soundtrack. The sequence draft is saved locally when storage is available; export JSON for backup. Twelve production presets are available; the six new ones can optionally recolor participants.
+
+In Video scenes, the summary shows scene count, total duration and local save status. Each scene shows its start and end interval, recalculated when duration or order changes. These intervals only describe the composition and are not new JSON fields. Preview and checks remain optional; format and audio stay in the existing collapsible group. Save JSON preserves the complete sequence, while the current chart JSON remains separate.
 
 ## Captions, voice and multiple videos
 
@@ -1252,6 +1272,8 @@ If another tab changes or deletes an open project, a stale save is rejected. You
 
 When an offline update is ready, choose Update now in the notice. The editor confirms local saving of the project and scenes and suspends input during the switch. Exports, imports, open dialogs, storage failures and other editor tabs prevent reload. Public pages can update automatically when all consent. If an older tab does not respond, save and close the other tabs. Do not clear browser data to update.
 
+In My projects, search and counts sit next to the list. Open Filters and sorting to choose folder, type, favorites and order; Clear filters also clears the search. Import and back up groups JSON imports, full backups, restoration and ZIP of all projects. Selecting projects reveals export actions and the destination folder; selections outside the filter remain identified and included in actions. Save copy and Local storage follow the list. Cards identify the project being edited, keep Open as the first action and group remaining actions in More options when space is limited. Version history keeps its actions available and failures show their cause. A conflict between tabs does not authorize overwriting the latest project.
+
 ## Before exporting
 
 In Export, use the pre-export check to review media, fonts, codecs, estimated size, movement and readability. The device test offers recommendations and a time estimate when an applicable encoding sample is available. These local checks do not change the project automatically; review the preview and finished video.
@@ -1268,15 +1290,21 @@ H.264 and AAC compatibility probes allow up to 15 seconds per encoder type. Mono
 
 If frame-by-frame MP4 is unavailable or its encoder fails, the editor automatically tries real-time WebM, or native MP4 when WebM is unavailable. No extra confirmation is required. The panel reports the format and FPS limitation; above 60 FPS there is no automatic fallback. Resolution, audio and project settings are preserved. After a successful fallback, the MP4 failure is remembered for 15 minutes on this page for the same resolution, FPS, bitrate and audio presence. Cancellation, data errors and explicit memory limits do not trigger another recording.
 
+Batch export shows pending, completed and invalid files before starting. Invalid JSON syntax receives guidance in the interface language and keeps the original message under Technical details. Valid files use their own settings. Cancellation or failure pauses the queue and preserves pending items for review and resumption. Real-time recording may drop frames on slow devices; diagnostics do not guarantee duration or performance.
+
 ## Widget and website integration
 
 Use chartvid-widget.js and a JSON project to embed a chart on another page. The widget provides playback controls and a JavaScript API; it is not the editor or a video exporter. On external sites the attribution links to ChartVid with the identified hostname in its UTM parameter. The widget.js alias is retained for older integrations. The dedicated documentation contains HTML examples and API methods.
 
 [Read the widget API and examples](https://chartvid.com/en/widget-guide.html)
 
+In embedding, Player options groups the script address, playback, controls, optional audio and frame download. Code and files groups HTML and downloads. These groups do not change embedded data, audio permissions or widget operation on other domains.
+
 ## Privacy, local processing and compatibility
 
 Projects are processed in the browser. Local storage depends on the browser and can be cleared; export a backup. HTTPS images and remote fonts may require connectivity and CORS permission. Video export depends on the codecs, memory and capabilities of the device. After the first HTTPS or localhost visit, ChartVid downloads and verifies its local resources. On first installation, wait for the Available offline confirmation before disconnecting; it disappears automatically after a few seconds. The editor, templates, galleries, languages, documentation, local projects and browser-supported export can work without a connection. Image search, new external media, Google Fonts and third-party services need a connection. Installation depends on the browser (Install or Add to Home Screen); file:// has no Service Worker. The browser may evict the cache or clear site data. When serving local files, the Service Worker verifies their bytes; if corrupted, it attempts to recover only the same generation. Manual repair also verifies files already present. The indicator checks resource presence, not continuous verification of every byte. ChartVid checks for updates on entry, return to the page or reconnection; it reuses verified files and prepares the new version without replacing the current one. Updates can apply automatically when all public tabs consent. If an editor, an older tab or an unresponsive window is open, save projects, finish exports and close all ChartVid tabs and windows; the next opening applies the staged update. If the download fails, the current version remains. Verified files are retained, temporary failures are retried, and subsequent update checks are spaced out. Local diagnostics are available in the failure details, without automatic transmission. External resources are not guaranteed to work without connectivity. The editor does not need third-party scripts to create charts. Opening a project with HTTPS images or Google fonts may contact those providers, even without a new search. Providers may receive the IP address. Image search opens Google with the selected query. The widget can request remote JSON from the URL configured by the integrator, without credentials; the UTM identifies the domain when a visitor clicks the credit. The current package contains no Analytics or AdSense scripts. The map uses public-domain Natural Earth data.
 
 [Privacy information](https://chartvid.com/en/privacy.html) · [Terms of use](https://chartvid.com/en/terms-of-use.html)
+
+The offline notice separates availability of the current version from preparation of an update. Each group shows its own status and available actions; an incomplete update can coexist with the current version being available offline. On failure, open Failure details to inspect or copy local diagnostics. Indicators do not replace resource verification. The availability confirmation disappears automatically. The installation invitation depends on browser support and disappears when installation is requested or the browser confirms that the app is installed.
 
