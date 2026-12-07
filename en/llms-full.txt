@@ -140,9 +140,65 @@ When importing as a new project, the editor can remove trailing commas outside s
 
 ## JSON settings reference
 
-The 157 properties below are the public configuracoes keys. Types, options and defaults come from the engine; explanations are shared with the prompt generator. Properties are optional; set modoDensidade explicitly for new projects. The in-memory default is shown, but editor templates may choose other values. Preset dimensions are not automatically applied to every individual project: supply consistent largura and altura.
+The 170 properties below are the public configuracoes keys. Types, options and defaults come from the engine; explanations are shared with the prompt generator. Properties are optional; set modoDensidade explicitly for new projects. The in-memory default is shown, but editor templates may choose other values. Preset dimensions are not automatically applied to every individual project: supply consistent largura and altura.
 
 [Download JSON Schema (Draft 2020-12)](https://chartvid.com/schema-projeto.json)
+
+### marcaPessoalAtiva / tipoMarcaPessoal / textoMarcaPessoal / imagemMarcaPessoal / posicaoMarcaPessoal / marcaPessoalX / marcaPessoalY / tamanhoMarcaPessoal / opacidadeMarcaPessoal / rotacaoMarcaPessoal / corMarcaPessoal / movimentoMarcaPessoal / velocidadeMarcaPessoal
+
+Optional personal watermark, separate from the legacy footer marcaDagua; marcaPessoalAtiva defaults false. tipoMarcaPessoal=text/image; textoMarcaPessoal up to 100 characters, imagemMarcaPessoal PNG/JPEG/WebP data URI or valid CORS-enabled HTTPS URL. posicaoMarcaPessoal top-left/top-center/top-right/center/bottom-left/bottom-center/bottom-right/custom; X/Y 0–100 for custom. Size 5–38%, opacity 5–100%, rotation -180..180°, text color #RRGGBB. movimentoMarcaPessoal=fixed or bounce within the safe area with speed 3–60%. Do not invent logos, imply third-party endorsement or claim the watermark prevents copying. Browser preference is separate until applied; preserve the legacy marcaDagua.
+
+marcaPessoalAtiva
+
+Accepted: boolean Default: false
+
+tipoMarcaPessoal
+
+Accepted: string · "text" / "image" Default: "text"
+
+textoMarcaPessoal
+
+Accepted: string Default: ""
+
+imagemMarcaPessoal
+
+Accepted: string Default: ""
+
+posicaoMarcaPessoal
+
+Accepted: string · "top-left" / "top-center" / "top-right" / "center" / "bottom-left" / "bottom-center" / "bottom-right" / "custom" Default: "bottom-right"
+
+marcaPessoalX
+
+Accepted: number · 0 – 100 Default: 85
+
+marcaPessoalY
+
+Accepted: number · 0 – 100 Default: 85
+
+tamanhoMarcaPessoal
+
+Accepted: number · 5 – 38 Default: 16
+
+opacidadeMarcaPessoal
+
+Accepted: number · 5 – 100 Default: 50
+
+rotacaoMarcaPessoal
+
+Accepted: number · -180 – 180 Default: 0
+
+corMarcaPessoal
+
+Accepted: string Default: "#ffffff"
+
+movimentoMarcaPessoal
+
+Accepted: string · "fixed" / "bounce" Default: "fixed"
+
+velocidadeMarcaPessoal
+
+Accepted: number · 3 – 60 Default: 20
 
 ### cameraColunas / ordemCameraColunas / colunasCamera / pausaCameraColunas / transicaoCameraColunas
 

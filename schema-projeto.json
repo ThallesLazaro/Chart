@@ -1043,6 +1043,88 @@
           "type": "string",
           "default": ""
         },
+        "marcaPessoalAtiva": {
+          "type": "boolean",
+          "default": false
+        },
+        "tipoMarcaPessoal": {
+          "type": "string",
+          "default": "text",
+          "enum": [
+            "text",
+            "image"
+          ]
+        },
+        "textoMarcaPessoal": {
+          "type": "string",
+          "default": ""
+        },
+        "imagemMarcaPessoal": {
+          "type": "string",
+          "default": ""
+        },
+        "posicaoMarcaPessoal": {
+          "type": "string",
+          "default": "bottom-right",
+          "enum": [
+            "top-left",
+            "top-center",
+            "top-right",
+            "center",
+            "bottom-left",
+            "bottom-center",
+            "bottom-right",
+            "custom"
+          ]
+        },
+        "marcaPessoalX": {
+          "type": "number",
+          "default": 85,
+          "minimum": 0,
+          "maximum": 100
+        },
+        "marcaPessoalY": {
+          "type": "number",
+          "default": 85,
+          "minimum": 0,
+          "maximum": 100
+        },
+        "tamanhoMarcaPessoal": {
+          "type": "number",
+          "default": 16,
+          "minimum": 5,
+          "maximum": 38
+        },
+        "opacidadeMarcaPessoal": {
+          "type": "number",
+          "default": 50,
+          "minimum": 5,
+          "maximum": 100
+        },
+        "rotacaoMarcaPessoal": {
+          "type": "number",
+          "default": 0,
+          "minimum": -180,
+          "maximum": 180
+        },
+        "corMarcaPessoal": {
+          "type": "string",
+          "default": "#ffffff"
+        },
+        "movimentoMarcaPessoal": {
+          "type": "string",
+          "default": "fixed",
+          "enum": [
+            "fixed",
+            "bounce"
+          ]
+        },
+        "velocidadeMarcaPessoal": {
+          "type": "number",
+          "default": 20,
+          "minimum": 3,
+          "maximum": 60
+        },
         "prefixo": {
           "type": "string",
           "default": ""

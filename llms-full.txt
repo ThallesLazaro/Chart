@@ -140,9 +140,65 @@ Ao importar como novo projeto, o editor pode retirar vírgulas finais fora de st
 
 ## Referência de configurações JSON
 
-As 157 propriedades abaixo são as chaves públicas de configuracoes. Os tipos, opções e padrões vêm do motor; as explicações são compartilhadas com o gerador de prompts. As propriedades são opcionais; declare modoDensidade explicitamente para projetos novos. O padrão em memória é mostrado, mas o editor pode escolher outros valores ao aplicar um modelo. Dimensões de presets não são aplicadas automaticamente em todo projeto individual: informe largura e altura coerentes.
+As 170 propriedades abaixo são as chaves públicas de configuracoes. Os tipos, opções e padrões vêm do motor; as explicações são compartilhadas com o gerador de prompts. As propriedades são opcionais; declare modoDensidade explicitamente para projetos novos. O padrão em memória é mostrado, mas o editor pode escolher outros valores ao aplicar um modelo. Dimensões de presets não são aplicadas automaticamente em todo projeto individual: informe largura e altura coerentes.
 
 [Baixar JSON Schema (Draft 2020-12)](https://chartvid.com/schema-projeto.json)
+
+### marcaPessoalAtiva / tipoMarcaPessoal / textoMarcaPessoal / imagemMarcaPessoal / posicaoMarcaPessoal / marcaPessoalX / marcaPessoalY / tamanhoMarcaPessoal / opacidadeMarcaPessoal / rotacaoMarcaPessoal / corMarcaPessoal / movimentoMarcaPessoal / velocidadeMarcaPessoal
+
+Marca pessoal OPCIONAL, independente de marcaDagua no rodapé: marcaPessoalAtiva=false por padrão. tipoMarcaPessoal=text/image; textoMarcaPessoal até 100 caracteres ou imagemMarcaPessoal PNG/JPEG/WebP/Data URI ou URL HTTPS válida com CORS. posicaoMarcaPessoal=top-left/top-center/top-right/center/bottom-left/bottom-center/bottom-right/custom, X/Y 0–100 para custom. tamanho 5–38%, opacidade 5–100%, rotação -180..180°, cor textual #RRGGBB. movimentoMarcaPessoal=fixed ou bounce para quicar dentro da área segura, com velocidade 3–60%. Não invente logotipos, não simule marcas de terceiros nem use marca como prova de direitos autorais. A preferência guardada no navegador não faz parte do JSON até ser aplicada; marcaDagua antiga permanece intacta.
+
+marcaPessoalAtiva
+
+Aceita: booleano Padrão: false
+
+tipoMarcaPessoal
+
+Aceita: texto · "text" / "image" Padrão: "text"
+
+textoMarcaPessoal
+
+Aceita: texto Padrão: ""
+
+imagemMarcaPessoal
+
+Aceita: texto Padrão: ""
+
+posicaoMarcaPessoal
+
+Aceita: texto · "top-left" / "top-center" / "top-right" / "center" / "bottom-left" / "bottom-center" / "bottom-right" / "custom" Padrão: "bottom-right"
+
+marcaPessoalX
+
+Aceita: número · 0 – 100 Padrão: 85
+
+marcaPessoalY
+
+Aceita: número · 0 – 100 Padrão: 85
+
+tamanhoMarcaPessoal
+
+Aceita: número · 5 – 38 Padrão: 16
+
+opacidadeMarcaPessoal
+
+Aceita: número · 5 – 100 Padrão: 50
+
+rotacaoMarcaPessoal
+
+Aceita: número · -180 – 180 Padrão: 0
+
+corMarcaPessoal
+
+Aceita: texto Padrão: "#ffffff"
+
+movimentoMarcaPessoal
+
+Aceita: texto · "fixed" / "bounce" Padrão: "fixed"
+
+velocidadeMarcaPessoal
+
+Aceita: número · 3 – 60 Padrão: 20
 
 ### cameraColunas / ordemCameraColunas / colunasCamera / pausaCameraColunas / transicaoCameraColunas
 

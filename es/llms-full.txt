@@ -140,9 +140,65 @@ Al importar como proyecto nuevo, el editor puede quitar comas finales fuera de c
 
 ## Referencia de configuración JSON
 
-Las 157 propiedades siguientes son las claves públicas de configuracoes. Los tipos, opciones y valores predeterminados proceden del motor; las explicaciones se comparten con el generador de prompts. Las propiedades son opcionales; declara modoDensidade explícitamente para proyectos nuevos. Se muestra el valor inicial en memoria, pero las plantillas pueden elegir otros valores. Las dimensiones de un formato no se aplican automáticamente a todos los proyectos individuales: indica largura y altura coherentes.
+Las 170 propiedades siguientes son las claves públicas de configuracoes. Los tipos, opciones y valores predeterminados proceden del motor; las explicaciones se comparten con el generador de prompts. Las propiedades son opcionales; declara modoDensidade explícitamente para proyectos nuevos. Se muestra el valor inicial en memoria, pero las plantillas pueden elegir otros valores. Las dimensiones de un formato no se aplican automáticamente a todos los proyectos individuales: indica largura y altura coherentes.
 
 [Descargar JSON Schema (Draft 2020-12)](https://chartvid.com/schema-projeto.json)
+
+### marcaPessoalAtiva / tipoMarcaPessoal / textoMarcaPessoal / imagemMarcaPessoal / posicaoMarcaPessoal / marcaPessoalX / marcaPessoalY / tamanhoMarcaPessoal / opacidadeMarcaPessoal / rotacaoMarcaPessoal / corMarcaPessoal / movimentoMarcaPessoal / velocidadeMarcaPessoal
+
+Marca personal OPCIONAL, independiente de marcaDagua anterior. marcaPessoalAtiva=false por defecto. tipoMarcaPessoal=text/image; textoMarcaPessoal hasta 100 caracteres; imagemMarcaPessoal URI de imagen PNG/JPEG/WebP o URL HTTPS válida con CORS. posicaoMarcaPessoal arriba/abajo/centro según opciones top-left/top-center/top-right/center/bottom-left/bottom-center/bottom-right/custom; X/Y 0–100 en custom. Tamaño 5–38%, opacidad 5–100%, rotación -180..180°, color de texto #RRGGBB. movimentoMarcaPessoal=fixed o bounce dentro del área segura; velocidad 3–60%. No inventes logos ni prometas protección contra copias. La preferencia local no se incluye en JSON hasta su aplicación; conserva marcaDagua anterior.
+
+marcaPessoalAtiva
+
+Admite: booleano Predeterminado: false
+
+tipoMarcaPessoal
+
+Admite: texto · "text" / "image" Predeterminado: "text"
+
+textoMarcaPessoal
+
+Admite: texto Predeterminado: ""
+
+imagemMarcaPessoal
+
+Admite: texto Predeterminado: ""
+
+posicaoMarcaPessoal
+
+Admite: texto · "top-left" / "top-center" / "top-right" / "center" / "bottom-left" / "bottom-center" / "bottom-right" / "custom" Predeterminado: "bottom-right"
+
+marcaPessoalX
+
+Admite: número · 0 – 100 Predeterminado: 85
+
+marcaPessoalY
+
+Admite: número · 0 – 100 Predeterminado: 85
+
+tamanhoMarcaPessoal
+
+Admite: número · 5 – 38 Predeterminado: 16
+
+opacidadeMarcaPessoal
+
+Admite: número · 5 – 100 Predeterminado: 50
+
+rotacaoMarcaPessoal
+
+Admite: número · -180 – 180 Predeterminado: 0
+
+corMarcaPessoal
+
+Admite: texto Predeterminado: "#ffffff"
+
+movimentoMarcaPessoal
+
+Admite: texto · "fixed" / "bounce" Predeterminado: "fixed"
+
+velocidadeMarcaPessoal
+
+Admite: número · 3 – 60 Predeterminado: 20
 
 ### cameraColunas / ordemCameraColunas / colunasCamera / pausaCameraColunas / transicaoCameraColunas
 
