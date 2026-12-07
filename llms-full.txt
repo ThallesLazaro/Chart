@@ -36,7 +36,7 @@ Na área Dados do gráfico, Importar, Usar IA e Modelos oferecem pontos de parti
 
 Para atualizar o projeto sem perder personalizações, abra Mais e use Mesclar CSV / TSV ou Revisar dados com IA. A mesclagem preserva valores conhecidos até você aprovar conflitos; dados omitidos não são apagados. Confirme a unidade e as colunas do arquivo. A substituição integral é uma opção separada.
 
-Confirme valores, nomes e períodos ao sair do campo. Uma entrada numérica inválida mantém o valor anterior; somente limpar a célula grava null. São aceitos números de 0 a 10^18, ponto ou vírgula decimal e notação científica, sem separadores de milhares. A importação de CSV/TSV e a edição em lote usam a mesma validação numérica.
+Confirme valores, nomes e períodos ao sair do campo. Uma entrada numérica inválida mantém o último valor válido no gráfico. A célula conserva o rascunho temporário e mostra como corrigir o erro; corrija o texto ou pressione Esc para voltar ao valor confirmado. O rascunho não é salvo como dado do projeto. Somente limpar a célula grava null. São aceitos números de 0 a 10^18, ponto ou vírgula decimal e notação científica, sem separadores de milhares. A importação de CSV/TSV e a edição em lote usam a mesma validação numérica.
 
 Mais → Começar tabela vazia exige confirmação e cria um participante, um período e uma célula vazia (null). A ação substitui os participantes, inclusive suas imagens, os períodos e os valores; mantém aparência, textos, fundo, áudio e legendas. A ordem personalizada, as seleções e as anotações ligadas aos dados são reiniciadas. Cancelar não modifica o projeto; Desfazer restaura todo o conteúdo anterior.
 
@@ -1246,7 +1246,7 @@ As abas permanecem acessíveis durante a rolagem. A prévia flutuante reutiliza 
 
 Os diálogos do editor e da galeria mantêm a página na posição original enquanto estão abertos. Role o conteúdo do diálogo e feche-o para voltar ao mesmo ponto. Em painéis estreitos, os controles da prévia principal do editor se adaptam ao espaço e encurtam rótulos de períodos longos visualmente, sem modificar os dados. Os players incorporados e as prévias de modelos, cenas e galeria usam uma barra de uma linha; abra Mais opções para acessar as ações adicionais.
 
-Quando a prévia flutuante aparece, arraste as bordas ou os cantos com o mouse para ajustar seu tamanho, ou use dois dedos em telas sensíveis ao toque. Clique duas vezes para restaurar a escala. A posição e a escala são lembradas no navegador. A resolução do projeto não muda. Imagens e vídeos exportados usam o prefixo ChartVid.com no nome do arquivo; o conteúdo não recebe marca-d’água obrigatória.
+Quando a prévia flutuante aparece, arraste as bordas ou os cantos com o mouse para ajustar seu tamanho, ou use dois dedos em telas sensíveis ao toque. Clique duas vezes para restaurar a escala. A posição e a escala são lembradas no navegador. Enquanto a área Dados estiver visível, a miniatura se recolhe automaticamente para liberar a edição, sem desativar sua preferência; ela pode reaparecer ao sair dessa área. O controle de recolher da própria miniatura desativa a prévia flutuante; reative-a no controle junto à prévia principal. A resolução do projeto não muda. Imagens e vídeos exportados usam o prefixo ChartVid.com no nome do arquivo; o conteúdo não recebe marca-d’água obrigatória.
 
 ## Biblioteca visual e edição de imagens
 

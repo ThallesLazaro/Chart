@@ -36,7 +36,7 @@ In Chart data, Import, Use AI and Templates provide starting points for a projec
 
 To update without losing customizations, open More and choose Merge CSV / TSV or Review data with AI. Merging protects known values until you approve conflicts; omitted data is not deleted. Confirm the file's unit and columns. Full replacement is a separate option.
 
-Leaving a cell commits values, names and periods. Invalid numeric input keeps the previous value; only clearing the cell saves null. Numbers from 0 to 10^18, a decimal point or comma and scientific notation are accepted, without thousands separators. CSV/TSV imports and batch edits use the same numeric validation.
+Leaving a cell commits values, names and periods. Invalid numeric input keeps the last valid value in the chart. The cell retains the temporary draft and explains how to fix the error; correct the text or press Esc to return to the confirmed value. The draft is not saved as project data. Only clearing the cell saves null. Numbers from 0 to 10^18, a decimal point or comma and scientific notation are accepted, without thousands separators. CSV/TSV imports and batch edits use the same numeric validation.
 
 More → Start empty table requires confirmation and creates one participant, one period and one empty cell (null). It replaces participants, including their images, periods and values while keeping appearance, texts, background, audio and captions. Custom entry order, selections and data annotations are reset. Cancel leaves the project unchanged; Undo restores all previous content.
 
@@ -1244,7 +1244,7 @@ Tabs remain accessible while scrolling. The floating preview reuses the editor v
 
 Editor and gallery dialogs keep the page in its original scroll position while open. Scroll the dialog content and close it to return to the same place. In narrow panels, the main editor preview adapts its controls to the available space and visually shortens long period labels without modifying the data. Embedded players and template, scene and gallery previews use a one-line toolbar; open More options for additional actions.
 
-When the floating preview appears, drag its edges or corners with the mouse to resize it, or use two fingers on a touch screen. Double-click to restore the scale. The browser remembers its position and scale. The project resolution remains unchanged. Exported images and videos use the ChartVid.com filename prefix; no compulsory watermark is added to the content.
+When the floating preview appears, drag its edges or corners with the mouse to resize it, or use two fingers on a touch screen. Double-click to restore the scale. The browser remembers its position and scale. While the Data area is visible, the floating preview automatically hides to keep editing accessible without changing your preference; it can reappear when you leave that area. Its hide control disables the floating preview; enable it again using the control beside the main preview. The project resolution remains unchanged. Exported images and videos use the ChartVid.com filename prefix; no compulsory watermark is added to the content.
 
 ## Visual template library and image editing
 

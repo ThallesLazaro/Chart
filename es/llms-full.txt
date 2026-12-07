@@ -36,7 +36,7 @@ En Datos del gráfico, Importar, Usar IA y Plantillas ofrecen puntos de partida 
 
 Para actualizar el proyecto sin perder personalizaciones, abre Más y usa Combinar CSV / TSV o Revisar datos con IA. La combinación protege los valores conocidos hasta que apruebes los conflictos; los datos omitidos no se eliminan. Confirma la unidad y las columnas del archivo. La sustitución completa es una opción separada.
 
-Al salir de la celda se confirman valores, nombres y períodos. Un valor numérico no válido conserva el anterior; solo vaciar la celda guarda null. Se admiten números de 0 a 10^18, punto o coma decimal y notación científica, sin separadores de miles. La importación CSV/TSV y la edición por lotes usan la misma validación numérica.
+Al salir de la celda se confirman valores, nombres y períodos. Un valor numérico no válido conserva el último valor válido en el gráfico. La celda mantiene el borrador temporal y explica cómo corregir el error; corrige el texto o pulsa Esc para volver al valor confirmado. El borrador no se guarda como dato del proyecto. Solo vaciar la celda guarda null. Se admiten números de 0 a 10^18, punto o coma decimal y notación científica, sin separadores de miles. La importación CSV/TSV y la edición por lotes usan la misma validación numérica.
 
 Más → Empezar tabla vacía exige confirmación y crea un participante, un período y una celda vacía (null). Sustituye los participantes, incluidas sus imágenes, los períodos y los valores; conserva el aspecto, los textos, el fondo, el audio y los subtítulos. Se reinician el orden personalizado, las selecciones y las anotaciones de datos. Cancelar no modifica el proyecto; Deshacer restaura todo el contenido anterior.
 
@@ -1246,7 +1246,7 @@ Las pestañas siguen accesibles al desplazarte. La vista previa flotante reutili
 
 Los diálogos del editor y de la galería mantienen la página en su posición original mientras están abiertos. Desplázate por el contenido del diálogo y ciérralo para volver al mismo punto. En paneles estrechos, la vista previa principal del editor adapta sus controles al espacio disponible y acorta visualmente las etiquetas de períodos largos sin modificar los datos. Los reproductores incorporados y las vistas previas de plantillas, escenas y galería usan una barra de una línea; abre Más opciones para acceder a las demás acciones.
 
-Cuando aparezca la vista previa flotante, arrastra sus bordes o esquinas con el ratón para cambiar su tamaño, o usa dos dedos en una pantalla táctil. Haz doble clic para restaurar la escala. El navegador recuerda su posición y escala. La resolución del proyecto no cambia. Las imágenes y vídeos exportados llevan el prefijo ChartVid.com en el nombre; no se añade una marca de agua obligatoria al contenido.
+Cuando aparezca la vista previa flotante, arrastra sus bordes o esquinas con el ratón para cambiar su tamaño, o usa dos dedos en una pantalla táctil. Haz doble clic para restaurar la escala. El navegador recuerda su posición y escala. Mientras el área Datos esté visible, la vista previa flotante se oculta automáticamente para permitir la edición sin cambiar tu preferencia; puede reaparecer al salir de esa área. Su control para ocultarla desactiva la vista previa flotante; vuelve a activarla junto a la vista previa principal. La resolución del proyecto no cambia. Las imágenes y vídeos exportados llevan el prefijo ChartVid.com en el nombre; no se añade una marca de agua obligatoria al contenido.
 
 ## Biblioteca visual y edición de imágenes
 
