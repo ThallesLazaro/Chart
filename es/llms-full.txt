@@ -28,6 +28,8 @@ En el menú del editor, Compartir crea un enlace con la configuración actual, c
 
 Compartir separa las opciones de alcance, el enlace generado y el proyecto completo. Descargar proyecto JSON usa la misma exportación del gráfico actual disponible en el editor y cierra la ventana para mostrar el progreso. El atajo no introduce participantes ni archivos multimedia en el enlace, no envía archivos automáticamente ni exporta la secuencia de escenas en lugar del gráfico.
 
+En Compartir y enviar, elige primero el destino: vídeo terminado, incorporación, enlace solo del aspecto visual, JSON completo o JSON ligero. El JSON ligero conserva datos y personalización, pero elimina imágenes y audio integrados como Data URI/Base64. Las URL HTTPS externas permanecen y pueden conectar con el servidor de origen; Base64 no es cifrado. Revisa nombres, valores, fuentes y URL antes de compartir. El enlace de proyecto usa #v=2 y contiene JSON ligero comprimido, sin subirlo a un servidor de ChartVid; tiene límite de tamaño y requiere compatibilidad del navegador destinatario. Abre la revisión de importación sin sustituir automáticamente el proyecto actual. Para proyectos grandes, envía el archivo JSON ligero; usa el JSON completo para conservar medios integrados.
+
 ## Empieza con los datos
 
 Importa CSV, TSV o JSON, o rellena la tabla del editor. Utiliza una unidad común, períodos únicos y valores no negativos. Los datos desconocidos deben ser nulos; cero significa un cero confirmado.
@@ -1283,6 +1285,8 @@ Si otra pestaña modifica o elimina un proyecto abierto, se rechaza el guardado 
 Cuando una actualización sin conexión esté preparada, selecciona Actualizar ahora en el aviso. El editor confirma el guardado local del proyecto y las escenas y suspende la entrada durante el cambio. Las exportaciones, importaciones, diálogos abiertos, fallos de almacenamiento y otras pestañas del editor impiden la recarga. Las páginas públicas pueden actualizarse automáticamente cuando todas lo autorizan. Si una pestaña antigua no responde, guarda y cierra las otras pestañas. No borres los datos del navegador para actualizar.
 
 En Mis proyectos, la búsqueda y el recuento aparecen junto a la lista. Abre Filtros y ordenación para elegir carpeta, tipo, favoritos y orden; Limpiar filtros también borra la búsqueda. Importar y hacer respaldo agrupa la importación JSON, el respaldo completo, la restauración y el ZIP de todos los proyectos. Al seleccionar proyectos aparecen las exportaciones y la carpeta de destino; la selección fuera del filtro sigue indicada e incluida en las acciones. Guardar copia y Almacenamiento local aparecen después de la lista. Las tarjetas identifican el proyecto en edición, mantienen Abrir como primera acción y agrupan el resto en Más opciones si falta espacio. El historial conserva sus acciones y muestra la causa de los fallos. Un conflicto entre pestañas no autoriza sobrescribir el proyecto más reciente.
+
+El nombre interno en la biblioteca es independiente del título que se muestra en el vídeo. Renombrar y Duplicar no modifican la composición; los proyectos existentes conservan los nombres y títulos guardados. En Historial de versiones, las versiones manuales pueden tener una etiqueta opcional sin cambiar el JSON. El respaldo completo contiene proyectos, carpetas, favoritos e historial; ZIP contiene ediciones actuales. El archivo usa la fecha local del dispositivo. La confirmación de archivo preparado no significa que el navegador haya guardado el archivo; comprueba las descargas.
 
 ## Antes de exportar
 

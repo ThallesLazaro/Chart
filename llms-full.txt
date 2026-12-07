@@ -28,6 +28,8 @@ No menu do editor, Compartilhar cria um link com as configurações atuais, com 
 
 Compartilhar separa as opções de escopo, o link gerado e o projeto completo. Baixar projeto JSON usa a mesma exportação do gráfico atual disponível no editor e fecha a janela para mostrar o andamento. Esse atalho não coloca participantes ou mídias no link, não envia arquivos automaticamente e não exporta a sequência de cenas em lugar do gráfico.
 
+Em Compartilhar e enviar, escolha primeiro o destino: vídeo finalizado, incorporação, link só do visual, JSON completo ou JSON leve. O JSON leve preserva dados e personalização, mas remove imagens e áudios incorporados em Data URI/Base64. URLs HTTPS externas permanecem e podem conectar-se ao servidor de origem; Base64 não é criptografia. Confira nomes, valores, fontes e URLs antes de compartilhar. O link de projeto usa #v=2 e contém o JSON leve compactado, sem enviar o conteúdo ao servidor do ChartVid; há limite de tamanho e o navegador destinatário precisa aceitar o formato. Ele abre a revisão de importação, sem substituir automaticamente o projeto atual. Para projetos grandes, envie o arquivo JSON leve; para conservar mídias incorporadas, prefira o JSON completo.
+
 ## Comece pelos dados
 
 Importe CSV, TSV ou JSON ou preencha a tabela do editor. Use a mesma unidade para todos os participantes, períodos únicos e valores não negativos. Dados desconhecidos devem permanecer nulos; zero representa um valor confirmado.
@@ -1283,6 +1285,8 @@ Se outra aba alterar ou excluir um projeto aberto, o salvamento desatualizado é
 Quando uma atualização offline estiver preparada, use Atualizar agora no próprio aviso. O editor confirma o salvamento local do projeto e das cenas e suspende a entrada durante a troca. Exportações, importações, diálogos abertos, falhas de armazenamento e outras abas do editor impedem a recarga. Páginas públicas podem atualizar automaticamente quando todas autorizarem. Se uma aba antiga não responder, salve e feche as outras abas. Não limpe os dados do navegador para atualizar.
 
 Em Meus projetos, a busca e a contagem ficam próximas da lista. Abra Filtros e ordenação para escolher pasta, tipo, favoritos e ordem; Limpar filtros também apaga a busca. Importar e fazer backup reúne importação JSON, backup completo, restauração e ZIP de todos. Ao selecionar projetos, aparecem as exportações e a pasta de destino; a seleção fora do filtro continua indicada e incluída nas ações. Guardar cópia e Armazenamento local ficam depois da lista. O cartão identifica o projeto em edição, conserva Abrir como primeira ação e reúne as demais em Mais opções quando faltar espaço. O histórico oferece versões e ações sem esconder o motivo de uma falha. Um conflito entre abas não autoriza sobrescrever o projeto mais recente.
+
+O nome interno na biblioteca é independente do título exibido no vídeo. Renomear e Duplicar não alteram a composição; projetos antigos conservam o nome e o título já gravados. Em Histórico de versões, é possível dar uma identificação opcional a uma versão manual, sem alterar o JSON. Backup completo contém projetos, pastas, favoritos e histórico; ZIP contém edições atuais. O nome do arquivo usa a data local do dispositivo. A mensagem de arquivo preparado não confirma que o navegador terminou o salvamento; verifique seus downloads.
 
 ## Antes de exportar
 

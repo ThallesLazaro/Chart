@@ -28,6 +28,8 @@ In the editor menu, Share creates a link with your current settings, with comple
 
 Share separates scope options, the generated link and the complete project. Download JSON project uses the same current-chart export available in the editor and closes the dialog to show progress. This shortcut does not put participants or media in the link, send files automatically or export the scene sequence instead of the chart.
 
+In Share and send, choose the destination first: finished video, embed, visual-settings-only link, full JSON or lightweight JSON. Lightweight JSON keeps data and customization but removes embedded images and audio in Data URI/Base64. External HTTPS URLs remain and may connect to the source server; Base64 is not encryption. Review names, values, sources and URLs before sharing. A project link uses #v=2 and contains compressed lightweight JSON, without uploading content to a ChartVid server; size is limited and the recipient browser must support the format. It opens import review without replacing the current project automatically. For large projects, send the lightweight JSON file; use full JSON to retain embedded media.
+
 ## Start with the data
 
 Import CSV, TSV or JSON, or fill in the editor table. Use a consistent unit, unique periods and non-negative values. Keep unknown data null; zero means a confirmed zero.
@@ -1281,6 +1283,8 @@ If another tab changes or deletes an open project, a stale save is rejected. You
 When an offline update is ready, choose Update now in the notice. The editor confirms local saving of the project and scenes and suspends input during the switch. Exports, imports, open dialogs, storage failures and other editor tabs prevent reload. Public pages can update automatically when all consent. If an older tab does not respond, save and close the other tabs. Do not clear browser data to update.
 
 In My projects, search and counts sit next to the list. Open Filters and sorting to choose folder, type, favorites and order; Clear filters also clears the search. Import and back up groups JSON imports, full backups, restoration and ZIP of all projects. Selecting projects reveals export actions and the destination folder; selections outside the filter remain identified and included in actions. Save copy and Local storage follow the list. Cards identify the project being edited, keep Open as the first action and group remaining actions in More options when space is limited. Version history keeps its actions available and failures show their cause. A conflict between tabs does not authorize overwriting the latest project.
+
+The internal name in the library is separate from the title shown in the video. Rename and Duplicate do not alter the composition; existing projects keep their stored names and titles. In Version history, manual versions can receive an optional label without changing JSON. Full backup contains projects, folders, favorites and history; ZIP contains current edits. The filename uses the device local date. Prepared-for-download does not confirm that the browser has saved the file; check your downloads.
 
 ## Before exporting
 
