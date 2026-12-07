@@ -6,11 +6,11 @@ https://chartvid.com/pt/documentacao/
 
 ## Comece no modo Básico
 
-Em Seus dados, escolha importar, editar a tabela, usar um modelo ou pesquisar com IA. No painel Visual, escolha o formato e o gráfico; em Textos, ajuste o título e os números. Use Avançado para detalhes. Para um PNG ou SVG transparente, selecione Original (sem fundo ou recorte) em Formato da imagem. A opção é global e não remove fundos opacos já existentes.
+Em Dados do gráfico, escolha importar, editar a tabela, usar um modelo ou pesquisar com IA. No painel Visual, escolha o formato e o gráfico; em Textos, ajuste o título e os números. Use Avançado para detalhes. Para um PNG ou SVG transparente, selecione Original (sem fundo ou recorte) em Formato da imagem. A opção é global e não remove fundos opacos já existentes.
 
 ## Organização do editor
 
-Em Seus dados, edite os participantes e períodos. Em Visual, escolha o estilo, a ordenação, a escala e as cores. Textos reúne textos, números e informações exibidas. Animação controla duração, movimento e encerramento. Mídia reúne imagens e áudio; Exportar controla o arquivo de saída. O modo avançado oferece ajustes adicionais. Controles sem efeito no estilo atual ficam ocultos, mas seus valores são preservados.
+A área Dados do gráfico começa aberta em Valores. Use Participantes para editar nomes, cores e imagens; Períodos para nomear e organizar colunas; Valores para preencher os números. Em Visual, escolha o estilo, a ordenação, a escala e as cores. Textos reúne textos, números e informações exibidas. Animação controla duração, movimento e encerramento. Mídia reúne imagens e áudio; Exportar controla o arquivo de saída. O modo avançado oferece ajustes adicionais. Controles sem efeito no estilo atual ficam ocultos, mas seus valores são preservados.
 
 ### Identidade visual
 
@@ -18,7 +18,7 @@ Em Visual ou Textos, use Guardar visual atual para memorizar fontes, tamanhos, c
 
 Os grupos de personalização podem ser recolhidos ou reabertos pelo título, com teclado ou toque. Todos começam abertos; a escolha vale para a sessão do editor e não altera o projeto. Campos curtos ficam lado a lado quando há espaço suficiente. No celular, o menu e o fechamento de diálogos usam ícones reconhecíveis, com nome acessível; ações de criação e exportação conservam texto.
 
-A barra de atalhos permite ir diretamente à Prévia, Personalizar, Dados ou Exportar e indica a seção em uso. Em telas largas, prévia e ajustes ficam lado a lado; a tabela de dados usa a largura da área de trabalho. Em telas menores, as seções aparecem em sequência e o atalho Dados abre a tabela diretamente. Os atalhos não alteram o JSON nem o endereço compartilhado.
+A barra de atalhos permite ir diretamente à Prévia, Personalizar, Dados ou Exportar e indica a seção em uso. Em telas largas, prévia e ajustes ficam lado a lado; a tabela de dados usa a largura da área de trabalho. Em telas menores, as seções aparecem em sequência. O atalho Dados leva à área de dados, mantendo a tarefa e o estado de abertura atuais. Os atalhos não alteram o JSON nem o endereço compartilhado.
 
 As abas de personalização usam ícones e rótulos. Quando há cinco ou mais grupos, Ir para uma configuração abre diretamente o grupo escolhido, inclusive pelo teclado. Os valores de controles deslizantes e os códigos hexadecimais aparecem junto aos rótulos; os seletores e os interruptores continuam sendo controles nativos. O tema pronto é marcado somente quando suas propriedades de configuração correspondem ao projeto; isso não indica que as cores individuais dos participantes sejam iguais à paleta. A abertura dos temas adicionais e a escolha de aplicar a paleta são preservadas durante a sessão, sem mudar o JSON.
 
@@ -32,17 +32,19 @@ Importe CSV, TSV ou JSON ou preencha a tabela do editor. Use a mesma unidade par
 
 ## Editar e atualizar os dados
 
-Em Dados → Editar tabela, o modo Por período é o padrão em telas de até 600 px. Alterne para Planilha para ver várias colunas, ou amplie a tabela. Use Editar valores em lote para colar, preencher, copiar ou transformar intervalos; células vazias permanecem distintas de zeros. Confira as mudanças antes de aplicar e use Desfazer se necessário.
+Na área Dados do gráfico, Importar, Usar IA e Modelos oferecem pontos de partida para o projeto. Em Valores, o modo Por período é o padrão em telas de até 600 px. Alterne para Planilha para ver várias colunas, ou amplie a tabela. Use Colar ou preencher para abrir a edição em lote e colar, preencher, copiar ou transformar intervalos; células vazias permanecem distintas de zeros. Confira as mudanças antes de aplicar e use Desfazer se necessário.
 
-Para atualizar o projeto sem perder personalizações, use Mesclar CSV / TSV ou Revisar dados com IA. A mesclagem preserva valores conhecidos até você aprovar conflitos; dados omitidos não são apagados. Confirme a unidade e as colunas do arquivo. A substituição integral é uma opção separada.
+Para atualizar o projeto sem perder personalizações, abra Mais e use Mesclar CSV / TSV ou Revisar dados com IA. A mesclagem preserva valores conhecidos até você aprovar conflitos; dados omitidos não são apagados. Confirme a unidade e as colunas do arquivo. A substituição integral é uma opção separada.
 
 Confirme valores, nomes e períodos ao sair do campo. Uma entrada numérica inválida mantém o valor anterior; somente limpar a célula grava null. São aceitos números de 0 a 10^18, ponto ou vírgula decimal e notação científica, sem separadores de milhares. A importação de CSV/TSV e a edição em lote usam a mesma validação numérica.
 
+Mais → Começar tabela vazia exige confirmação e cria um participante, um período e uma célula vazia (null). A ação substitui os participantes, inclusive suas imagens, os períodos e os valores; mantém aparência, textos, fundo, áudio e legendas. A ordem personalizada, as seleções e as anotações ligadas aos dados são reiniciadas. Cancelar não modifica o projeto; Desfazer restaura todo o conteúdo anterior.
+
 ### Edição e revisão dos dados
 
-A tabela mostra as contagens de participantes e períodos e o estado real de salvamento neste navegador. Desfazer e Refazer ficam ao lado da visualização Por período ou Planilha e acompanham a tabela ampliada. Pesquise por nome ou ID e use Limpar filtros para voltar a todos os participantes, inclusive quando a busca não encontrar resultados. Os filtros e a visualização não alteram os dados nem o JSON.
+A área de dados mostra as contagens de participantes e períodos e o estado real de salvamento neste navegador. Desfazer e Refazer acompanham a edição e a tabela ampliada; a escolha Por período ou Planilha aparece em Valores. Em Participantes ou Valores, abra Pesquisar e filtrar para buscar por nome ou ID. Use Limpar filtros para voltar a todos os participantes, inclusive quando a busca não encontrar resultados. As tarefas, os filtros e a visualização não alteram os dados nem o JSON.
 
-Cada participante tem um menu com cores, imagem quando compatível, movimento e exclusão. No botão do menu, seta para baixo ou para cima abre as opções; Tab percorre os controles e Escape fecha o menu com retorno de foco. Os campos de texto e cor preservam suas setas nativas. Ao adicionar um participante ou período, o foco vai para seu nome. Enter, Tab e setas nas células mantêm a navegação entre páginas e o valor em edição é confirmado antes de mudar de célula.
+Em Participantes, edite o nome, as cores e a imagem quando compatível no cartão de cada participante; o menu reúne movimento e exclusão. Em Períodos, edite os nomes e use o menu de cada período para mover ou excluir a coluna. Em Valores, ativar o nome do participante ou o cabeçalho do período leva à tarefa correspondente. No botão do menu do participante, seta para baixo ou para cima abre as opções; Tab percorre os controles e Escape fecha o menu com retorno de foco. Os campos de texto e cor preservam suas setas nativas. Ao adicionar um participante ou período, o foco vai para seu nome. Enter, Tab e setas nas células mantêm a navegação entre páginas e o valor em edição é confirmado antes de mudar de célula.
 
 A seleção informa a quantidade de células; Shift + clique marca um intervalo contínuo quando não há filtros. Um traço no campo vazio indica ausência de observação, sem substituir null por zero. Na mesclagem e revisão com IA, cada mudança mostra participante, período, valor atual e proposto, distinguindo conflitos de novos valores. Marque somente o que deseja aplicar; a proposta não modifica o projeto antes da confirmação. Space e Tab preservam o foco nas escolhas. A IA continua externa: copie o prompt e importe a resposta explicitamente.
 
@@ -1212,7 +1214,7 @@ Em Mídia, ative Imagem do líder nos estilos compatíveis. Combine esquerda, ce
 
 ## Ícones portáteis e revisão de dados
 
-No modal de imagem do participante, pesquise no Google Imagens, cole com Ctrl+V ou selecione um arquivo. O editor recorta margens totalmente transparentes e incorpora a imagem em PNG ou WebP, preservando a URL de origem quando conhecida. Imagens remotas bloqueadas por CORS podem exigir um arquivo local. Em Seus dados, Revisar dados com IA gera um prompt sem Base64, para conferir fontes ou acrescentar períodos. Confira as mudanças antes de aplicar; imagens com a mesma URL são mantidas. Em Visual, Melhorar estilo aplica ajustes recomendados sem substituir os dados.
+No modal de imagem do participante, pesquise no Google Imagens, cole com Ctrl+V ou selecione um arquivo. O editor recorta margens totalmente transparentes e incorpora a imagem em PNG ou WebP, preservando a URL de origem quando conhecida. Imagens remotas bloqueadas por CORS podem exigir um arquivo local. Em Dados do gráfico → Mais, Revisar dados com IA gera um prompt sem Base64, para conferir fontes ou acrescentar períodos. Confira as mudanças antes de aplicar; imagens com a mesma URL são mantidas. Em Visual, Melhorar estilo aplica ajustes recomendados sem substituir os dados.
 
 SVG incorporado em JSON ou colado como código: somente formas estáticas, atributos de apresentação e referências locais (#id). Scripts, eventos, animações SVG, CSS embutido e referências externas são recusados. Use PNG/WebP para SVGs mais complexos. Imagens remotas HTTPS exigem CORS e podem revelar o endereço IP ao provedor; a política sem Referer não torna a solicitação anônima.
 
@@ -1242,7 +1244,7 @@ Na tabela, use Preparar participantes ou Importar imagens em lote para associar 
 
 As abas permanecem acessíveis durante a rolagem. A prévia flutuante reutiliza o vídeo do editor: toque para reproduzir ou pausar, arraste para mover e use dois dedos para redimensionar. A área segura de redes sociais é opcional e vem desativada nos projetos novos, inclusive em 9:16. Ações secundárias ficam no menu suspenso Mais opções quando falta espaço. O menu se sobrepõe ao editor sem deslocar a tabela; pressione Esc ou clique fora para fechar.
 
-Os diálogos do editor e da galeria mantêm a página na posição original enquanto estão abertos. Role o conteúdo do diálogo e feche-o para voltar ao mesmo ponto. Em painéis estreitos, a barra de reprodução usa duas linhas e encurta períodos longos visualmente, sem modificar os dados.
+Os diálogos do editor e da galeria mantêm a página na posição original enquanto estão abertos. Role o conteúdo do diálogo e feche-o para voltar ao mesmo ponto. Em painéis estreitos, os controles da prévia principal do editor se adaptam ao espaço e encurtam rótulos de períodos longos visualmente, sem modificar os dados. Os players incorporados e as prévias de modelos, cenas e galeria usam uma barra de uma linha; abra Mais opções para acessar as ações adicionais.
 
 Quando a prévia flutuante aparece, arraste as bordas ou os cantos com o mouse para ajustar seu tamanho, ou use dois dedos em telas sensíveis ao toque. Clique duas vezes para restaurar a escala. A posição e a escala são lembradas no navegador. A resolução do projeto não muda. Imagens e vídeos exportados usam o prefixo ChartVid.com no nome do arquivo; o conteúdo não recebe marca-d’água obrigatória.
 
@@ -1301,6 +1303,10 @@ Use chartvid-widget.js e um projeto JSON para incorporar o gráfico em outra pá
 [Consultar a API e os exemplos do widget](https://chartvid.com/pt/widget-guia.html)
 
 Na incorporação, Opções do player reúne endereço do script, reprodução, controles, áudio opcional e download de quadro. Código e arquivos reúne o HTML e os downloads. Esses grupos não alteram os dados incorporados, as permissões de áudio ou o funcionamento do widget em outros domínios.
+
+A barra do player ocupa uma linha com Reproduzir ou Pausar, Linha do tempo, indicador de tempo e Mais opções. Mais opções abre o painel Opções do player, com Reiniciar, Velocidade de 0,5× a 2×, som, Tela cheia e Baixar quadro PNG da prévia. Som aparece quando o áudio foi habilitado na incorporação e o projeto contém uma faixa ou dublagem; Tela cheia depende do suporte do navegador; o download PNG aparece com baixarImagem: true ou data-imagem="true". O painel fica sobre a página, sem deslocar o gráfico, e pode ser rolado quando necessário.
+
+Use Tab ou Shift+Tab para percorrer os controles. Em Mais opções, Enter, Espaço ou as setas para cima e para baixo abrem o painel. Escape ou Fechar opções fecha somente esse painel e devolve o foco a Mais opções. Em espaços estreitos, o indicador de tempo é simplificado ou ocultado; a linha do tempo mantém uma descrição acessível da posição atual e da duração.
 
 ## Privacidade, funcionamento local e compatibilidade
 

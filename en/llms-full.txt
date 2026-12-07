@@ -6,11 +6,11 @@ https://chartvid.com/en/documentation/
 
 ## Start in Basic mode
 
-Under Your data, import, edit the table, use a template or research with AI. Choose the format and chart in Visual and adjust the title and numbers in Texts. Advanced mode reveals the detailed controls. For a transparent PNG or SVG, choose Original (no background or crop) in the image shape setting. This is a global option and does not remove existing opaque backgrounds.
+Under Chart data, import, edit the table, use a template or research with AI. Choose the format and chart in Visual and adjust the title and numbers in Texts. Advanced mode reveals the detailed controls. For a transparent PNG or SVG, choose Original (no background or crop) in the image shape setting. This is a global option and does not remove existing opaque backgrounds.
 
 ## Editor organization
 
-Edit participants and periods in Your data. Appearance contains chart style, sorting, scale and colors. Text controls text, numbers and displayed information. Animation controls duration, movement and the ending. Media contains images and audio; Export controls the output file. Advanced mode exposes more settings. Controls that have no effect on the current chart are hidden without deleting their values.
+Chart data starts open on Values. Use Participants to edit names, colors and images; Periods to name and arrange columns; and Values to enter numbers. Appearance contains chart style, sorting, scale and colors. Text controls text, numbers and displayed information. Animation controls duration, movement and the ending. Media contains images and audio; Export controls the output file. Advanced mode exposes more settings. Controls that have no effect on the current chart are hidden without deleting their values.
 
 ### Visual identity
 
@@ -18,7 +18,7 @@ In Visual or Texts, use Save current look to remember fonts, sizes, theme colors
 
 Collapse or reopen customization groups by selecting their headings with a keyboard or touch. All start open; the choice lasts for the editor session without changing the project. Short fields appear side by side when space allows. On mobile, menu and dialog close buttons use recognizable icons with accessible names; creation and export actions retain text.
 
-The shortcut bar takes you straight to Preview, Customize, Data or Export and indicates the current section. On wide screens, preview and settings sit side by side; the data table uses the workspace width. On smaller screens, sections are stacked and the Data shortcut opens the table directly. Shortcuts do not change the JSON or shared URL.
+The shortcut bar takes you straight to Preview, Customize, Data or Export and indicates the current section. On wide screens, preview and settings sit side by side; the data table uses the workspace width. On smaller screens, sections are stacked. The Data shortcut takes you to the data area, retaining the current task and expanded or collapsed state. Shortcuts do not change the JSON or shared URL.
 
 Customization tabs use icons and labels. When there are five or more groups, Jump to a setting group opens the chosen group directly, including by keyboard. Slider values and hexadecimal color codes appear beside their labels; selectors and switches remain native controls. A theme is marked only when its configuration properties match the project; this does not mean individual participant colors match its palette. The expanded state of additional themes and the optional palette choice are retained during the session without changing JSON.
 
@@ -32,17 +32,19 @@ Import CSV, TSV or JSON, or fill in the editor table. Use a consistent unit, uni
 
 ## Edit and update data
 
-In Data → Edit table, the By period view is the default on screens up to 600 px. Switch to Spreadsheet to see several columns, or expand the table. Use batch value editing to paste, fill, copy or transform ranges; empty cells remain distinct from zeros. Review changes before applying and use Undo if needed.
+In Chart data, Import, Use AI and Templates provide starting points for a project. In Values, the By period view is the default on screens up to 600 px. Switch to Spreadsheet to see several columns, or expand the table. Use Paste or fill to open batch editing and paste, fill, copy or transform ranges; empty cells remain distinct from zeros. Review changes before applying and use Undo if needed.
 
-To update without losing customizations, use Merge CSV / TSV or Review data with AI. Merging protects known values until you approve conflicts; omitted data is not deleted. Confirm the file's unit and columns. Full replacement is a separate option.
+To update without losing customizations, open More and choose Merge CSV / TSV or Review data with AI. Merging protects known values until you approve conflicts; omitted data is not deleted. Confirm the file's unit and columns. Full replacement is a separate option.
 
 Leaving a cell commits values, names and periods. Invalid numeric input keeps the previous value; only clearing the cell saves null. Numbers from 0 to 10^18, a decimal point or comma and scientific notation are accepted, without thousands separators. CSV/TSV imports and batch edits use the same numeric validation.
 
+More → Start empty table requires confirmation and creates one participant, one period and one empty cell (null). It replaces participants, including their images, periods and values while keeping appearance, texts, background, audio and captions. Custom entry order, selections and data annotations are reset. Cancel leaves the project unchanged; Undo restores all previous content.
+
 ### Editing and reviewing data
 
-The table shows participant and period counts and the actual save status in this browser. Undo and Redo sit beside the By period or Spreadsheet view and stay with the expanded table. Search by name or ID and use Clear filters to return to all participants, including when no results match. Filters and view preferences do not change data or JSON.
+The data area shows participant and period counts and the actual save status in this browser. Undo and Redo stay with editing and the expanded table; By period and Spreadsheet are available in Values. In Participants or Values, open Search and filter to search by name or ID. Use Clear filters to return to all participants, including when no results match. Tasks, filters and view preferences do not change data or JSON.
 
-Each participant has a menu for colors, images where supported, movement and deletion. On the menu button, Arrow Down or Arrow Up opens the options; Tab visits the controls and Escape closes the menu and returns focus. Text and color fields keep their native arrow behavior. Adding a participant or period focuses its name. Enter, Tab and arrows in numeric cells navigate across pages, confirming the current edit before changing cells.
+In Participants, edit each participant’s name, colors and image where supported on their card; its menu contains movement and deletion. In Periods, edit names and use each period’s menu to move or delete the column. In Values, activating a participant’s name or a period heading opens the corresponding task. On the participant menu button, Arrow Down or Arrow Up opens the options; Tab visits the controls and Escape closes the menu and returns focus. Text and color fields keep their native arrow behavior. Adding a participant or period focuses its name. Enter, Tab and arrows in numeric cells navigate across pages, confirming the current edit before changing cells.
 
 The selection reports the cell count; Shift + click selects a continuous range when filters are cleared. A dash in an empty field indicates a missing observation without changing null to zero. Merge and AI review show each participant, period, current and proposed value, distinguishing conflicts from new values. Select only the changes you want to apply; the proposal does not modify the project before confirmation. Space and Tab preserve focus on choices. AI remains external: copy the prompt and explicitly import the response.
 
@@ -1210,7 +1212,7 @@ In Media, enable Leader image for compatible styles. Combine left, center or rig
 
 ## Portable icons and data review
 
-In the participant image dialog, search Google Images, paste with Ctrl+V or choose a file. The editor trims fully transparent margins and embeds the image as PNG or WebP, keeping its original URL when known. Remote images blocked by CORS may require a local file. In Your data, Review data with AI generates a prompt without Base64 to check sources or add periods. Check changes before applying; images with unchanged URLs are retained. In Visual, Improve style applies recommended settings without replacing your data.
+In the participant image dialog, search Google Images, paste with Ctrl+V or choose a file. The editor trims fully transparent margins and embeds the image as PNG or WebP, keeping its original URL when known. Remote images blocked by CORS may require a local file. In Chart data → More, Review data with AI generates a prompt without Base64 to check sources or add periods. Check changes before applying; images with unchanged URLs are retained. In Visual, Improve style applies recommended settings without replacing your data.
 
 SVG embedded in JSON or pasted as code: static shapes, presentation attributes and local references (#id) only. Scripts, events, SVG animations, embedded CSS and external references are rejected. Use PNG/WebP for more complex SVGs. Remote HTTPS images require CORS and may reveal your IP address to the provider; the no-referrer policy does not make requests anonymous.
 
@@ -1240,7 +1242,7 @@ Use participant preparation or batch image import in the table to match files by
 
 Tabs remain accessible while scrolling. The floating preview reuses the editor video: tap to play or pause, drag to move and pinch with two fingers to resize. The social media safe area is optional and off by default for new projects, including 9:16. Secondary actions move to the More options dropdown when space is limited. It overlays the editor without shifting the table; press Esc or click outside to close.
 
-Editor and gallery dialogs keep the page in its original scroll position while open. Scroll the dialog content and close it to return to the same place. In narrow panels, playback controls use two rows and visually shorten long period labels without modifying the data.
+Editor and gallery dialogs keep the page in its original scroll position while open. Scroll the dialog content and close it to return to the same place. In narrow panels, the main editor preview adapts its controls to the available space and visually shortens long period labels without modifying the data. Embedded players and template, scene and gallery previews use a one-line toolbar; open More options for additional actions.
 
 When the floating preview appears, drag its edges or corners with the mouse to resize it, or use two fingers on a touch screen. Double-click to restore the scale. The browser remembers its position and scale. The project resolution remains unchanged. Exported images and videos use the ChartVid.com filename prefix; no compulsory watermark is added to the content.
 
@@ -1299,6 +1301,10 @@ Use chartvid-widget.js and a JSON project to embed a chart on another page. The 
 [Read the widget API and examples](https://chartvid.com/en/widget-guide.html)
 
 In embedding, Player options groups the script address, playback, controls, optional audio and frame download. Code and files groups HTML and downloads. These groups do not change embedded data, audio permissions or widget operation on other domains.
+
+The player toolbar stays on one line with Play or Pause, Timeline, a time indicator and More options. More options opens Player options, containing Restart, Speed from 0.5× to 2×, sound, Fullscreen and Download preview PNG. Sound appears when audio was enabled for the embed and the project contains a soundtrack or voice clip; Fullscreen depends on browser support; PNG download appears with baixarImagem: true or data-imagem="true". The panel overlays the page without moving the chart and can scroll when needed.
+
+Use Tab or Shift+Tab to move through the controls. On More options, Enter, Space or the Up and Down arrows open the panel. Escape or Close options closes only this panel and returns focus to More options. In narrow spaces, the time indicator is simplified or hidden; the timeline retains an accessible description of the current position and duration.
 
 ## Privacy, local processing and compatibility
 

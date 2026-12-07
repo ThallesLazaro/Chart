@@ -6,11 +6,11 @@ https://chartvid.com/es/documentacion/
 
 ## Empieza en modo Básico
 
-En Tus datos, importa, edita la tabla, usa una plantilla o investiga con IA. Elige el formato y gráfico en Aspecto y ajusta título y números en Textos. Avanzado revela los controles detallados. Para PNG o SVG transparente, elige Original (sin fondo ni recorte) en Forma de imagen. Es una opción global y no elimina fondos opacos existentes.
+En Datos del gráfico, importa, edita la tabla, usa una plantilla o investiga con IA. Elige el formato y gráfico en Aspecto y ajusta título y números en Textos. Avanzado revela los controles detallados. Para PNG o SVG transparente, elige Original (sin fondo ni recorte) en Forma de imagen. Es una opción global y no elimina fondos opacos existentes.
 
 ## Organización del editor
 
-Edita participantes y períodos en Tus datos. Aspecto reúne estilo, orden, escala y colores. Textos controla textos, números e información visible. Animación controla duración, movimiento y cierre. Multimedia reúne imágenes y audio; Exportar controla el archivo de salida. El modo avanzado ofrece más ajustes. Los controles sin efecto en el gráfico actual se ocultan sin borrar sus valores.
+Datos del gráfico empieza abierto en Valores. Usa Participantes para editar nombres, colores e imágenes; Períodos para nombrar y ordenar columnas; y Valores para introducir los números. Aspecto reúne estilo, orden, escala y colores. Textos controla textos, números e información visible. Animación controla duración, movimiento y cierre. Multimedia reúne imágenes y audio; Exportar controla el archivo de salida. El modo avanzado ofrece más ajustes. Los controles sin efecto en el gráfico actual se ocultan sin borrar sus valores.
 
 ### Identidad visual
 
@@ -18,7 +18,7 @@ En Visual o Textos, usa Guardar estilo actual para recordar fuentes, tamaños, c
 
 Contrae o abre los grupos de personalización desde sus títulos, con teclado o toque. Todos empiezan abiertos; la elección se conserva durante la sesión del editor sin cambiar el proyecto. Los campos cortos aparecen lado a lado cuando hay espacio. En el móvil, el menú y el cierre de diálogos usan iconos reconocibles con nombre accesible; las acciones de creación y exportación mantienen texto.
 
-La barra de accesos lleva directamente a Vista previa, Personalizar, Datos o Exportar e indica la sección actual. En pantallas anchas, la vista previa y los ajustes están lado a lado; la tabla de datos usa el ancho del área de trabajo. En pantallas pequeñas, las secciones se muestran en secuencia y Datos abre la tabla directamente. Los accesos no cambian el JSON ni la URL compartida.
+La barra de accesos lleva directamente a Vista previa, Personalizar, Datos o Exportar e indica la sección actual. En pantallas anchas, la vista previa y los ajustes están lado a lado; la tabla de datos usa el ancho del área de trabajo. En pantallas pequeñas, las secciones se muestran en secuencia. Datos lleva al área de datos y conserva la tarea actual y su estado abierto o contraído. Los accesos no cambian el JSON ni la URL compartida.
 
 Las pestañas de personalización usan iconos y etiquetas. Cuando hay cinco grupos o más, Ir a un grupo de ajustes abre directamente el grupo elegido, también con el teclado. Los valores de los deslizadores y los códigos hexadecimales aparecen junto a las etiquetas; los selectores e interruptores siguen siendo controles nativos. Un tema se marca solo cuando sus propiedades de configuración coinciden con el proyecto; esto no indica que los colores individuales de los participantes coincidan con la paleta. La apertura de temas adicionales y la preferencia de aplicar la paleta se conservan durante la sesión sin modificar el JSON.
 
@@ -32,17 +32,19 @@ Importa CSV, TSV o JSON, o rellena la tabla del editor. Utiliza una unidad comú
 
 ## Editar y actualizar los datos
 
-En Datos → Editar tabla, la vista Por período es la predeterminada en pantallas de hasta 600 px. Cambia a Hoja de cálculo para ver varias columnas o amplía la tabla. Usa la edición de valores por lotes para pegar, rellenar, copiar o transformar intervalos; las celdas vacías se distinguen de los ceros. Revisa los cambios antes de aplicar y usa Deshacer si es necesario.
+En Datos del gráfico, Importar, Usar IA y Plantillas ofrecen puntos de partida para el proyecto. En Valores, la vista Por período es la predeterminada en pantallas de hasta 600 px. Cambia a Hoja de cálculo para ver varias columnas o amplía la tabla. Usa Pegar o rellenar para abrir la edición por lotes y pegar, rellenar, copiar o transformar intervalos; las celdas vacías se distinguen de los ceros. Revisa los cambios antes de aplicar y usa Deshacer si es necesario.
 
-Para actualizar el proyecto sin perder personalizaciones, usa Combinar CSV / TSV o Revisar datos con IA. La combinación protege los valores conocidos hasta que apruebes los conflictos; los datos omitidos no se eliminan. Confirma la unidad y las columnas del archivo. La sustitución completa es una opción separada.
+Para actualizar el proyecto sin perder personalizaciones, abre Más y usa Combinar CSV / TSV o Revisar datos con IA. La combinación protege los valores conocidos hasta que apruebes los conflictos; los datos omitidos no se eliminan. Confirma la unidad y las columnas del archivo. La sustitución completa es una opción separada.
 
 Al salir de la celda se confirman valores, nombres y períodos. Un valor numérico no válido conserva el anterior; solo vaciar la celda guarda null. Se admiten números de 0 a 10^18, punto o coma decimal y notación científica, sin separadores de miles. La importación CSV/TSV y la edición por lotes usan la misma validación numérica.
 
+Más → Empezar tabla vacía exige confirmación y crea un participante, un período y una celda vacía (null). Sustituye los participantes, incluidas sus imágenes, los períodos y los valores; conserva el aspecto, los textos, el fondo, el audio y los subtítulos. Se reinician el orden personalizado, las selecciones y las anotaciones de datos. Cancelar no modifica el proyecto; Deshacer restaura todo el contenido anterior.
+
 ### Edición y revisión de datos
 
-La tabla muestra los recuentos de participantes y períodos y el estado real de guardado en este navegador. Deshacer y Rehacer están junto a la vista Por período o Hoja de cálculo y acompañan a la tabla ampliada. Busca por nombre o ID y usa Limpiar filtros para volver a todos los participantes, incluso si no hay resultados. Los filtros y la vista no modifican los datos ni el JSON.
+El área de datos muestra los recuentos de participantes y períodos y el estado real de guardado en este navegador. Deshacer y Rehacer acompañan a la edición y a la tabla ampliada; Por período y Hoja de cálculo están disponibles en Valores. En Participantes o Valores, abre Buscar y filtrar para buscar por nombre o ID. Usa Limpiar filtros para volver a todos los participantes, incluso si no hay resultados. Las tareas, los filtros y la vista no modifican los datos ni el JSON.
 
-Cada participante tiene un menú con colores, imagen cuando sea compatible, movimiento y eliminación. En el botón del menú, flecha abajo o arriba abre las opciones; Tab recorre los controles y Escape cierra el menú y devuelve el foco. Los campos de texto y color conservan sus flechas nativas. Al añadir un participante o período, el foco pasa a su nombre. Enter, Tab y las flechas en las celdas numéricas permiten cambiar de página, confirmando la edición antes de cambiar de celda.
+En Participantes, edita el nombre, los colores y la imagen cuando sea compatible en la tarjeta de cada participante; su menú contiene movimiento y eliminación. En Períodos, edita los nombres y usa el menú de cada período para mover o eliminar la columna. En Valores, activar el nombre del participante o el encabezado del período abre la tarea correspondiente. En el botón del menú del participante, flecha abajo o arriba abre las opciones; Tab recorre los controles y Escape cierra el menú y devuelve el foco. Los campos de texto y color conservan sus flechas nativas. Al añadir un participante o período, el foco pasa a su nombre. Enter, Tab y las flechas en las celdas numéricas permiten cambiar de página, confirmando la edición antes de cambiar de celda.
 
 La selección indica la cantidad de celdas; Shift + clic selecciona un intervalo continuo sin filtros activos. Un guion en un campo vacío indica una observación ausente, sin cambiar null por cero. La combinación y revisión con IA muestran participante, período, valor actual y propuesto, distinguiendo conflictos de valores nuevos. Marca solo los cambios que deseas aplicar; la propuesta no modifica el proyecto antes de confirmarla. Space y Tab conservan el foco de las opciones. La IA sigue siendo externa: copia el prompt e importa la respuesta explícitamente.
 
@@ -1212,7 +1214,7 @@ En Multimedia, activa Imagen del líder en estilos compatibles. Combina izquierd
 
 ## Iconos portátiles y revisión de datos
 
-En el diálogo de imagen del participante, busca en Google Imágenes, pega con Ctrl+V o elige un archivo. El editor recorta márgenes totalmente transparentes e incorpora la imagen en PNG o WebP, conservando la URL original cuando se conoce. Las imágenes remotas bloqueadas por CORS pueden requerir un archivo local. En Tus datos, Revisar datos con IA genera un prompt sin Base64 para verificar fuentes o añadir períodos. Comprueba los cambios antes de aplicar; las imágenes con la misma URL se conservan. En Visual, Mejorar estilo aplica ajustes recomendados sin sustituir los datos.
+En el diálogo de imagen del participante, busca en Google Imágenes, pega con Ctrl+V o elige un archivo. El editor recorta márgenes totalmente transparentes e incorpora la imagen en PNG o WebP, conservando la URL original cuando se conoce. Las imágenes remotas bloqueadas por CORS pueden requerir un archivo local. En Datos del gráfico → Más, Revisar datos con IA genera un prompt sin Base64 para verificar fuentes o añadir períodos. Comprueba los cambios antes de aplicar; las imágenes con la misma URL se conservan. En Visual, Mejorar estilo aplica ajustes recomendados sin sustituir los datos.
 
 SVG incorporado en JSON o pegado como código: solo formas estáticas, atributos de presentación y referencias locales (#id). Se rechazan scripts, eventos, animaciones SVG, CSS incorporado y referencias externas. Usa PNG/WebP para SVG más complejos. Las imágenes HTTPS remotas requieren CORS y pueden revelar tu dirección IP al proveedor; la política sin Referer no vuelve anónima la solicitud.
 
@@ -1242,7 +1244,7 @@ Usa la preparación de participantes o la importación de imágenes por lotes en
 
 Las pestañas siguen accesibles al desplazarte. La vista previa flotante reutiliza el vídeo del editor: toca para reproducir o pausar, arrastra para mover y pellizca con dos dedos para cambiar el tamaño. La zona segura de redes sociales es opcional y está desactivada por defecto en proyectos nuevos, incluso en 9:16. Las acciones secundarias pasan al menú desplegable Más opciones cuando falta espacio. El menú se superpone al editor sin desplazar la tabla; pulsa Esc o haz clic fuera para cerrarlo.
 
-Los diálogos del editor y de la galería mantienen la página en su posición original mientras están abiertos. Desplázate por el contenido del diálogo y ciérralo para volver al mismo punto. En paneles estrechos, los controles de reproducción usan dos filas y acortan visualmente los períodos largos sin modificar los datos.
+Los diálogos del editor y de la galería mantienen la página en su posición original mientras están abiertos. Desplázate por el contenido del diálogo y ciérralo para volver al mismo punto. En paneles estrechos, la vista previa principal del editor adapta sus controles al espacio disponible y acorta visualmente las etiquetas de períodos largos sin modificar los datos. Los reproductores incorporados y las vistas previas de plantillas, escenas y galería usan una barra de una línea; abre Más opciones para acceder a las demás acciones.
 
 Cuando aparezca la vista previa flotante, arrastra sus bordes o esquinas con el ratón para cambiar su tamaño, o usa dos dedos en una pantalla táctil. Haz doble clic para restaurar la escala. El navegador recuerda su posición y escala. La resolución del proyecto no cambia. Las imágenes y vídeos exportados llevan el prefijo ChartVid.com en el nombre; no se añade una marca de agua obligatoria al contenido.
 
@@ -1301,6 +1303,10 @@ Usa chartvid-widget.js y un proyecto JSON para incorporar un gráfico en otra p�
 [Consultar la API y los ejemplos del widget](https://chartvid.com/es/guia-widget.html)
 
 En la incorporación, Opciones del reproductor agrupa la dirección del script, reproducción, controles, audio opcional y descarga de fotogramas. Código y archivos reúne HTML y descargas. Estos grupos no cambian los datos incorporados, los permisos de audio ni el funcionamiento del widget en otros dominios.
+
+La barra del reproductor ocupa una línea con Reproducir o Pausar, Línea de tiempo, indicador de tiempo y Más opciones. Más opciones abre Opciones del reproductor, con Reiniciar, Velocidad de 0,5× a 2×, sonido, Pantalla completa y Descargar fotograma PNG. El sonido aparece cuando se habilitó el audio al insertar el widget y el proyecto contiene una pista o doblaje; Pantalla completa depende del navegador; la descarga PNG aparece con baixarImagem: true o data-imagem="true". El panel se superpone a la página sin desplazar el gráfico y permite desplazarse por su contenido cuando es necesario.
+
+Usa Tab o Shift+Tab para recorrer los controles. En Más opciones, Enter, Espacio o las flechas arriba y abajo abren el panel. Escape o Cerrar opciones cierra solo este panel y devuelve el foco a Más opciones. En espacios estrechos, el indicador de tiempo se simplifica o se oculta; la línea de tiempo conserva una descripción accesible de la posición actual y la duración.
 
 ## Privacidad, procesamiento local y compatibilidad
 
