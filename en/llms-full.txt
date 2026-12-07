@@ -1262,7 +1262,7 @@ In Video templates, combine search, purpose and chart type. Clear filters restor
 
 Open Scenes in the editor. Add the current chart or import JSON, reorder scenes, adjust durations and choose cut or fade to black. Preview, save JSON or export video. Combine scenes within the technical budget, with one output resolution and soundtrack. The sequence draft is saved locally when storage is available; export JSON for backup. Twelve production presets are available; the six new ones can optionally recolor participants.
 
-In Video scenes, the summary shows scene count, total duration and local save status. Each scene shows its start and end interval, recalculated when duration or order changes. These intervals only describe the composition and are not new JSON fields. Preview and checks remain optional; format and audio stay in the existing collapsible group. Save JSON preserves the complete sequence, while the current chart JSON remains separate.
+In Video scenes, the summary shows scene count, total duration and local save status. Edit opens a copy in the editor, with Apply to scene and Back to scenes. Changes do not affect the sequence until Apply to scene is chosen; the other scenes and transitions remain unchanged. Each scene shows its start and end interval, recalculated when duration or order changes. These intervals only describe the composition and are not new JSON fields. Preview and checks remain optional; format and audio stay in the existing collapsible group. Save JSON preserves the complete sequence, while the current chart JSON remains separate.
 
 ## Captions, voice and multiple videos
 
@@ -1298,7 +1298,7 @@ H.264 and AAC compatibility probes allow up to 15 seconds per encoder type. Mono
 
 If frame-by-frame MP4 is unavailable or its encoder fails, the editor automatically tries real-time WebM, or native MP4 when WebM is unavailable. No extra confirmation is required. The panel reports the format and FPS limitation; above 60 FPS there is no automatic fallback. Resolution, audio and project settings are preserved. After a successful fallback, the MP4 failure is remembered for 15 minutes on this page for the same resolution, FPS, bitrate and audio presence. Cancellation, data errors and explicit memory limits do not trigger another recording.
 
-Batch export shows pending, completed and invalid files before starting. Invalid JSON syntax receives guidance in the interface language and keeps the original message under Technical details. Valid files use their own settings. Cancellation or failure pauses the queue and preserves pending items for review and resumption. Real-time recording may drop frames on slow devices; diagnostics do not guarantee duration or performance.
+Video export shows the current stage and a prominent progress bar; codec, FPS and other diagnostics are available under Technical details. Progress percentage is task progress, not a guaranteed time remaining. Batch export shows pending, completed and invalid files before starting. Invalid JSON syntax receives guidance in the interface language and keeps the original message under Technical details. Valid files use their own settings. Cancellation or failure pauses the queue and preserves pending items for review and resumption. Real-time recording may drop frames on slow devices; diagnostics do not guarantee duration or performance.
 
 ## Widget and website integration
 
