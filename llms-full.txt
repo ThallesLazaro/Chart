@@ -1128,6 +1128,8 @@ Barras e colunas mostram mudanças de classificação. Linhas e áreas mostram e
 
 No editor, abra Visual → Formato e gráfico → Tipo de gráfico para escolher pela imagem. A seleção só altera o projeto após clicar em Aplicar tipo de gráfico.
 
+Na página inicial, a seção Explore os 52 gráficos reúne todos os formatos com miniaturas reais, busca por nome, filtros para os 38 gráficos clássicos e as 14 comparações animadas, links para os exemplos e modelos editáveis. A demonstração interativa da abertura é uma amostra, não o catálogo completo. Ao usar a IA, selecione um dos novos estilos no gerador de prompts: ele inclui instruções estruturais específicas e um exemplo adequado; confira sempre os dados e as fontes.
+
 ## Referência dos 52 tipos de gráfico
 
 Cada página explica a estrutura dos dados, a aplicação do estilo e suas limitações, com um exemplo do próprio editor. O identificador mostrado é o valor público de configuracoes.estilo, independentemente do idioma.
@@ -1352,7 +1354,7 @@ Em telas compactas, Dados, Personalizar, Prévia e Exportar mostram uma tarefa p
 
 Os diálogos do editor e da galeria mantêm a página na posição original enquanto estão abertos. Role o conteúdo do diálogo e feche-o para voltar ao mesmo ponto. Em painéis estreitos, os controles da prévia principal do editor se adaptam ao espaço e encurtam rótulos de períodos longos visualmente, sem modificar os dados. Os players incorporados e as prévias de modelos, cenas e galeria usam uma barra de uma linha; abra Mais opções para acessar as ações adicionais.
 
-Quando a prévia flutuante aparece, arraste as bordas ou os cantos com o mouse para ajustar seu tamanho, ou use dois dedos em telas sensíveis ao toque. Clique duas vezes para restaurar a escala. A posição e a escala são lembradas no navegador. Em telas compactas, a miniatura se recolhe em Dados, Prévia e Exportar; pode aparecer em Personalizar conforme sua preferência. Essa suspensão temporária não desativa a preferência. Em telas mais amplas, ela pode permanecer visível durante a edição de dados quando a prévia principal sair da área visível. O controle de recolher da própria miniatura desativa a prévia flutuante; reative-a no controle junto à prévia principal. A resolução do projeto não muda. Imagens e vídeos exportados usam o prefixo ChartVid.com no nome do arquivo; o conteúdo não recebe marca-d’água obrigatória.
+Quando a prévia flutuante aparece, arraste as bordas ou os cantos com o mouse para ajustar seu tamanho, ou use dois dedos em telas sensíveis ao toque. Clique duas vezes para restaurar a escala. Use também os botões Diminuir, Aumentar e Recolher agrupados na janela. Ao arrastá-la para o lado escolhido, ela mantém a posição em vez de mudar automaticamente para outro canto. A posição e a escala são lembradas no navegador. Ao rolar a página até a prévia principal sair da área visível, a miniatura flutuante pode aparecer em Dados, Personalizar e Exportar, inclusive em telas compactas quando houver espaço. A preferência continua ativa até você recolher a janela. Um diálogo aberto, a exportação, o teclado virtual ou a tela cheia podem suspendê-la temporariamente, sem alterar sua escolha. O controle de recolher da própria miniatura desativa a prévia flutuante; reative-a no controle junto à prévia principal. A resolução do projeto não muda. Imagens e vídeos exportados usam o prefixo ChartVid.com no nome do arquivo; o conteúdo não recebe marca-d’água obrigatória.
 
 ## Biblioteca visual e edição de imagens
 

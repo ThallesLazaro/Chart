@@ -1128,6 +1128,8 @@ Bars and columns show changing rankings. Lines and areas show historical trends.
 
 In the editor, open Visual → Format and chart → Chart type to choose by preview image. A selection changes the project only after you confirm Apply chart type.
 
+On the home page, Explore all 52 charts lists every format with real thumbnails, search by name, filters for 38 classic charts and 14 animated comparisons, example pages and editable templates. The interactive demo at the top is only a sample, not the complete gallery. When using AI, choose one of the new formats in the prompt generator to receive chart-specific data-structure guidance and a compatible example; always verify the sources and values.
+
 ## Reference for all 52 chart types
 
 Each page explains the data structure, use and limitations of its chart, with an example from the editor. The identifier shown is the public value of configuracoes.estilo, regardless of language.
@@ -1350,7 +1352,7 @@ On compact screens, Data, Customize, Preview and Export show one task at a time,
 
 Editor and gallery dialogs keep the page in its original scroll position while open. Scroll the dialog content and close it to return to the same place. In narrow panels, the main editor preview adapts its controls to the available space and visually shortens long period labels without modifying the data. Embedded players and template, scene and gallery previews use a one-line toolbar; open More options for additional actions.
 
-When the floating preview appears, drag its edges or corners with the mouse to resize it, or use two fingers on a touch screen. Double-click to restore the scale. The browser remembers its position and scale. On compact screens, the floating preview hides in Data, Preview and Export; it can appear in Customize according to your preference. This temporary suspension does not disable your preference. On wider screens, it can remain visible while editing data once the main preview has scrolled out of view. Its hide control disables the floating preview; enable it again using the control beside the main preview. The project resolution remains unchanged. Exported images and videos use the ChartVid.com filename prefix; no compulsory watermark is added to the content.
+When the floating preview appears, drag its edges or corners with the mouse to resize it, or use two fingers on a touch screen. Double-click to restore the scale. You can also use the Smaller, Larger and Hide buttons grouped in the floating window. Dragging it to your chosen side keeps its position instead of automatically jumping to another corner. The browser remembers its position and scale. Once you scroll the main preview out of view, the floating preview can appear while using Data, Customize and Export, including on compact screens when there is enough room. It stays enabled until you choose to hide it. An open dialog, exporting, the on-screen keyboard or fullscreen mode can temporarily suspend it without changing your choice. Its hide control disables the floating preview; enable it again using the control beside the main preview. The project resolution remains unchanged. Exported images and videos use the ChartVid.com filename prefix; no compulsory watermark is added to the content.
 
 ## Visual template library and image editing
 
