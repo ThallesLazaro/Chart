@@ -1390,6 +1390,8 @@ En Modelos de video, usa Ver animación para comprobar el movimiento antes de ca
 
 En la biblioteca de modelos, Población de Brasil por región — Censo 2022 utiliza los recuentos observados por IBGE de las cinco grandes regiones en 2022, con 203.080.756 habitantes en Brasil. Es un año de referencia, no una serie anual interpolada. El proyecto indica la fuente y la publicación; se conservan los ejemplos globales.
 
+En RC156-J, el modelo Los 5 estados más poblados de Brasil — Censo 2022 incluye São Paulo (44.411.238), Minas Gerais (20.539.989), Río de Janeiro (16.055.174), Bahía (14.141.626) y Paraná (11.444.380). Son cifras de la segunda publicación del IBGE (22/12/2023), para un único período 2022, sin series temporales ficticias. En las bibliotecas de modelos y proyectos, Buscar y Limpiar filtros aparecen juntos; Seleccionar visibles y Desmarcar todo comparten un mismo diseño en las herramientas por lotes.
+
 En Plantillas de vídeo, combina búsqueda, finalidad y tipo de gráfico. Limpiar filtros restaura el catálogo y el foco en la búsqueda. Las etiquetas distinguen datos reales y ficticios; una miniatura no disponible no impide usar Ver animación. Abrir una vista previa no sustituye el proyecto. Usar plantilla sigue requiriendo confirmación y se puede deshacer.
 
 ## Videos con varias escenas

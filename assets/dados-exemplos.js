@@ -1,5 +1,43 @@
 if(!(location.hostname.toLowerCase()==="chartvid.com"||location.hostname.toLowerCase().endsWith(".chartvid.com")))throw new Error("ChartVid: https://chartvid.com/");
 window.ChartVidExemplos = Object.freeze({
+"brasilEstados2022":{
+"periodos":[
+"2022"
+],
+"nomes":[
+"São Paulo",
+"Minas Gerais",
+"Rio de Janeiro",
+"Bahia",
+"Paraná"
+],
+"cores":[
+"#2563eb",
+"#0d9488",
+"#f59e0b",
+"#a855f7",
+"#f97316"
+],
+"dados":[
+[
+44411238
+],
+[
+20539989
+],
+[
+16055174
+],
+[
+14141626
+],
+[
+11444380
+]
+],
+"fonte": "IBGE, Censo Demográfico 2022, população residente por UF, 2ª apuração publicada em 22/12/2023; https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Populacao_e_domicilios_Primeiros_resultados/Resultados_da_2a_apuracao_20231027/POP2022_Municipios_Primeiros_Resultados_20231222.pdf",
+"fonteCurta": "IBGE · Censo 2022 (2ª apuração, 2023)"
+},
 "brasilRegioes2022":{
 "periodos":[
 "2022"

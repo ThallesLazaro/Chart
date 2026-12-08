@@ -1390,6 +1390,8 @@ Em Modelos de vídeo, use Assistir para conferir o movimento antes de carregar u
 
 Na biblioteca de modelos, População do Brasil por região — Censo 2022 usa os cinco totais observados pelo IBGE para as grandes regiões em 2022, com 203.080.756 habitantes no Brasil. É um único ano, não uma série anual interpolada. Fonte e data de publicação estão identificadas no projeto, e os exemplos globais permanecem disponíveis.
 
+Na RC156-J, o modelo Top 5 estados mais populosos — Censo 2022 traz São Paulo (44.411.238), Minas Gerais (20.539.989), Rio de Janeiro (16.055.174), Bahia (14.141.626) e Paraná (11.444.380). São valores da segunda apuração do IBGE publicada em 22/12/2023, para um único período 2022, sem interpolação nem série fictícia. Na biblioteca e em Modelos de vídeo, a busca e Limpar filtros ficam lado a lado; Selecionar visíveis e Desmarcar todas usam um padrão consistente nas ferramentas de edição e importação em lote.
+
 Na janela Modelos de vídeo, combine busca, finalidade e tipo de gráfico. Limpar filtros restaura o catálogo e o foco na busca. A classificação informa se os dados são reais ou fictícios; miniatura indisponível não impede usar Assistir. Abrir uma prévia não troca o projeto. Usar modelo continua exigindo confirmação e pode ser desfeito.
 
 ## Vídeos com várias cenas

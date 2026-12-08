@@ -3404,9 +3404,9 @@ null,
 "id": 16,
 "estilo": "horizontal",
 "categoria": "redes",
-"nome": "Ranking para vídeo curto",
-"descricao": "Barras · modelo vertical com gancho",
-"real": false,
+"nome": "Top 5 estados mais populosos · Censo 2022",
+"descricao": "IBGE · cinco estados, habitantes · vídeo vertical",
+"real": true,
 "projeto":{
 "versao": 2,
 "configuracoes":{
@@ -3426,7 +3426,7 @@ null,
 "mostrarTotal": false,
 "rotuloTotal": "Total",
 "escopoTotal": "todos",
-"gancho": "Quem terminou em primeiro?",
+"gancho": "Quais estados concentram mais habitantes?",
 "duracaoGancho": 2,
 "larguraNomes": 30,
 "tamanhoPosicao": 85,
@@ -3509,14 +3509,14 @@ null,
 "escala": "dinamica",
 "maximoEscala": 100,
 "ordenacao": "decrescente",
-"titulo": "Ranking para vídeo curto",
-"subtitulo": "Barras · modelo vertical com gancho",
-"fonteDados": "Dados fictícios para demonstração",
+"titulo": "Top 5 estados mais populosos · Censo 2022",
+"subtitulo": "IBGE · cinco estados, habitantes · vídeo vertical",
+"fonteDados": "IBGE, Censo Demográfico 2022, população residente por UF, 2ª apuração publicada em 22/12/2023; https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Populacao_e_domicilios_Primeiros_resultados/Resultados_da_2a_apuracao_20231027/POP2022_Municipios_Primeiros_Resultados_20231222.pdf",
 "marcaDagua": "",
 "prefixo": "",
 "sufixo": "",
 "formatoNumero": "completo",
-"decimais": 1,
+"decimais": 0,
 "duracao": 20,
 "pausaInicial": 0.7,
 "pausaFinal": 1.5,
@@ -3538,88 +3538,52 @@ null,
 "suavizarAudio": true
 },
 "periodos":[
-"2020",
-"2021",
-"2022",
-"2023",
-"2024",
-"2025",
-"2026"
+"2022"
 ],
 "participantes":[
 {
 "id": "item-0",
-"nome": "Categoria A",
-"cor": "#38bdf8",
+"nome": "São Paulo",
+"cor": "#2563eb",
 "imagem": "",
 "valores":[
-39,
-99,
-147,
-182,
-216,
-260,
-317
+44411238
 ]
 },
 {
 "id": "item-1",
-"nome": "Categoria B",
-"cor": "#f97365",
+"nome": "Minas Gerais",
+"cor": "#0d9488",
 "imagem": "",
 "valores":[
-72,
-124,
-175,
-236,
-310,
-388,
-457
+20539989
 ]
 },
 {
 "id": "item-2",
-"nome": "Categoria C",
-"cor": "#a78bfa",
+"nome": "Rio de Janeiro",
+"cor": "#f59e0b",
 "imagem": "",
 "valores":[
-66,
-76,
-99,
-126,
-144,
-148,
-147
+16055174
 ]
 },
 {
 "id": "item-3",
-"nome": "Categoria D",
-"cor": "#34d399",
+"nome": "Bahia",
+"cor": "#a855f7",
 "imagem": "",
 "valores":[
-92,
-136,
-171,
-192,
-208,
-231,
-268
+14141626
 ]
 },
 {
 "id": "item-4",
-"nome": "Categoria E",
-"cor": "#fbbf24",
+"nome": "Paraná",
+"cor": "#f97316",
 "imagem": "",
 "valores":[
-130,
-168,
-201,
-241,
-295,
-356,
-412
+11444380
 ]
 }
 ]

@@ -1388,6 +1388,8 @@ In Video templates, use Preview to watch the animation before loading a template
 
 In the templates library, Population of Brazil by region — 2022 Census uses IBGE observed population counts for the five major regions in 2022, totaling 203,080,756 residents nationwide. It is a single reference year, not an interpolated annual series. The project includes the source and publication details; global examples remain available.
 
+In RC156-J, the Top 5 most populous Brazilian states — 2022 Census template lists São Paulo (44,411,238), Minas Gerais (20,539,989), Rio de Janeiro (16,055,174), Bahia (14,141,626) and Paraná (11,444,380). These are IBGE second-tally counts published on 22 Dec 2023 for the single reference year 2022: no fabricated time series. In both template and project libraries, search and Clear filters are placed together; Select visible and Deselect all follow one consistent layout in bulk-edit and image-import dialogs.
+
 In Video templates, combine search, purpose and chart type. Clear filters restores the catalog and focus to search. Labels distinguish real and fictional data; an unavailable thumbnail does not prevent using Preview. Opening a preview does not replace the project. Use template still requires confirmation and can be undone.
 
 ## Multi-scene videos
