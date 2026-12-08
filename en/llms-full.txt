@@ -36,6 +36,8 @@ Import CSV, TSV or JSON, or fill in the editor table. Use a consistent unit, uni
 
 ## Edit and update data
 
+In RC156-F, the table toolbar keeps sequential actions close together: add participants, prepare or import images, then batch edit; in Values, paste/fill and copy sit together. Labels shorten on narrow screens, while full names remain available to screen readers, button tooltips and the More options menu. The image icon means Prepare images only inside Participants; importing uses an upload icon, editing uses a pencil and extracting colors uses a palette. All actions remain in the overflow menu when space is limited, without changing project data.
+
 In Chart data, Import, Use AI and Templates provide starting points for a project. In Values, the By period view is the default on screens up to 600 px. Switch to Spreadsheet to see several columns, or expand the table. In Values, click the period name in the header to rename it in place while keeping the current view and table page. Use Paste or fill to open batch editing and paste, fill, copy or transform ranges; empty cells remain distinct from zeros. Review changes before applying and use Undo if needed. On wide screens, Undo and Redo appear on the right of the editor navigation when space allows; on smaller screens, when space is limited or when the table is expanded, they remain with the table controls.
 
 To update without losing customizations, open More and choose Merge CSV / TSV or Review data with AI. Merging protects known values until you approve conflicts; omitted data is not deleted. Confirm the file's unit and columns. Full replacement is a separate option.
