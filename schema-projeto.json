@@ -316,8 +316,32 @@
             "campeonato",
             "sankey",
             "contadores-simultaneos",
-            "crescimento"
+            "crescimento",
+            "corrida-linhas",
+            "bolhas-moveis",
+            "espiral-temporal",
+            "mapa-fluxos",
+            "waffle",
+            "piramide-populacional",
+            "streamgraph",
+            "sunburst",
+            "chord",
+            "rede",
+            "waterfall",
+            "beeswarm",
+            "treemap-hierarquico",
+            "escala-cinematografica"
           ]
+        },
+        "dadosVisuaisAvancados": {
+          "type": "string",
+          "default": "{}"
+        },
+        "velocidadeVisualComparacao": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.5,
+          "maximum": 3
         },
         "mostrarNomes": {
           "type": "boolean",

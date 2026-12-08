@@ -140,7 +140,7 @@ When importing as a new project, the editor can remove trailing commas outside s
 
 ## JSON settings reference
 
-The 170 properties below are the public configuracoes keys. Types, options and defaults come from the engine; explanations are shared with the prompt generator. Properties are optional; set modoDensidade explicitly for new projects. The in-memory default is shown, but editor templates may choose other values. Preset dimensions are not automatically applied to every individual project: supply consistent largura and altura.
+The 172 properties below are the public configuracoes keys. Types, options and defaults come from the engine; explanations are shared with the prompt generator. Properties are optional; set modoDensidade explicitly for new projects. The in-memory default is shown, but editor templates may choose other values. Preset dimensions are not automatically applied to every individual project: supply consistent largura and altura.
 
 [Download JSON Schema (Draft 2020-12)](https://chartvid.com/schema-projeto.json)
 
@@ -360,6 +360,18 @@ periodoComparacao
 
 Accepted: string · ≤ 60 chars Default: ""
 
+### dadosVisuaisAvancados / velocidadeVisualComparacao
+
+RC150 animated comparisons: dadosVisuaisAvancados is JSON text up to 50,000 characters keyed by stable participant IDs. Optional x and tamanho arrays must match every period and contain finite nonnegative numbers or null; optional lat/lon use valid coordinates. Motion bubbles use regular values as Y, while x and tamanho provide independent axes. Flow maps require Source country → Target country and ignore unrecognized places; velocidadeVisualComparacao 0.5–3 changes visual particle speed, not data. Sunburst/treemap use Group / Subgroup / Item; chord/network use Source → Target; population pyramids use paired age bands; waterfall negative steps use −. Never invent coordinates or data.
+
+dadosVisuaisAvancados
+
+Accepted: string Default: "{}"
+
+velocidadeVisualComparacao
+
+Accepted: number · 0.5 – 3 Default: 1
+
 ### perfilAnimacao
 
 perfilAnimacao=automatico (default), suave, dinamico, cinematografico, minimalista, instantaneo. Presentation only: rank transition window factors 1/1.25/0.65/1.5/0.5/0, capped at 4 s; selected visual reveals and historical line/area camera (dinamico/cinematografico, more than six periods). Minimal/instant remove some decorative effects; instant does not change interpolacao or numeric values. Applies to all 38 styles: cumulative and ranking camera timing, visual reveals for donut, rarity, visual evolution, attribute duel, scatter and tournament, highlights for bubbles, comparison, indicators, timeline, map, calendar and counters, growth camera and stacked-column reveal. For constant series or a single observation, progressive entrances reveal participants, slices and cards without changing numbers, final dimensions or scales. Instant skips this entrance; sequential layouts still present stages. Match duration and holds to avoid long motionless stretches. Never fabricate values, change scales or interpret visual effects as measurements.
@@ -510,7 +522,7 @@ Accepted: integer · 240 – 7680 · 2 px × n Default: 1080
 
 estilo
 
-Accepted: string · "horizontal" / "vertical" / "lista" / "linhas" / "rosca" / "contador" / "area" / "empilhadas" / "podio" / "bolhas" / "comparativo" / "indicadores" / "cronologia" / "escala-objetos" / "duelo-sequencial" / "ranking-camera" / "revelacao" / "corrida" / "escala-acumulativa" / "raridades" / "evolucao-visual" / "duelo-atributos" / "radar" / "distancias" / "altitude" / "profundidade" / "mosaico" / "piramide" / "pilha-objetos" / "antes-depois" / "dispersao" / "mapa" / "calendario" / "quiz" / "campeonato" / "sankey" / "contadores-simultaneos" / "crescimento" Default: "horizontal"
+Accepted: string · "horizontal" / "vertical" / "lista" / "linhas" / "rosca" / "contador" / "area" / "empilhadas" / "podio" / "bolhas" / "comparativo" / "indicadores" / "cronologia" / "escala-objetos" / "duelo-sequencial" / "ranking-camera" / "revelacao" / "corrida" / "escala-acumulativa" / "raridades" / "evolucao-visual" / "duelo-atributos" / "radar" / "distancias" / "altitude" / "profundidade" / "mosaico" / "piramide" / "pilha-objetos" / "antes-depois" / "dispersao" / "mapa" / "calendario" / "quiz" / "campeonato" / "sankey" / "contadores-simultaneos" / "crescimento" / "corrida-linhas" / "bolhas-moveis" / "espiral-temporal" / "mapa-fluxos" / "waffle" / "piramide-populacional" / "streamgraph" / "sunburst" / "chord" / "rede" / "waterfall" / "beeswarm" / "treemap-hierarquico" / "escala-cinematografica" Default: "horizontal"
 
 posicoes
 
@@ -1114,7 +1126,7 @@ proporcao, largura, altura, fps, formatoVideo, taxaBits, audio, nomeAudio, volum
 
 Bars and columns show changing rankings. Lines and areas show historical trends. Podiums highlight three positions; bubbles encode values by area. Size comparison uses linear dimensions and proportional camera movement; value duels compare magnitudes in pairs. Both use the first data column. Donut and stacked charts require comparable parts of a total. There are 38 chart types and 44 editable demonstration templates.
 
-## Reference for all 38 chart types
+## Reference for all 52 chart types
 
 Each page explains the data structure, use and limitations of its chart, with an example from the editor. The identifier shown is the public value of configuracoes.estilo, regardless of language.
 
@@ -1193,6 +1205,34 @@ Each page explains the data structure, use and limitations of its chart, with an
 - [Simultaneous counters](https://chartvid.com/en/chart-simultaneous-counters.html) contadores-simultaneos Track several counts in one composition. Use a consistent unit and aligned periods.
 
 - [Growth and evolution](https://chartvid.com/en/chart-growth.html) crescimento Track changes in magnitude over periods. Identify simulations and do not treat projections as observations.
+
+- [Line chart race](https://chartvid.com/en/chart-line-race.html) corrida-linhas Rankings change as lines travel across time. Fictional data and interactive preview.
+
+- [Motion bubble chart](https://chartvid.com/en/chart-motion-bubbles.html) bolhas-moveis Bubbles move along two axes and change size over time. Fictional data and interactive preview.
+
+- [Time spiral](https://chartvid.com/en/chart-time-spiral.html) espiral-temporal A circular, growing path reveals changes across periods. Fictional data and interactive preview.
+
+- [Animated flow map](https://chartvid.com/en/chart-flow-map.html) mapa-fluxos Animated routes connect recognized countries on a world map. Fictional data and interactive preview.
+
+- [Waffle chart](https://chartvid.com/en/chart-waffle.html) waffle A 100-cell grid illustrates each category’s share of a whole. Fictional data and interactive preview.
+
+- [Population pyramid](https://chartvid.com/en/chart-population-pyramid.html) piramide-populacional Mirrored bars compare age bands for two groups. Fictional data and interactive preview.
+
+- [Streamgraph](https://chartvid.com/en/chart-streamgraph.html) streamgraph Flowing layers show how categories grow and shrink over time. Fictional data and interactive preview.
+
+- [Sunburst hierarchy](https://chartvid.com/en/chart-sunburst.html) sunburst Concentric rings reveal categories and nested subcategories. Fictional data and interactive preview.
+
+- [Chord diagram](https://chartvid.com/en/chart-chord.html) chord Curved bands connect groups within a circular layout. Fictional data and interactive preview.
+
+- [Network graph](https://chartvid.com/en/chart-network.html) rede Nodes and links expose network relationships. Fictional data and interactive preview.
+
+- [Waterfall chart](https://chartvid.com/en/chart-waterfall.html) waterfall Positive and negative steps build an overall balance. Fictional data and interactive preview.
+
+- [Beeswarm plot](https://chartvid.com/en/chart-beeswarm.html) beeswarm Individual dots reveal spread and density without overlapping. Fictional data and interactive preview.
+
+- [Hierarchical treemap](https://chartvid.com/en/chart-hierarchical-treemap.html) treemap-hierarquico Nested rectangles represent groups and subgroups. Fictional data and interactive preview.
+
+- [Cinematic size comparison](https://chartvid.com/en/chart-cinematic-scale.html) escala-cinematografica A moving camera reveals proportional sizes side by side. Fictional data and interactive preview.
 
 ## Charts with special data structures
 

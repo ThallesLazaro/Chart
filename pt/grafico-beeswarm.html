@@ -1,0 +1,851 @@
+<!DOCTYPE html> <html lang="pt-BR"><head><script data-chartvid-dominio="">if(!(location.hostname.toLowerCase()==="chartvid.com"||location.hostname.toLowerCase().endsWith(".chartvid.com"))){document.documentElement.style.setProperty("display","none","important");try{location.replace("https://chartvid.com/");}catch{}document.addEventListener("DOMContentLoaded",()=>{document.body.replaceChildren();const a=document.createElement("a");a.href="https://chartvid.com/";a.textContent="ChartVid — chartvid.com";document.body.append(a);document.documentElement.style.removeProperty("display");},{once:true});}</script><script src="../assets/preferencias.js"></script> <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="index, follow" name="robots"/><meta content="Pontos individuais se organizam para mostrar concentração e variação. Dados fictícios e prévia interativa." name="description"/><meta content="#111A24" name="theme-color"/><title>Distribuição de pontos — ChartVid</title><link href="../favicon.svg" rel="icon"/><link href="../assets/publico.css" rel="stylesheet"/> <link href="../manifest.webmanifest" rel="manifest"/> <link href="../assets/offline.css" rel="stylesheet"/> <meta content="strict-origin-when-cross-origin" name="referrer"/> <link href="https://chartvid.com/pt/grafico-beeswarm.html" rel="canonical"/> <link href="https://chartvid.com/pt/grafico-beeswarm.html" hreflang="pt-BR" rel="alternate"/> <link href="https://chartvid.com/en/chart-beeswarm.html" hreflang="en-US" rel="alternate"/> <link href="https://chartvid.com/es/grafico-beeswarm.html" hreflang="es-ES" rel="alternate"/> <link href="https://chartvid.com/pt/grafico-beeswarm.html" hreflang="x-default" rel="alternate"/> <meta content="website" property="og:type"/> <meta content="ChartVid" property="og:site_name"/> <meta content="Distribuição de pontos — ChartVid" property="og:title"/> <meta content="Pontos individuais se organizam para mostrar concentração e variação. Dados fictícios e prévia interativa." property="og:description"/> <meta content="https://chartvid.com/pt/grafico-beeswarm.html" property="og:url"/> <meta content="pt_BR" property="og:locale"/> <meta content="https://chartvid.com/assets/social-pt.png" property="og:image"/> <meta content="1200" property="og:image:width"/> <meta content="630" property="og:image:height"/> <meta content="image/png" property="og:image:type"/> <meta content="ChartVid — gráficos animados gratuitos, sem cadastro" property="og:image:alt"/> <meta content="en_US" property="og:locale:alternate"/> <meta content="es_ES" property="og:locale:alternate"/> <meta content="summary_large_image" name="twitter:card"/> <meta content="Distribuição de pontos — ChartVid" name="twitter:title"/> <meta content="Pontos individuais se organizam para mostrar concentração e variação. Dados fictícios e prévia interativa." name="twitter:description"/> <meta content="https://chartvid.com/assets/social-pt.png" name="twitter:image"/> <meta content="ChartVid — gráficos animados gratuitos, sem cadastro" name="twitter:image:alt"/> <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://chartvid.com/#site","url":"https://chartvid.com/","name":"ChartVid","inLanguage":["pt-BR","en-US","es-ES"]},{"@type":"WebPage","@id":"https://chartvid.com/pt/grafico-beeswarm.html#pagina","url":"https://chartvid.com/pt/grafico-beeswarm.html","name":"Distribuição de pontos — ChartVid","description":"Pontos individuais se organizam para mostrar concentração e variação. Dados fictícios e prévia interativa.","inLanguage":"pt-BR","isPartOf":{"@id":"https://chartvid.com/#site"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://chartvid.com/assets/social-pt.png","width":1200,"height":630},"breadcrumb":{"@id":"https://chartvid.com/pt/grafico-beeswarm.html#trilha"}},{"@type":"BreadcrumbList","@id":"https://chartvid.com/pt/grafico-beeswarm.html#trilha","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://chartvid.com/"},{"@type":"ListItem","position":2,"name":"Galeria","item":"https://chartvid.com/pt/galeria.html"},{"@type":"ListItem","position":3,"name":"Distribuição de pontos — ChartVid","item":"https://chartvid.com/pt/grafico-beeswarm.html"}]}]}</script> </head> <body><a class="atalho-publico" href="#conteudo">Ir para o conteúdo</a><header class="cabecalho"><div class="conteiner navegacao"><a aria-label="ChartVid" class="marca" href="../"><img alt="" height="42" src="../favicon.svg" width="42"/><span class="marca-texto"><span>ChartVid</span><small>TRANSFORME DADOS EM VÍDEOS</small></span></a><div class="acoes-cabecalho"><details class="seletor-idioma"><summary aria-label="Idioma"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="20"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2c-5 5-5 15 0 20M12 2c5 5 5 15 0 20"></path></svg><span>PT</span><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="20"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="lista-idiomas"><a aria-current="page" href="../pt/grafico-beeswarm.html" lang="pt-BR">Português (Brasil)</a><a href="../en/chart-beeswarm.html" lang="en-US">English</a><a href="../es/grafico-beeswarm.html" lang="es-ES">Español</a></div></details><button aria-label="Tema claro" class="botao-icone" hidden="" id="temaPublico" title="Tema claro" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="20"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8"></path></svg></button><a class="botao botao-editor" href="../editor.html#v=1&amp;idioma=pt-BR">Abrir editor<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="20"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button aria-controls="menuPublico" aria-expanded="false" aria-label="Menu" class="botao-icone menu-publico-toggle" id="alternarMenu" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24" width="20"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button></div><nav aria-label="Navegação principal" class="menu-publico" id="menuPublico"><a href="../"><svg aria-hidden="true" class="icone-acao" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"></path></svg>Início</a><a href="galeria.html"><svg aria-hidden="true" class="icone-acao" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect></svg>Galeria</a><a href="documentacao/"><svg aria-hidden="true" class="icone-acao" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6M8 13h8M8 17h6"></path></svg>Documentação</a><a href="widget-guia.html"><svg aria-hidden="true" class="icone-acao" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"></path></svg>Widget</a><a class="menu-editor-mobile" href="../editor.html#v=1&amp;idioma=pt-BR"><svg aria-hidden="true" class="icone-acao" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 20V4m0 16h16M9 16v-5m5 5V6m5 10V9"></path></svg>Abrir editor</a></nav></div></header> <main class="conteiner pagina-artigo pagina-estilo" id="conteudo" tabindex="-1"> <nav aria-label="Voltar à galeria" class="trilha"> <a href="galeria.html">
+   Voltar à galeria
+  </a> </nav> <article class="artigo artigo-estilo"> <div class="estilo-visao-geral"> <section class="cabecalho-estilo"> <p class="rotulo">Comparações e animações</p> <h1 id="tituloEstilo">Distribuição de pontos</h1> <p>Pontos individuais se organizam para mostrar concentração e variação.</p> <div class="acoes"> <a class="botao" href="../editor.html#v=1&amp;idioma=pt-BR&amp;modal=modelos&amp;modelo=beeswarm">
+      Criar gráfico como este
+     </a> </div> </section> <section class="exemplo-estilo"> <h2 id="tituloExemploEstilo">
+     Exemplo interativo
+    </h2> <div class="demonstracao"> <div data-autoplay="false" data-chartvid="dados-estilo" data-idioma="pt-BR" data-imagem="true" data-repetir="true"> <img alt="Distribuição de pontos" height="270" src="../assets/pt/galeria/grafico-beeswarm.webp" width="480"/> </div> </div> </section> </div> <section aria-labelledby="tituloDadosEstilo" class="dados-estilo"> <p>Cada participante representa uma observação individual; os pontos se organizam sem sobreposição para mostrar concentrações. Não interprete como uma amostra estatística real.</p><p class="nota">Dados fictícios para ilustrar o formato; não são estatísticas verificadas.</p><h2 id="tituloDadosEstilo">
+    Dados do exemplo
+   </h2> <details class="dados-demonstracao"> <summary>
+     Consultar dados em tabela
+    </summary> <p>Use unidades e fontes coerentes com o assunto.</p> <div aria-label="Consultar dados em tabela" class="tabela-demonstracao" role="region" tabindex="0"> <table><caption>Dados do modelo demonstrativo, sem criar valores fictícios adicionais.</caption><thead><tr><th scope="col">Participante</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead><tbody><tr><th scope="row">Observação 1</th><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">Observação 2</th><td>1</td><td>1</td><td>3</td><td>6</td></tr><tr><th scope="row">Observação 3</th><td>1</td><td>3</td><td>7</td><td>11</td></tr><tr><th scope="row">Observação 4</th><td>1</td><td>6</td><td>11</td><td>16</td></tr><tr><th scope="row">Observação 5</th><td>3</td><td>9</td><td>15</td><td>21</td></tr><tr><th scope="row">Observação 6</th><td>6</td><td>13</td><td>20</td><td>12</td></tr><tr><th scope="row">Observação 7</th><td>8</td><td>16</td><td>24</td><td>17</td></tr><tr><th scope="row">Observação 8</th><td>10</td><td>19</td><td>28</td><td>22</td></tr><tr><th scope="row">Observação 9</th><td>12</td><td>22</td><td>17</td><td>27</td></tr><tr><th scope="row">Observação 10</th><td>14</td><td>25</td><td>21</td><td>32</td></tr><tr><th scope="row">Observação 11</th><td>17</td><td>29</td><td>26</td><td>23</td></tr><tr><th scope="row">Observação 12</th><td>19</td><td>32</td><td>30</td><td>28</td></tr></tbody></table> </div> <p class="nota">Exibindo apenas 12 linhas da tabela. O projeto no editor contém todos os participantes.</p></details> </section> <section class="personalizar-estilo"> <h2>
+    Sobre este gráfico
+   </h2> <p>Abra o modelo no editor, altere os dados, confirme a prévia e exporte o vídeo, ou incorpore o widget.</p> <div class="acoes"> <a class="botao" href="../editor.html#v=1&amp;idioma=pt-BR&amp;modal=modelos&amp;modelo=beeswarm">
+     Criar gráfico como este
+    </a> <a class="botao-secundario" href="guia.html">
+     Guia de criação
+    </a> </div> </section> <section class="relacionados-estilo"> <h2>Veja outros formatos de comparação</h2> <div class="acoes"><a class="botao-secundario" href="grafico-treemap-hierarquico.html">Treemap hierárquico</a><a class="botao-secundario" href="grafico-escala-cinematografica.html">Comparação cinematográfica de escala</a><a class="botao-secundario" href="grafico-corrida-linhas.html">Corrida de linhas</a><a class="botao-secundario" href="comparacoes-animadas.html">Explorar comparações animadas</a></div> </section> </article> </main> <script id="dados-estilo" type="application/json">{
+  "versao": 2,
+  "configuracoes": {
+    "perfilAnimacao": "automatico",
+    "organizacaoComparacao": "automatico",
+    "ampliarPequenos": true,
+    "linhaBaseComparacao": true,
+    "destacarNovo": true,
+    "legendasSRT": "",
+    "proporcao": "16:9",
+    "largura": 1920,
+    "altura": 1080,
+    "estilo": "beeswarm",
+    "mostrarNomes": true,
+    "ajustarRotulos": "reduzir",
+    "fonteMinima": 80,
+    "mostrarTotal": false,
+    "rotuloTotal": "Total",
+    "escopoTotal": "todos",
+    "gancho": "",
+    "duracaoGancho": 2,
+    "larguraNomes": 30,
+    "tamanhoPosicao": 85,
+    "prefixoPosicao": "",
+    "zerosPosicao": true,
+    "mostrarMedidor": false,
+    "mostrarEixo": false,
+    "decimaisFixos": true,
+    "idiomaNumeros": "pt-BR",
+    "espessuraLinha": 4,
+    "aberturaRosca": 55,
+    "opacidadeArea": 24,
+    "periodosVisiveis": 6,
+    "tamanhoBolhas": 85,
+    "mostrarVariacao": true,
+    "posicoes": 60,
+    "tema": "gradiente",
+    "fundo": "#111B2F",
+    "fundoSecundario": "#213851",
+    "corTexto": "#F7FAFF",
+    "corTextoSecundario": "#B7C8DC",
+    "corGrade": "#526783",
+    "corDestaque": "#FFCC66",
+    "imagemFundo": "",
+    "nomeImagemFundo": "",
+    "opacidadeFundo": 35,
+    "encaixeFundo": "preencher",
+    "imagemLider": false,
+    "opacidadeImagemLider": 20,
+    "tamanhoImagemLider": 75,
+    "posicaoImagemLider": "automatico",
+    "imagemLiderFinal": false,
+    "transicaoImagemLider": "automatico",
+    "duracaoTransicaoImagemLider": 0.65,
+    "encaixeImagemLider": "conter",
+    "alinhamentoVerticalImagemLider": "centro",
+    "zoomImagemLider": 0,
+    "deslocamentoImagemLider": 0,
+    "desfoqueImagemLider": 0,
+    "protecaoImagemLider": 0,
+    "encerramentoVencedor": false,
+    "duracaoEncerramento": 3,
+    "escurecerEncerramento": true,
+    "imagemEncerramento": true,
+    "fonte": "Trebuchet MS",
+    "fonteGooglePersonalizada": "",
+    "fonteValores": "herdar",
+    "transicaoZeros": true,
+    "tamanhoTitulo": 5.1,
+    "tamanhoNome": 4.1,
+    "tamanhoValor": 4.2,
+    "tamanhoPeriodo": 13,
+    "margem": 7,
+    "zonaSegura": "nenhuma",
+    "margemSeguraEsquerda": 5,
+    "margemSeguraDireita": 5,
+    "margemSeguraSuperior": 5,
+    "margemSeguraInferior": 5,
+    "exibirGuiasSeguranca": true,
+    "adaptarDensidade": false,
+    "modoDensidade": "automatico",
+    "tituloDuasLinhas": true,
+    "alturaBarra": 76,
+    "arredondamento": 26,
+    "opacidadeBarra": 95,
+    "tamanhoLogo": 85,
+    "formaLogo": "original",
+    "posicaoNome": "fora",
+    "posicaoValor": "automatico",
+    "alinhamentoTitulo": "esquerda",
+    "mostrarPosicao": true,
+    "mostrarLogos": false,
+    "mostrarValores": true,
+    "mostrarPeriodo": true,
+    "mostrarGrade": true,
+    "mostrarFonte": false,
+    "mostrarProgresso": true,
+    "mostrarLider": false,
+    "mostrarZeros": false,
+    "escala": "dinamica",
+    "maximoEscala": 100,
+    "ordenacao": "decrescente",
+    "titulo": "Distribuição de pontos",
+    "subtitulo": "Pontos individuais se organizam para mostrar concentração e variação.",
+    "fonteDados": "Dados fictícios para demonstração. Não são estatísticas reais.",
+    "marcaDagua": "",
+    "prefixo": "",
+    "sufixo": "",
+    "formatoNumero": "completo",
+    "decimais": 0,
+    "duracao": 24,
+    "pausaInicial": 0.7,
+    "pausaFinal": 1.5,
+    "transicao": 0.8,
+    "interpolacao": "linear",
+    "dadosAusentes": "interpolar",
+    "modoPeriodo": "igual",
+    "modoAno": "continuo",
+    "fps": 30,
+    "formatoVideo": "automatico",
+    "taxaBits": 8,
+    "formatoImagem": "png",
+    "qualidadeImagem": 92,
+    "transparente": false,
+    "audio": "",
+    "nomeAudio": "",
+    "volume": 65,
+    "repetirAudio": true,
+    "suavizarAudio": true
+  },
+  "periodos": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+  ],
+  "participantes": [
+    {
+      "id": "item-0",
+      "nome": "Observação 1",
+      "cor": "#67E8F9",
+      "imagem": "",
+      "valores": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "item-1",
+      "nome": "Observação 2",
+      "cor": "#A3E635",
+      "imagem": "",
+      "valores": [
+        1,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "id": "item-2",
+      "nome": "Observação 3",
+      "cor": "#FACC78",
+      "imagem": "",
+      "valores": [
+        1,
+        3,
+        7,
+        11
+      ]
+    },
+    {
+      "id": "item-3",
+      "nome": "Observação 4",
+      "cor": "#A78BFA",
+      "imagem": "",
+      "valores": [
+        1,
+        6,
+        11,
+        16
+      ]
+    },
+    {
+      "id": "item-4",
+      "nome": "Observação 5",
+      "cor": "#FB7185",
+      "imagem": "",
+      "valores": [
+        3,
+        9,
+        15,
+        21
+      ]
+    },
+    {
+      "id": "item-5",
+      "nome": "Observação 6",
+      "cor": "#60A5FA",
+      "imagem": "",
+      "valores": [
+        6,
+        13,
+        20,
+        12
+      ]
+    },
+    {
+      "id": "item-6",
+      "nome": "Observação 7",
+      "cor": "#34D399",
+      "imagem": "",
+      "valores": [
+        8,
+        16,
+        24,
+        17
+      ]
+    },
+    {
+      "id": "item-7",
+      "nome": "Observação 8",
+      "cor": "#F59E0B",
+      "imagem": "",
+      "valores": [
+        10,
+        19,
+        28,
+        22
+      ]
+    },
+    {
+      "id": "item-8",
+      "nome": "Observação 9",
+      "cor": "#F472B6",
+      "imagem": "",
+      "valores": [
+        12,
+        22,
+        17,
+        27
+      ]
+    },
+    {
+      "id": "item-9",
+      "nome": "Observação 10",
+      "cor": "#B4F985",
+      "imagem": "",
+      "valores": [
+        14,
+        25,
+        21,
+        32
+      ]
+    },
+    {
+      "id": "item-10",
+      "nome": "Observação 11",
+      "cor": "#85F4EA",
+      "imagem": "",
+      "valores": [
+        17,
+        29,
+        26,
+        23
+      ]
+    },
+    {
+      "id": "item-11",
+      "nome": "Observação 12",
+      "cor": "#D8B4FE",
+      "imagem": "",
+      "valores": [
+        19,
+        32,
+        30,
+        28
+      ]
+    },
+    {
+      "id": "item-12",
+      "nome": "Observação 13",
+      "cor": "#67E8F9",
+      "imagem": "",
+      "valores": [
+        21,
+        35,
+        34,
+        33
+      ]
+    },
+    {
+      "id": "item-13",
+      "nome": "Observação 14",
+      "cor": "#A3E635",
+      "imagem": "",
+      "valores": [
+        23,
+        38,
+        38,
+        38
+      ]
+    },
+    {
+      "id": "item-14",
+      "nome": "Observação 15",
+      "cor": "#FACC78",
+      "imagem": "",
+      "valores": [
+        25,
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "id": "item-15",
+      "nome": "Observação 16",
+      "cor": "#A78BFA",
+      "imagem": "",
+      "valores": [
+        28,
+        30,
+        32,
+        34
+      ]
+    },
+    {
+      "id": "item-16",
+      "nome": "Observação 17",
+      "cor": "#FB7185",
+      "imagem": "",
+      "valores": [
+        30,
+        33,
+        36,
+        39
+      ]
+    },
+    {
+      "id": "item-17",
+      "nome": "Observação 18",
+      "cor": "#60A5FA",
+      "imagem": "",
+      "valores": [
+        32,
+        36,
+        40,
+        44
+      ]
+    },
+    {
+      "id": "item-18",
+      "nome": "Observação 19",
+      "cor": "#34D399",
+      "imagem": "",
+      "valores": [
+        34,
+        39,
+        44,
+        49
+      ]
+    },
+    {
+      "id": "item-19",
+      "nome": "Observação 20",
+      "cor": "#F59E0B",
+      "imagem": "",
+      "valores": [
+        36,
+        42,
+        48,
+        54
+      ]
+    },
+    {
+      "id": "item-20",
+      "nome": "Observação 21",
+      "cor": "#F472B6",
+      "imagem": "",
+      "valores": [
+        39,
+        46,
+        53,
+        45
+      ]
+    },
+    {
+      "id": "item-21",
+      "nome": "Observação 22",
+      "cor": "#B4F985",
+      "imagem": "",
+      "valores": [
+        41,
+        49,
+        57,
+        50
+      ]
+    },
+    {
+      "id": "item-22",
+      "nome": "Observação 23",
+      "cor": "#85F4EA",
+      "imagem": "",
+      "valores": [
+        43,
+        52,
+        61,
+        55
+      ]
+    },
+    {
+      "id": "item-23",
+      "nome": "Observação 24",
+      "cor": "#D8B4FE",
+      "imagem": "",
+      "valores": [
+        45,
+        55,
+        50,
+        60
+      ]
+    },
+    {
+      "id": "item-24",
+      "nome": "Observação 25",
+      "cor": "#67E8F9",
+      "imagem": "",
+      "valores": [
+        47,
+        58,
+        54,
+        65
+      ]
+    },
+    {
+      "id": "item-25",
+      "nome": "Observação 26",
+      "cor": "#A3E635",
+      "imagem": "",
+      "valores": [
+        50,
+        62,
+        59,
+        56
+      ]
+    },
+    {
+      "id": "item-26",
+      "nome": "Observação 27",
+      "cor": "#FACC78",
+      "imagem": "",
+      "valores": [
+        52,
+        65,
+        63,
+        61
+      ]
+    },
+    {
+      "id": "item-27",
+      "nome": "Observação 28",
+      "cor": "#A78BFA",
+      "imagem": "",
+      "valores": [
+        54,
+        68,
+        67,
+        66
+      ]
+    },
+    {
+      "id": "item-28",
+      "nome": "Observação 29",
+      "cor": "#FB7185",
+      "imagem": "",
+      "valores": [
+        56,
+        71,
+        71,
+        71
+      ]
+    },
+    {
+      "id": "item-29",
+      "nome": "Observação 30",
+      "cor": "#60A5FA",
+      "imagem": "",
+      "valores": [
+        58,
+        74,
+        75,
+        76
+      ]
+    },
+    {
+      "id": "item-30",
+      "nome": "Observação 31",
+      "cor": "#34D399",
+      "imagem": "",
+      "valores": [
+        61,
+        63,
+        65,
+        67
+      ]
+    },
+    {
+      "id": "item-31",
+      "nome": "Observação 32",
+      "cor": "#F59E0B",
+      "imagem": "",
+      "valores": [
+        63,
+        66,
+        69,
+        72
+      ]
+    },
+    {
+      "id": "item-32",
+      "nome": "Observação 33",
+      "cor": "#F472B6",
+      "imagem": "",
+      "valores": [
+        65,
+        69,
+        73,
+        77
+      ]
+    },
+    {
+      "id": "item-33",
+      "nome": "Observação 34",
+      "cor": "#B4F985",
+      "imagem": "",
+      "valores": [
+        67,
+        72,
+        77,
+        82
+      ]
+    },
+    {
+      "id": "item-34",
+      "nome": "Observação 35",
+      "cor": "#85F4EA",
+      "imagem": "",
+      "valores": [
+        69,
+        75,
+        81,
+        87
+      ]
+    },
+    {
+      "id": "item-35",
+      "nome": "Observação 36",
+      "cor": "#D8B4FE",
+      "imagem": "",
+      "valores": [
+        72,
+        79,
+        86,
+        78
+      ]
+    },
+    {
+      "id": "item-36",
+      "nome": "Observação 37",
+      "cor": "#67E8F9",
+      "imagem": "",
+      "valores": [
+        74,
+        82,
+        90,
+        83
+      ]
+    },
+    {
+      "id": "item-37",
+      "nome": "Observação 38",
+      "cor": "#A3E635",
+      "imagem": "",
+      "valores": [
+        76,
+        85,
+        94,
+        88
+      ]
+    },
+    {
+      "id": "item-38",
+      "nome": "Observação 39",
+      "cor": "#FACC78",
+      "imagem": "",
+      "valores": [
+        78,
+        88,
+        83,
+        93
+      ]
+    },
+    {
+      "id": "item-39",
+      "nome": "Observação 40",
+      "cor": "#A78BFA",
+      "imagem": "",
+      "valores": [
+        80,
+        91,
+        87,
+        98
+      ]
+    },
+    {
+      "id": "item-40",
+      "nome": "Observação 41",
+      "cor": "#FB7185",
+      "imagem": "",
+      "valores": [
+        83,
+        95,
+        92,
+        89
+      ]
+    },
+    {
+      "id": "item-41",
+      "nome": "Observação 42",
+      "cor": "#60A5FA",
+      "imagem": "",
+      "valores": [
+        85,
+        98,
+        96,
+        94
+      ]
+    },
+    {
+      "id": "item-42",
+      "nome": "Observação 43",
+      "cor": "#34D399",
+      "imagem": "",
+      "valores": [
+        87,
+        101,
+        100,
+        99
+      ]
+    },
+    {
+      "id": "item-43",
+      "nome": "Observação 44",
+      "cor": "#F59E0B",
+      "imagem": "",
+      "valores": [
+        89,
+        104,
+        104,
+        104
+      ]
+    },
+    {
+      "id": "item-44",
+      "nome": "Observação 45",
+      "cor": "#F472B6",
+      "imagem": "",
+      "valores": [
+        91,
+        107,
+        108,
+        109
+      ]
+    },
+    {
+      "id": "item-45",
+      "nome": "Observação 46",
+      "cor": "#B4F985",
+      "imagem": "",
+      "valores": [
+        94,
+        96,
+        98,
+        100
+      ]
+    },
+    {
+      "id": "item-46",
+      "nome": "Observação 47",
+      "cor": "#85F4EA",
+      "imagem": "",
+      "valores": [
+        96,
+        99,
+        102,
+        105
+      ]
+    },
+    {
+      "id": "item-47",
+      "nome": "Observação 48",
+      "cor": "#D8B4FE",
+      "imagem": "",
+      "valores": [
+        98,
+        102,
+        106,
+        110
+      ]
+    },
+    {
+      "id": "item-48",
+      "nome": "Observação 49",
+      "cor": "#67E8F9",
+      "imagem": "",
+      "valores": [
+        100,
+        105,
+        110,
+        115
+      ]
+    },
+    {
+      "id": "item-49",
+      "nome": "Observação 50",
+      "cor": "#A3E635",
+      "imagem": "",
+      "valores": [
+        102,
+        108,
+        114,
+        120
+      ]
+    },
+    {
+      "id": "item-50",
+      "nome": "Observação 51",
+      "cor": "#FACC78",
+      "imagem": "",
+      "valores": [
+        105,
+        112,
+        119,
+        111
+      ]
+    },
+    {
+      "id": "item-51",
+      "nome": "Observação 52",
+      "cor": "#A78BFA",
+      "imagem": "",
+      "valores": [
+        107,
+        115,
+        123,
+        116
+      ]
+    },
+    {
+      "id": "item-52",
+      "nome": "Observação 53",
+      "cor": "#FB7185",
+      "imagem": "",
+      "valores": [
+        109,
+        118,
+        127,
+        121
+      ]
+    },
+    {
+      "id": "item-53",
+      "nome": "Observação 54",
+      "cor": "#60A5FA",
+      "imagem": "",
+      "valores": [
+        111,
+        121,
+        116,
+        126
+      ]
+    },
+    {
+      "id": "item-54",
+      "nome": "Observação 55",
+      "cor": "#34D399",
+      "imagem": "",
+      "valores": [
+        113,
+        124,
+        120,
+        131
+      ]
+    },
+    {
+      "id": "item-55",
+      "nome": "Observação 56",
+      "cor": "#F59E0B",
+      "imagem": "",
+      "valores": [
+        116,
+        128,
+        125,
+        122
+      ]
+    },
+    {
+      "id": "item-56",
+      "nome": "Observação 57",
+      "cor": "#F472B6",
+      "imagem": "",
+      "valores": [
+        118,
+        131,
+        129,
+        127
+      ]
+    },
+    {
+      "id": "item-57",
+      "nome": "Observação 58",
+      "cor": "#B4F985",
+      "imagem": "",
+      "valores": [
+        120,
+        134,
+        133,
+        132
+      ]
+    }
+  ]
+}</script> <script defer="" src="../chartvid-widget.js"></script> <script defer="" src="../assets/publico.js"></script> <script defer="" src="../assets/estilo.js"></script> <footer class="rodape"><div class="conteiner rodape-conteudo"><div class="rodape-marca"><a class="marca" href="../"><img alt="" height="30" src="../favicon.svg" width="30"/>ChartVid</a><p>ChartVid · Transforme dados em vídeos</p></div><nav aria-label="Links do rodapé" class="navegacao-rodape"><div class="grupo-rodape"><h2>Criar</h2><a href="../editor.html#v=1&amp;idioma=pt-BR">Abrir editor</a><a href="galeria.html">Galeria</a><a href="../">Início</a></div><div class="grupo-rodape"><h2>Aprender</h2><a href="guia.html">Guia de criação</a><a href="documentacao/">Documentação</a><a href="widget-guia.html">Widget</a></div><div class="grupo-rodape"><h2>Informações</h2><a href="privacidade.html">Privacidade</a><a href="termos.html">Condições de uso</a></div></nav></div></footer><script defer="" src="../assets/offline.js"></script> </body></html> 

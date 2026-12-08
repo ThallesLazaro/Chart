@@ -140,7 +140,7 @@ Ao importar como novo projeto, o editor pode retirar vírgulas finais fora de st
 
 ## Referência de configurações JSON
 
-As 170 propriedades abaixo são as chaves públicas de configuracoes. Os tipos, opções e padrões vêm do motor; as explicações são compartilhadas com o gerador de prompts. As propriedades são opcionais; declare modoDensidade explicitamente para projetos novos. O padrão em memória é mostrado, mas o editor pode escolher outros valores ao aplicar um modelo. Dimensões de presets não são aplicadas automaticamente em todo projeto individual: informe largura e altura coerentes.
+As 172 propriedades abaixo são as chaves públicas de configuracoes. Os tipos, opções e padrões vêm do motor; as explicações são compartilhadas com o gerador de prompts. As propriedades são opcionais; declare modoDensidade explicitamente para projetos novos. O padrão em memória é mostrado, mas o editor pode escolher outros valores ao aplicar um modelo. Dimensões de presets não são aplicadas automaticamente em todo projeto individual: informe largura e altura coerentes.
 
 [Baixar JSON Schema (Draft 2020-12)](https://chartvid.com/schema-projeto.json)
 
@@ -360,6 +360,18 @@ periodoComparacao
 
 Aceita: texto · ≤ 60 chars Padrão: ""
 
+### dadosVisuaisAvancados / velocidadeVisualComparacao
+
+Comparações animadas RC150: dadosVisuaisAvancados é JSON em texto, até 50.000 caracteres, mapeando IDs estáveis de participantes a propriedades opcionais x e tamanho (vetores de um valor não negativo ou null por período) e lat/lon numéricas válidas. Bolhas móveis: valores comuns são Y, x e tamanho tornam os eixos independentes. Mapa de fluxos usa País A → País B nos nomes, omite locais não reconhecidos, e velocidadeVisualComparacao 0,5–3 ajusta apenas o deslocamento visual das partículas, não a série. Sunburst e Treemap usam Grupo / Subgrupo / Item; Chord e Rede usam Origem → Destino; Pirâmide usa Homens/Mulheres com faixa; Cascata identifica reduções com prefixo −. Não inventar coordenadas nem séries ausentes.
+
+dadosVisuaisAvancados
+
+Aceita: texto Padrão: "{}"
+
+velocidadeVisualComparacao
+
+Aceita: número · 0.5 – 3 Padrão: 1
+
 ### perfilAnimacao
 
 perfilAnimacao=automatico (padrão), suave, dinamico, cinematografico, minimalista, instantaneo. Ajusta somente a apresentação: janela de transição de posição (fatores 1/1,25/0,65/1,5/0,5/0, limitada a 4 s), revelação visual de alguns estilos e câmera histórica de linhas/áreas (dinamico/cinematografico, mais de seis períodos). Minimalista e instantaneo removem alguns efeitos decorativos; instantaneo não altera interpolacao nem transforma valores em degraus. Aplicável aos 38 estilos: ritmo de câmera acumulativa e ranking-camera, revelações visuais de rosca, raridades, evolução visual, duelo de atributos, dispersão e campeonato, destaques de bolhas, comparativo, indicadores, cronologia, mapa, calendário e contadores, câmera de crescimento e revelação de empilhadas. Em séries constantes ou com uma única observação, a entrada progressiva apresenta participantes, fatias e cartões sem alterar números, dimensões finais ou escalas. Instantaneo dispensa essa entrada; nos estilos sequenciais a apresentação por etapas continua. Ajuste duração e pausas para evitar longos quadros imóveis. Não inventar valores, modificar escalas ou tratar efeitos como medições.
@@ -510,7 +522,7 @@ Aceita: inteiro · 240 – 7680 · 2 px × n Padrão: 1080
 
 estilo
 
-Aceita: texto · "horizontal" / "vertical" / "lista" / "linhas" / "rosca" / "contador" / "area" / "empilhadas" / "podio" / "bolhas" / "comparativo" / "indicadores" / "cronologia" / "escala-objetos" / "duelo-sequencial" / "ranking-camera" / "revelacao" / "corrida" / "escala-acumulativa" / "raridades" / "evolucao-visual" / "duelo-atributos" / "radar" / "distancias" / "altitude" / "profundidade" / "mosaico" / "piramide" / "pilha-objetos" / "antes-depois" / "dispersao" / "mapa" / "calendario" / "quiz" / "campeonato" / "sankey" / "contadores-simultaneos" / "crescimento" Padrão: "horizontal"
+Aceita: texto · "horizontal" / "vertical" / "lista" / "linhas" / "rosca" / "contador" / "area" / "empilhadas" / "podio" / "bolhas" / "comparativo" / "indicadores" / "cronologia" / "escala-objetos" / "duelo-sequencial" / "ranking-camera" / "revelacao" / "corrida" / "escala-acumulativa" / "raridades" / "evolucao-visual" / "duelo-atributos" / "radar" / "distancias" / "altitude" / "profundidade" / "mosaico" / "piramide" / "pilha-objetos" / "antes-depois" / "dispersao" / "mapa" / "calendario" / "quiz" / "campeonato" / "sankey" / "contadores-simultaneos" / "crescimento" / "corrida-linhas" / "bolhas-moveis" / "espiral-temporal" / "mapa-fluxos" / "waffle" / "piramide-populacional" / "streamgraph" / "sunburst" / "chord" / "rede" / "waterfall" / "beeswarm" / "treemap-hierarquico" / "escala-cinematografica" Padrão: "horizontal"
 
 posicoes
 
@@ -1112,9 +1124,9 @@ proporcao, largura, altura, fps, formatoVideo, taxaBits, audio, nomeAudio, volum
 
 ## Escolha o gráfico adequado
 
-Barras e colunas mostram mudanças de classificação. Linhas e áreas mostram evolução histórica. Pódios destacam três posições; bolhas representam valores por área. Roscas e colunas empilhadas só fazem sentido para parcelas comparáveis de um total. Há 38 tipos de gráficos e 44 modelos demonstrativos editáveis.
+Barras e colunas mostram mudanças de classificação. Linhas e áreas mostram evolução histórica. Pódios destacam três posições; bolhas representam valores por área. Roscas e colunas empilhadas só fazem sentido para parcelas comparáveis de um total. Há 52 tipos de gráficos e 58 modelos demonstrativos editáveis.
 
-## Referência dos 38 tipos de gráfico
+## Referência dos 52 tipos de gráfico
 
 Cada página explica a estrutura dos dados, a aplicação do estilo e suas limitações, com um exemplo do próprio editor. O identificador mostrado é o valor público de configuracoes.estilo, independentemente do idioma.
 
@@ -1193,6 +1205,34 @@ Cada página explica a estrutura dos dados, a aplicação do estilo e suas limit
 - [Contadores simultâneos](https://chartvid.com/pt/grafico-contadores-simultaneos.html) contadores-simultaneos Acompanhe várias contagens na mesma composição. Use uma unidade consistente e períodos alinhados.
 
 - [Evolução e crescimento](https://chartvid.com/pt/grafico-crescimento.html) crescimento Acompanhe mudanças de magnitude ao longo dos períodos. Identifique simulações e não trate projeções como observações.
+
+- [Corrida de linhas](https://chartvid.com/pt/grafico-corrida-linhas.html) corrida-linhas A disputa de posições acontece em linhas que evoluem ao longo do tempo. Dados fictícios e prévia interativa.
+
+- [Bolhas em movimento](https://chartvid.com/pt/grafico-bolhas-moveis.html) bolhas-moveis As bolhas mudam de posição, dimensão e valor em cada período. Dados fictícios e prévia interativa.
+
+- [Espiral temporal](https://chartvid.com/pt/grafico-espiral-temporal.html) espiral-temporal Uma evolução circular revela mudanças ao longo dos períodos. Dados fictícios e prévia interativa.
+
+- [Mapa de fluxos](https://chartvid.com/pt/grafico-mapa-fluxos.html) mapa-fluxos Rotas entre países reconhecíveis, com partículas animadas sobre o mapa. Dados fictícios e prévia interativa.
+
+- [Mosaico waffle](https://chartvid.com/pt/grafico-waffle.html) waffle Uma grade de 100 células compara partes de um mesmo total. Dados fictícios e prévia interativa.
+
+- [Pirâmide populacional](https://chartvid.com/pt/grafico-piramide-populacional.html) piramide-populacional Faixas de idade são mostradas em barras espelhadas para dois grupos. Dados fictícios e prévia interativa.
+
+- [Rio de dados (streamgraph)](https://chartvid.com/pt/grafico-streamgraph.html) streamgraph Camadas onduladas destacam mudanças de volume entre categorias. Dados fictícios e prévia interativa.
+
+- [Hierarquia circular (sunburst)](https://chartvid.com/pt/grafico-sunburst.html) sunburst Anéis mostram categorias e subcategorias ao redor de um centro. Dados fictícios e prévia interativa.
+
+- [Conexões circulares (chord)](https://chartvid.com/pt/grafico-chord.html) chord Ligações curvadas mostram relações entre diferentes grupos. Dados fictícios e prévia interativa.
+
+- [Rede de conexões](https://chartvid.com/pt/grafico-rede.html) rede Nós e ligações revelam as conexões de uma rede. Dados fictícios e prévia interativa.
+
+- [Cascata de valores](https://chartvid.com/pt/grafico-waterfall.html) waterfall Acréscimos e reduções constroem um saldo final. Dados fictícios e prévia interativa.
+
+- [Distribuição de pontos](https://chartvid.com/pt/grafico-beeswarm.html) beeswarm Pontos individuais se organizam para mostrar concentração e variação. Dados fictícios e prévia interativa.
+
+- [Treemap hierárquico](https://chartvid.com/pt/grafico-treemap-hierarquico.html) treemap-hierarquico Retângulos aninhados representam quantidades de grupos e subgrupos. Dados fictícios e prévia interativa.
+
+- [Comparação cinematográfica de escala](https://chartvid.com/pt/grafico-escala-cinematografica.html) escala-cinematografica Objetos proporcionais entram em cena com câmera deslizante. Dados fictícios e prévia interativa.
 
 ## Estilos com estruturas especiais
 
