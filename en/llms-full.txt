@@ -1124,7 +1124,9 @@ proporcao, largura, altura, fps, formatoVideo, taxaBits, audio, nomeAudio, volum
 
 ## Choose the right chart
 
-Bars and columns show changing rankings. Lines and areas show historical trends. Podiums highlight three positions; bubbles encode values by area. Size comparison uses linear dimensions and proportional camera movement; value duels compare magnitudes in pairs. Both use the first data column. Donut and stacked charts require comparable parts of a total. There are 38 chart types and 44 editable demonstration templates.
+Bars and columns show changing rankings. Lines and areas show historical trends. Podiums highlight three positions; bubbles encode values by area. Size comparison uses linear dimensions and proportional camera movement; value duels compare magnitudes in pairs. Both use the first data column. Donut and stacked charts require comparable parts of a total. There are 52 chart and animated-comparison types, including 14 new formats, and 58 editable demonstration templates.
+
+In the editor, open Visual → Format and chart → Chart type to choose by preview image. A selection changes the project only after you confirm Apply chart type.
 
 ## Reference for all 52 chart types
 

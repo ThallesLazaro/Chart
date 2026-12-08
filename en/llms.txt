@@ -6,7 +6,7 @@ The editor does not research or verify data itself; it prepares prompts for manu
 
 ## Creation and editing
 
-Charts: 52 styles including rankings, time series, comparisons, maps, quizzes and flows. Import CSV, TSV or JSON; edit and update data, images and composition; organize projects and scenes in local storage. Export videos, images and JSON depending on browser support. Technical table budget: P×T + 100×(P+T) ≤ 1,000,000, where P is participants and T is periods; for sequences, add each table cost and 2,000 per scene. Duration up to 47,721 s due to the MP4 time range; export depends on the device. Use null for unknown observations, zero only when confirmed. JSON v2 has 172 optional settings; key names do not change across languages.
+Charts and animated comparisons: 52 types, including 14 new formats; 58 editable templates. Rankings, time series, maps, quizzes and flows. Import CSV, TSV or JSON; edit and update data, images and composition; organize projects and scenes in local storage. Export videos, images and JSON depending on browser support. Technical table budget: P×T + 100×(P+T) ≤ 1,000,000, where P is participants and T is periods; for sequences, add each table cost and 2,000 per scene. Duration up to 47,721 s due to the MP4 time range; export depends on the device. Use null for unknown observations, zero only when confirmed. JSON v2 has 172 optional settings; key names do not change across languages.
 
 ## Complete documentation
 - [pt-BR](https://chartvid.com/pt/documentacao/) · [ChartVid](https://chartvid.com/) · [llms.txt](https://chartvid.com/llms.txt)

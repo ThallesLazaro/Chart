@@ -1124,7 +1124,9 @@ proporcao, largura, altura, fps, formatoVideo, taxaBits, audio, nomeAudio, volum
 
 ## Elige el gráfico adecuado
 
-Las barras y columnas muestran cambios en la clasificación. Las líneas y áreas muestran tendencias históricas. Los podios destacan tres posiciones y las burbujas representan valores por área. La comparación de tamaños usa dimensiones lineales y cámara proporcional; los duelos comparan magnitudes por parejas. Ambos usan la primera columna. Los gráficos de anillo y apilados requieren partes comparables de un total. Hay 52 tipos de gráficos y 58 plantillas de demostración editables.
+Las barras y columnas muestran cambios en la clasificación. Las líneas y áreas muestran tendencias históricas. Los podios destacan tres posiciones y las burbujas representan valores por área. La comparación de tamaños usa dimensiones lineales y cámara proporcional; los duelos comparan magnitudes por parejas. Ambos usan la primera columna. Los gráficos de anillo y apilados requieren partes comparables de un total. Hay 52 tipos de gráficos y comparaciones animadas (14 formatos nuevos) y 58 plantillas de demostración editables.
+
+En el editor, abre Aspecto → Formato y gráfico → Tipo de gráfico para elegir mediante imágenes. La selección solo modifica el proyecto al confirmar Aplicar tipo de gráfico.
 
 ## Referencia de los 52 tipos de gráfico
 

@@ -1124,7 +1124,9 @@ proporcao, largura, altura, fps, formatoVideo, taxaBits, audio, nomeAudio, volum
 
 ## Escolha o gráfico adequado
 
-Barras e colunas mostram mudanças de classificação. Linhas e áreas mostram evolução histórica. Pódios destacam três posições; bolhas representam valores por área. Roscas e colunas empilhadas só fazem sentido para parcelas comparáveis de um total. Há 52 tipos de gráficos e 58 modelos demonstrativos editáveis.
+Barras e colunas mostram mudanças de classificação. Linhas e áreas mostram evolução histórica. Pódios destacam três posições; bolhas representam valores por área. Roscas e colunas empilhadas só fazem sentido para parcelas comparáveis de um total. Há 52 tipos de gráficos e comparações animadas (14 novos formatos) e 58 modelos demonstrativos editáveis.
+
+No editor, abra Visual → Formato e gráfico → Tipo de gráfico para escolher pela imagem. A seleção só altera o projeto após clicar em Aplicar tipo de gráfico.
 
 ## Referência dos 52 tipos de gráfico
 
