@@ -884,6 +884,21 @@
             "original"
           ]
         },
+        "modoImagemComparacao": {
+          "type": "string",
+          "default": "padrao",
+          "enum": [
+            "padrao",
+            "destaque",
+            "proporcional"
+          ]
+        },
+        "tamanhoImagemComparacao": {
+          "type": "number",
+          "default": 100,
+          "minimum": 35,
+          "maximum": 140
+        },
         "posicaoImagemColuna": {
           "type": "string",
           "default": "padrao",

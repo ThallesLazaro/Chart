@@ -140,9 +140,21 @@ Ao importar como novo projeto, o editor pode retirar vírgulas finais fora de st
 
 ## Referência de configurações JSON
 
-As 172 propriedades abaixo são as chaves públicas de configuracoes. Os tipos, opções e padrões vêm do motor; as explicações são compartilhadas com o gerador de prompts. As propriedades são opcionais; declare modoDensidade explicitamente para projetos novos. O padrão em memória é mostrado, mas o editor pode escolher outros valores ao aplicar um modelo. Dimensões de presets não são aplicadas automaticamente em todo projeto individual: informe largura e altura coerentes.
+As 174 propriedades abaixo são as chaves públicas de configuracoes. Os tipos, opções e padrões vêm do motor; as explicações são compartilhadas com o gerador de prompts. As propriedades são opcionais; declare modoDensidade explicitamente para projetos novos. O padrão em memória é mostrado, mas o editor pode escolher outros valores ao aplicar um modelo. Dimensões de presets não são aplicadas automaticamente em todo projeto individual: informe largura e altura coerentes.
 
 [Baixar JSON Schema (Draft 2020-12)](https://chartvid.com/schema-projeto.json)
+
+### modoImagemComparacao / tamanhoImagemComparacao
+
+RC155: modoImagemComparacao=padrao mantém o desenho anterior sem imagens nesses novos estilos; destaque mostra imagens identificativas em escala-cinematografica, bolhas-moveis, contadores-simultaneos, piramide, mosaico e raridades. Só escala-cinematografica aceita proporcional: altura linear da silhueta acompanha valor positivo na mesma escala, alinhada ao chão; exige medidas de ALTURA na mesma unidade e silhuetas inteiras sem bordas transparentes extras. Use mostrarLogos=true e participantes.imagem com URL HTTPS (CORS) ou dados incorporados. tamanhoImagemComparacao=35–140% ajusta todas as figuras sem alterar a relação proporcional dos valores; não infere pesos, áreas nem alturas a partir de fotografias. Dados e fontes verificáveis em fonteDados; layouts e projetos anteriores preservados.
+
+modoImagemComparacao
+
+Aceita: texto · "padrao" / "destaque" / "proporcional" Padrão: "padrao"
+
+tamanhoImagemComparacao
+
+Aceita: número · 35 – 140 Padrão: 100
 
 ### marcaPessoalAtiva / tipoMarcaPessoal / textoMarcaPessoal / imagemMarcaPessoal / posicaoMarcaPessoal / marcaPessoalX / marcaPessoalY / tamanhoMarcaPessoal / opacidadeMarcaPessoal / rotacaoMarcaPessoal / corMarcaPessoal / movimentoMarcaPessoal / velocidadeMarcaPessoal
 
@@ -1124,7 +1136,7 @@ proporcao, largura, altura, fps, formatoVideo, taxaBits, audio, nomeAudio, volum
 
 ## Escolha o gráfico adequado
 
-Barras e colunas mostram mudanças de classificação. Linhas e áreas mostram evolução histórica. Pódios destacam três posições; bolhas representam valores por área. Roscas e colunas empilhadas só fazem sentido para parcelas comparáveis de um total. Há 52 tipos de gráficos e comparações animadas (14 novos formatos) e 58 modelos demonstrativos editáveis.
+Barras e colunas mostram mudanças de classificação. Linhas e áreas mostram evolução histórica. Pódios destacam três posições; bolhas representam valores por área. Roscas e colunas empilhadas só fazem sentido para parcelas comparáveis de um total. Há 52 tipos de gráficos e comparações animadas (14 novos formatos) e 59 modelos demonstrativos editáveis.
 
 No editor, abra Visual → Formato e gráfico → Tipo de gráfico para escolher pela imagem. A seleção só altera o projeto após clicar em Aplicar tipo de gráfico.
 
@@ -1323,6 +1335,8 @@ Em Mídia, ative Imagem do líder nos estilos compatíveis. Combine esquerda, ce
 No modal de imagem do participante, pesquise no Google Imagens, cole com Ctrl+V ou selecione um arquivo. O editor recorta margens totalmente transparentes e incorpora a imagem em PNG ou WebP, preservando a URL de origem quando conhecida. Imagens remotas bloqueadas por CORS podem exigir um arquivo local. Em Dados do gráfico → Mais, Revisar dados com IA gera um prompt sem Base64, para conferir fontes ou acrescentar períodos. Confira as mudanças antes de aplicar; imagens com a mesma URL são mantidas. Em Visual, Melhorar estilo aplica ajustes recomendados sem substituir os dados.
 
 SVG incorporado em JSON ou colado como código: somente formas estáticas, atributos de apresentação e referências locais (#id). Scripts, eventos, animações SVG, CSS embutido e referências externas são recusados. Use PNG/WebP para SVGs mais complexos. Imagens remotas HTTPS exigem CORS e podem revelar o endereço IP ao provedor; a política sem Referer não torna a solicitação anônima.
+
+RC155 — Imagens de comparação: em Visual → Imagens para comparação, escolha Padrão para manter a apresentação anterior ou Destaque para associar imagens de participantes a Escala cinematográfica, Bolhas em movimento, Contadores simultâneos, Pirâmide, Mosaico e Raridades. Somente Escala cinematográfica oferece Silhuetas com altura proporcional ao valor: use uma unidade física de altura comum, silhuetas inteiras alinhadas na mesma base e fundo transparente recortado. Não use proporção de imagem para massa, população, desempenho, pontuação ou área. O ajuste Tamanho das imagens aplica o mesmo fator a todas as silhuetas; imagens de identificação não medem o valor. O modelo ilustrativo de animais terrestres está em Modelos, no editor. Confira dados e direitos das imagens antes de publicar.
 
 ## Pesquisa de imagens e colagem de JSON
 

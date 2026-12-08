@@ -140,9 +140,21 @@ Al importar como proyecto nuevo, el editor puede quitar comas finales fuera de c
 
 ## Referencia de configuración JSON
 
-Las 172 propiedades siguientes son las claves públicas de configuracoes. Los tipos, opciones y valores predeterminados proceden del motor; las explicaciones se comparten con el generador de prompts. Las propiedades son opcionales; declara modoDensidade explícitamente para proyectos nuevos. Se muestra el valor inicial en memoria, pero las plantillas pueden elegir otros valores. Las dimensiones de un formato no se aplican automáticamente a todos los proyectos individuales: indica largura y altura coherentes.
+Las 174 propiedades siguientes son las claves públicas de configuracoes. Los tipos, opciones y valores predeterminados proceden del motor; las explicaciones se comparten con el generador de prompts. Las propiedades son opcionales; declara modoDensidade explícitamente para proyectos nuevos. Se muestra el valor inicial en memoria, pero las plantillas pueden elegir otros valores. Las dimensiones de un formato no se aplican automáticamente a todos los proyectos individuales: indica largura y altura coherentes.
 
 [Descargar JSON Schema (Draft 2020-12)](https://chartvid.com/schema-projeto.json)
+
+### modoImagemComparacao / tamanhoImagemComparacao
+
+RC155: modoImagemComparacao=padrao conserva el diseño antiguo sin imágenes en los seis estilos. destaque muestra imágenes identificativas en escala-cinematografica, bolhas-moveis, contadores-simultaneos, piramide, mosaico y raridades. Solo escala-cinematografica permite proporcional: la altura de la silueta corresponde al valor positivo de ALTURA en la misma escala y línea de suelo; una unidad común, siluetas completas sin márgenes transparentes y medios autorizados. Requiere mostrarLogos=true. tamanhoImagemComparacao=35–140% aplica un factor común sin cambiar la relación entre alturas; la imagen no mide masa ni área. Anota fuentes verificadas en fonteDados; conserva proyectos anteriores.
+
+modoImagemComparacao
+
+Admite: texto · "padrao" / "destaque" / "proporcional" Predeterminado: "padrao"
+
+tamanhoImagemComparacao
+
+Admite: número · 35 – 140 Predeterminado: 100
 
 ### marcaPessoalAtiva / tipoMarcaPessoal / textoMarcaPessoal / imagemMarcaPessoal / posicaoMarcaPessoal / marcaPessoalX / marcaPessoalY / tamanhoMarcaPessoal / opacidadeMarcaPessoal / rotacaoMarcaPessoal / corMarcaPessoal / movimentoMarcaPessoal / velocidadeMarcaPessoal
 
@@ -1124,7 +1136,7 @@ proporcao, largura, altura, fps, formatoVideo, taxaBits, audio, nomeAudio, volum
 
 ## Elige el gráfico adecuado
 
-Las barras y columnas muestran cambios en la clasificación. Las líneas y áreas muestran tendencias históricas. Los podios destacan tres posiciones y las burbujas representan valores por área. La comparación de tamaños usa dimensiones lineales y cámara proporcional; los duelos comparan magnitudes por parejas. Ambos usan la primera columna. Los gráficos de anillo y apilados requieren partes comparables de un total. Hay 52 tipos de gráficos y comparaciones animadas (14 formatos nuevos) y 58 plantillas de demostración editables.
+Las barras y columnas muestran cambios en la clasificación. Las líneas y áreas muestran tendencias históricas. Los podios destacan tres posiciones y las burbujas representan valores por área. La comparación de tamaños usa dimensiones lineales y cámara proporcional; los duelos comparan magnitudes por parejas. Ambos usan la primera columna. Los gráficos de anillo y apilados requieren partes comparables de un total. Hay 52 tipos de gráficos y comparaciones animadas (14 formatos nuevos) y 59 plantillas de demostración editables.
 
 En el editor, abre Aspecto → Formato y gráfico → Tipo de gráfico para elegir mediante imágenes. La selección solo modifica el proyecto al confirmar Aplicar tipo de gráfico.
 
@@ -1323,6 +1335,8 @@ En Multimedia, activa Imagen del líder en estilos compatibles. Combina izquierd
 En el diálogo de imagen del participante, busca en Google Imágenes, pega con Ctrl+V o elige un archivo. El editor recorta márgenes totalmente transparentes e incorpora la imagen en PNG o WebP, conservando la URL original cuando se conoce. Las imágenes remotas bloqueadas por CORS pueden requerir un archivo local. En Datos del gráfico → Más, Revisar datos con IA genera un prompt sin Base64 para verificar fuentes o añadir períodos. Comprueba los cambios antes de aplicar; las imágenes con la misma URL se conservan. En Visual, Mejorar estilo aplica ajustes recomendados sin sustituir los datos.
 
 SVG incorporado en JSON o pegado como código: solo formas estáticas, atributos de presentación y referencias locales (#id). Se rechazan scripts, eventos, animaciones SVG, CSS incorporado y referencias externas. Usa PNG/WebP para SVG más complejos. Las imágenes HTTPS remotas requieren CORS y pueden revelar tu dirección IP al proveedor; la política sin Referer no vuelve anónima la solicitud.
+
+RC155 — Imágenes de comparación: en Visual → Imágenes para comparaciones, selecciona Original para conservar el diseño anterior o Identificación para Escala cinematográfica, Burbujas móviles, Contadores simultáneos, Pirámide de niveles, Mosaico y Rarezas. Solo Escala cinematográfica admite Siluetas con altura proporcional al valor: utiliza alturas físicas positivas en una unidad común, siluetas enteras transparentes sin márgenes y una línea de suelo compartida. No representes masa, población, poder o área con la altura de fotografías. Tamaño de imágenes aplica un mismo factor sin cambiar proporciones relativas; las imágenes identificativas no son datos. El modelo de animales usa valores ilustrativos. Comprueba fuentes y permisos.
 
 ## Búsqueda de imágenes y pegado de JSON
 
