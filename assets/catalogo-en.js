@@ -1321,9 +1321,9 @@ window.ChartVidCatalogo =[
 "id": 6,
 "estilo": "horizontal",
 "categoria": "educacao",
-"nome": "Population by region",
-"descricao": "Bars · education and geography",
-"real": false,
+"nome": "Population of Brazil by region · 2022 Census",
+"descricao": "IBGE · 2022 Census · five regions, residents",
+"real": true,
 "projeto":{
 "versao": 2,
 "configuracoes":{
@@ -1359,7 +1359,7 @@ window.ChartVidCatalogo =[
 "periodosVisiveis": 6,
 "tamanhoBolhas": 85,
 "mostrarVariacao": true,
-"posicoes": 8,
+"posicoes": 5,
 "tema": "solido",
 "fundo": "#ffffff",
 "fundoSecundario": "#eeeeee",
@@ -1415,7 +1415,7 @@ window.ChartVidCatalogo =[
 "posicaoValor": "automatico",
 "alinhamentoTitulo": "esquerda",
 "mostrarPosicao": true,
-"mostrarLogos": true,
+"mostrarLogos": false,
 "mostrarValores": true,
 "mostrarPeriodo": true,
 "mostrarGrade": true,
@@ -1426,14 +1426,14 @@ window.ChartVidCatalogo =[
 "escala": "dinamica",
 "maximoEscala": 100,
 "ordenacao": "decrescente",
-"titulo": "Population by region",
-"subtitulo": "Bars · education and geography",
-"fonteDados": "Fictional demo data",
+"titulo": "Population of Brazil by region · 2022 Census",
+"subtitulo": "IBGE · 2022 Census · five regions, residents",
+"fonteDados": "IBGE, Censo Demografico 2022, populacao residente por Grandes Regioes, resultados da 2a apuracao divulgados em 22/12/2023; https://agenciagov.ebc.com.br/noticias/202403/censo-2022-informacoes-de-populacao-e-domicilios-por-setores-censitarios-auxiliam-gestao-publica",
 "marcaDagua": "",
 "prefixo": "",
-"sufixo": " thousand",
+"sufixo": "",
 "formatoNumero": "completo",
-"decimais": 1,
+"decimais": 0,
 "duracao": 20,
 "pausaInicial": 0.7,
 "pausaFinal": 1.5,
@@ -1455,68 +1455,52 @@ window.ChartVidCatalogo =[
 "suavizarAudio": true
 },
 "periodos":[
-"2000",
-"2005",
-"2010",
-"2015",
-"2020",
-"2025"
+"2022"
 ],
 "participantes":[
 {
 "id": "item-0",
-"nome": "Region A",
+"nome": "North",
 "cor": "#38bdf8",
 "imagem": "",
 "valores":[
-39,
-99,
-147,
-182,
-216,
-260
+17354884
 ]
 },
 {
 "id": "item-1",
-"nome": "Region B",
-"cor": "#f97365",
+"nome": "Northeast",
+"cor": "#f8b56d",
 "imagem": "",
 "valores":[
-72,
-124,
-175,
-236,
-310,
-388
+54658515
 ]
 },
 {
 "id": "item-2",
-"nome": "Region C",
-"cor": "#a78bfa",
+"nome": "Southeast",
+"cor": "#8b84f1",
 "imagem": "",
 "valores":[
-66,
-76,
-99,
-126,
-144,
-148
+84840113
 ]
 },
 {
 "id": "item-3",
-"nome": "Region D",
-"cor": "#34d399",
+"nome": "South",
+"cor": "#42d6bb",
 "imagem": "",
 "valores":[
-92,
-136,
-171,
-192,
-208,
-231
+29937706
+]
+},
+{
+"id": "item-4",
+"nome": "Central-West",
+"cor": "#f47cab",
+"imagem": "",
+"valores":[
+16289538
 ]
 }
 ]
