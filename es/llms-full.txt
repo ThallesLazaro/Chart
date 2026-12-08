@@ -1376,6 +1376,8 @@ Imágenes transparentes y residuos suaves: Automático busca restos tenues aleja
 
 Usa la preparación de participantes o la importación de imágenes por lotes en la tabla para asociar archivos por nombre o ID, revisar coincidencias y colores. La extracción local sugiere uno o dos colores sin sustituir los existentes antes de confirmar. Los selectores de imágenes de participantes y fondos permiten elegir archivos, pegar y buscar externamente. Si el móvil proporciona una imagen opaca, descarga el archivo original para conservar la transparencia.
 
+Los diálogos de edición e importación por lotes comparten espaciado, zonas táctiles accesibles y un único desplazamiento vertical. La extracción de colores y la importación muestran progreso por imagen; las paletas solo se pueden aplicar al terminar el análisis. Los errores de archivos y decodificacion siguen visibles al finalizar. El filtro Con imagen incluye URL externas, que pueden requerir CORS o conexión para mostrarse. Se conservan los ID, el JSON y Deshacer.
+
 ## Personalizar en el móvil
 
 En pantallas compactas, Datos, Personalizar, Vista previa y Exportar muestran una tarea a la vez, con navegación accesible. En pantallas anchas, la vista previa y los ajustes siguen uno al lado del otro, con los datos debajo. Cambiar de tarea conserva los mismos controles y la misma vista previa. La vista previa flotante reutiliza el vídeo del editor: toca para reproducir o pausar, arrastra para mover y pellizca con dos dedos para cambiar el tamaño. La zona segura de redes sociales es opcional y está desactivada por defecto en proyectos nuevos, incluso en 9:16. El editor evita la actualización al tirar hacia abajo en navegadores compatibles sin impedir el desplazamiento normal; algunos Safari tienen límites para gestos del sistema. Las acciones secundarias pasan al menú desplegable Más opciones cuando falta espacio. El menú se superpone al editor sin desplazar la tabla; pulsa Esc o haz clic fuera para cerrarlo.
@@ -1392,6 +1394,10 @@ En la biblioteca de modelos, Población de Brasil por región — Censo 2022 uti
 
 En RC156-J, el modelo Los 5 estados más poblados de Brasil — Censo 2022 incluye São Paulo (44.411.238), Minas Gerais (20.539.989), Río de Janeiro (16.055.174), Bahía (14.141.626) y Paraná (11.444.380). Son cifras de la segunda publicación del IBGE (22/12/2023), para un único período 2022, sin series temporales ficticias. En las bibliotecas de modelos y proyectos, Buscar y Limpiar filtros aparecen juntos; Seleccionar visibles y Desmarcar todo comparten un mismo diseño en las herramientas por lotes.
 
+La plantilla Brasil urbano y rural — Censo 2022 utiliza cifras verificadas del IBGE: 177.508.417 residentes urbanos y 25.572.339 rurales (aproximadamente 87,4% y 12,6%). Es una instantánea de 2022, no una serie temporal. Fuente: https://www.ibge.gov.br/panorama/recursos.html.
+
+El modelo Áreas apiladas — Brasil urbano y rural usa nueve censos entre 1940 y 2022 de la Tabla 4 del IBGE, sin inventar mediciones anuales. En 1940/1950 se contabiliza la población presente; en censos posteriores, la población residente. Fonte: [IBGE, Censo 2022, Tabela 4](https://www.ibge.gov.br/biblioteca/visualizacao/livros/liv102138.pdf#page=97) .
+
 En Plantillas de vídeo, combina búsqueda, finalidad y tipo de gráfico. Limpiar filtros restaura el catálogo y el foco en la búsqueda. Las etiquetas distinguen datos reales y ficticios; una miniatura no disponible no impide usar Ver animación. Abrir una vista previa no sustituye el proyecto. Usar plantilla sigue requiriendo confirmación y se puede deshacer.
 
 ## Videos con varias escenas
@@ -1403,6 +1409,8 @@ En Escenas del vídeo, el resumen muestra cantidad, duración total y estado del
 ## Subtítulos, voz y varios vídeos
 
 En Medios, importa subtítulos SRT o combina una voz grabada con la pista actual. Los tiempos de subtítulos son locales a cada escena. En Exportación, Exportar en lote procesa hasta cinco proyectos JSON uno por uno. Permite varias descargas en el navegador. No hay transcripción ni generación automática de voz.
+
+Subtítulos, Narración y música y Señales sonoras comparten espaciado, avisos y controles. La selección del fragmento y Actualizar fragmentos se agrupan cuando hay espacio, y la grabación y la reproducción siguen accesibles en móviles.
 
 En Multimedia > Banda sonora > Música gratuita, abre las bibliotecas de YouTube, Pixabay y Mixkit. Los enlaces se abren en otra pestaña y requieren internet. Comprueba la licencia de cada pista, las plataformas permitidas y los créditos exigidos; gratis no significa libre de derechos de autor. Descarga una pista autorizada e impórtala con Elegir. No se descarga música automáticamente.
 
@@ -1423,6 +1431,8 @@ El nombre interno en la biblioteca es independiente del título que se muestra e
 ## Antes de exportar
 
 En Exportar, usa la verificación previa para revisar medios, fuentes, códecs, tamaño estimado, movimiento y legibilidad. La prueba del dispositivo ofrece recomendaciones y una estimación de tiempo cuando existe una muestra de codificación aplicable. Estas evaluaciones locales no modifican el proyecto automáticamente; revisa la vista previa y el vídeo final.
+
+Diagnóstico de imágenes, Verificación previa a la exportación y Prueba de rendimiento muestran progreso, cancelación y estado con un diseño coherente y un desplazamiento principal. Las pruebas no modifican el proyecto por sí solas.
 
 ## Exporta y revisa
 

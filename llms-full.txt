@@ -1376,6 +1376,8 @@ Imagens transparentes e resíduos suaves: modo Automático procura manchas trans
 
 Na tabela, use Preparar participantes ou Importar imagens em lote para associar arquivos por nome ou ID, conferir correspondências e revisar as cores. A extração local sugere uma ou duas cores, sem substituir as atuais antes da confirmação. Nos seletores de imagem do participante e do fundo, use Escolher arquivo, Colar imagem ou a pesquisa externa. Se o celular fornecer uma imagem opaca, baixe o arquivo original para preservar a transparência.
 
+Nos modais de edição e importação em lote, os controles compartilham espaçamentos, alvos de toque e uma única rolagem vertical. A extração de cores e a importação apresentam progresso real por imagem; a aplicação de paletas aguarda o processamento terminar. Erros de arquivo ou decodificação permanecem visíveis depois de encerrar o carregamento. O filtro Com imagem inclui também links externos; essas imagens podem exigir CORS ou conectividade para exibir. Os IDs, o formato JSON e as operações de Desfazer permanecem inalterados.
+
 ## Personalizar no celular
 
 Em telas compactas, Dados, Personalizar, Prévia e Exportar mostram uma tarefa por vez, com navegação acessível. Em telas amplas, prévia e configurações continuam lado a lado, com os dados abaixo. Trocar de tarefa preserva os mesmos controles e a mesma prévia. A prévia flutuante reutiliza o vídeo do editor: toque para reproduzir ou pausar, arraste para mover e use dois dedos para redimensionar. A área segura de redes sociais é opcional e vem desativada nos projetos novos, inclusive em 9:16. O editor bloqueia a atualização da página ao puxar para baixo nos navegadores compatíveis, preservando a rolagem normal; gestos do sistema em versões de Safari podem ter restrições. Ações secundárias ficam no menu suspenso Mais opções quando falta espaço. O menu se sobrepõe ao editor sem deslocar a tabela; pressione Esc ou clique fora para fechar.
@@ -1392,6 +1394,10 @@ Na biblioteca de modelos, População do Brasil por região — Censo 2022 usa o
 
 Na RC156-J, o modelo Top 5 estados mais populosos — Censo 2022 traz São Paulo (44.411.238), Minas Gerais (20.539.989), Rio de Janeiro (16.055.174), Bahia (14.141.626) e Paraná (11.444.380). São valores da segunda apuração do IBGE publicada em 22/12/2023, para um único período 2022, sem interpolação nem série fictícia. Na biblioteca e em Modelos de vídeo, a busca e Limpar filtros ficam lado a lado; Selecionar visíveis e Desmarcar todas usam um padrão consistente nas ferramentas de edição e importação em lote.
 
+O modelo Brasil urbano e rural — Censo 2022 utiliza os resultados oficiais do IBGE: 177.508.417 habitantes urbanos e 25.572.339 rurais (87,4% e 12,6%, aproximadamente). É uma fotografia de 2022, não uma série temporal. Fonte: https://www.ibge.gov.br/panorama/recursos.html.
+
+O modelo Áreas empilhadas — Brasil urbano e rural utiliza os nove censos de 1940 a 2022 da Tabela 4 do IBGE, sem inventar medições anuais. Os totais foram observados nos respectivos censos; 1940 e 1950 são contagens da população presente, diferentemente dos anos posteriores. Fonte: [IBGE, Censo 2022, Tabela 4](https://www.ibge.gov.br/biblioteca/visualizacao/livros/liv102138.pdf#page=97) .
+
 Na janela Modelos de vídeo, combine busca, finalidade e tipo de gráfico. Limpar filtros restaura o catálogo e o foco na busca. A classificação informa se os dados são reais ou fictícios; miniatura indisponível não impede usar Assistir. Abrir uma prévia não troca o projeto. Usar modelo continua exigindo confirmação e pode ser desfeito.
 
 ## Vídeos com várias cenas
@@ -1403,6 +1409,8 @@ Em Cenas do vídeo, o resumo mostra quantidade, duração total e estado do salv
 ## Legendas, voz e vários vídeos
 
 Em Mídias, importe legendas SRT ou combine uma gravação de voz com a trilha atual. Os tempos das legendas são locais a cada cena. Em Exportação, Exportar em lote processa até cinco projetos JSON, um de cada vez. O navegador precisa permitir múltiplos downloads. Não há transcrição nem geração automática de voz.
+
+As ferramentas Legendas do vídeo, Narração e música e Sinais sonoros seguem a mesma organização de controles, estados e botões. No modal de legendas, escolha do trecho e Atualizar trechos ficam lado a lado quando houver espaço; as ações de gravação e reprodução são acessíveis no celular.
 
 Em Mídia > Trilha sonora > Músicas gratuitas, acesse as bibliotecas do YouTube, Pixabay e Mixkit. Os links abrem em outra aba e precisam de internet. Confira a licença de cada faixa, as plataformas permitidas e os créditos exigidos; gratuito não significa sem direitos autorais. Baixe a faixa autorizada e importe pelo botão Escolher. Nenhuma música é baixada automaticamente.
 
@@ -1423,6 +1431,8 @@ O nome interno na biblioteca é independente do título exibido no vídeo. Renom
 ## Antes de exportar
 
 Na aba Exportar, use a verificação pré-exportação para revisar mídias, fontes, codecs, tamanho estimado, movimento e legibilidade. O teste do dispositivo oferece recomendações e, quando houver uma amostra de codificação aplicável, uma estimativa de tempo. São avaliações locais, sem alteração automática do projeto; confira a prévia e o vídeo final.
+
+Os diálogos Diagnóstico de imagens, Verificação pré-exportação e Teste de desempenho apresentam progresso e cancelamento em um padrão comum, com estado legível e uma rolagem principal. Os testes não alteram o projeto por conta própria.
 
 ## Exporte e revise
 

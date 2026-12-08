@@ -1374,6 +1374,8 @@ Transparent images and faint residues: Automatic looks for faint artifacts away 
 
 Use participant preparation or batch image import in the table to match files by name or ID, review matches and inspect colors. Local extraction suggests one or two colors without replacing existing ones before confirmation. The participant and background image selectors support file selection, pasting and external search. If your phone supplies an opaque image, download the original file to preserve transparency.
 
+Bulk editing and image import dialogs share spacing, accessible touch targets and one vertical scroll. Color extraction and image import show per-image progress; palette changes cannot be applied until processing finishes. File and decoding failures remain visible once loading ends. The With image filter also includes external image URLs, which may require CORS or connectivity to render. Existing IDs, JSON structure and Undo remain unchanged.
+
 ## Customize on mobile
 
 On compact screens, Data, Customize, Preview and Export show one task at a time, with accessible navigation. On wide screens, preview and settings remain side by side, with data below. Switching tasks preserves the same controls and preview. The floating preview reuses the editor video: tap to play or pause, drag to move and pinch with two fingers to resize. The social media safe area is optional and off by default for new projects, including 9:16. The editor prevents pull-to-refresh in supported browsers while retaining normal scrolling; some Safari versions have system gesture limitations. Secondary actions move to the More options dropdown when space is limited. It overlays the editor without shifting the table; press Esc or click outside to close.
@@ -1390,6 +1392,10 @@ In the templates library, Population of Brazil by region — 2022 Census uses IB
 
 In RC156-J, the Top 5 most populous Brazilian states — 2022 Census template lists São Paulo (44,411,238), Minas Gerais (20,539,989), Rio de Janeiro (16,055,174), Bahia (14,141,626) and Paraná (11,444,380). These are IBGE second-tally counts published on 22 Dec 2023 for the single reference year 2022: no fabricated time series. In both template and project libraries, search and Clear filters are placed together; Select visible and Deselect all follow one consistent layout in bulk-edit and image-import dialogs.
 
+The Urban and rural Brazil — 2022 Census template uses verified IBGE figures: 177,508,417 urban and 25,572,339 rural residents (roughly 87.4% and 12.6%). This is a 2022 snapshot, not a time series. Source: https://www.ibge.gov.br/panorama/recursos.html.
+
+The Stacked areas — Urban and rural Brazil model uses nine census observations from 1940 to 2022 from IBGE Table 4, without invented annual measurements. The 1940/1950 figures represent the population present; later data use the resident population. Fonte: [IBGE, Censo 2022, Tabela 4](https://www.ibge.gov.br/biblioteca/visualizacao/livros/liv102138.pdf#page=97) .
+
 In Video templates, combine search, purpose and chart type. Clear filters restores the catalog and focus to search. Labels distinguish real and fictional data; an unavailable thumbnail does not prevent using Preview. Opening a preview does not replace the project. Use template still requires confirmation and can be undone.
 
 ## Multi-scene videos
@@ -1401,6 +1407,8 @@ In Video scenes, the summary shows scene count, total duration and local save st
 ## Captions, voice and multiple videos
 
 In Media, import SRT captions or mix a recorded voice with the current soundtrack. Caption times are local to each scene. In Export, Batch export processes up to five JSON projects one at a time. Allow multiple downloads in the browser. Automatic transcription and voice generation are not available.
+
+Subtitles, Narration and music, and Sound cues now share consistent spacing, status messages and controls. In subtitles, segment selection and Refresh segments are grouped when space permits; voice recording and playback remain accessible on mobile.
 
 In Media > Soundtrack > Free music, open the YouTube, Pixabay and Mixkit libraries. Links open in another tab and require internet. Check each track’s license, allowed platforms and attribution requirements; free does not mean copyright-free. Download an authorized track and import it using Choose. No music is downloaded automatically.
 
@@ -1421,6 +1429,8 @@ The internal name in the library is separate from the title shown in the video. 
 ## Before exporting
 
 In Export, use the pre-export check to review media, fonts, codecs, estimated size, movement and readability. The device test offers recommendations and a time estimate when an applicable encoding sample is available. These local checks do not change the project automatically; review the preview and finished video.
+
+Image diagnostics, Pre-export check and Performance test now share consistent progress, cancel and status layouts, with one main scroll area. Running these checks never modifies the project on its own.
 
 ## Export and review
 
